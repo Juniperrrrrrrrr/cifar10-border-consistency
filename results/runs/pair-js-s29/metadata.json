@@ -1,0 +1,65 @@
+{
+  "augmentation_hashes_path": "runs/pair-js-s29/augmentations.json",
+  "code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+  "config": {
+    "batch_size": 128,
+    "cpu_threads": 4,
+    "data_root": "data",
+    "device": "mps",
+    "epochs": 12,
+    "group": "Pair-JS",
+    "lr": 0.1,
+    "purpose": "locked formal experiment",
+    "run_id": "pair-js-s29",
+    "seed": 29
+  },
+  "device": "mps",
+  "epoch_seconds": [
+    22.16682287500589,
+    22.01976804100559,
+    21.221827707980992,
+    21.42078324998147,
+    26.61871416599024,
+    21.250919041980524,
+    20.93221845800872,
+    20.938273375009885,
+    20.941034374991432,
+    21.075470540992683,
+    20.920152667007642,
+    21.090647041011835
+  ],
+  "epochs": 12,
+  "epochs_completed": 12,
+  "final_model_sha256": "e15b89e87a46ece319a22824cceb98f4413474f17d978921653bb564ed01f6bd",
+  "group": "Pair-JS",
+  "initialization_sha256": "f2b8aa33ccfeabf288bd9028eabe95d457c402d3787c4e7a9e7209cb3ef65921",
+  "memory_measurement": "maximum observed torch MPS allocated bytes sampled after forward and backward; not a hardware peak",
+  "normalization": {
+    "manifest_sha256": "553f02397e2dd8290240daa15b0b81364364a3e20925d833f3c7bfa8a9cde39a",
+    "mean": [
+      0.49151359443082776,
+      0.48231470971200985,
+      0.4468138379970043
+    ],
+    "population_statistics": true,
+    "seed": 2026,
+    "split_sha256": "190c7a24816c19eb42b178a1d964dd73d58b13ce1239b358d78710af55bace9c",
+    "std": [
+      0.24705092701492043,
+      0.24347971893365983,
+      0.26150950634265074
+    ],
+    "test_loaded": false,
+    "train_count": 45000,
+    "validation_count": 5000
+  },
+  "original_images_processed": 540000,
+  "peak_memory_bytes": 1018270976,
+  "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+  "run_id": "pair-js-s29",
+  "seed": 29,
+  "status": "completed",
+  "torch": "2.14.1",
+  "training_seconds": 261.06945912499214,
+  "transformed_images_processed": 1080000
+}

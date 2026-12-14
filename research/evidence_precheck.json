@@ -1,0 +1,63 @@
+{
+  "results": [
+    {
+      "id": "clean_accuracy",
+      "value": "clean_accuracy,0.31,0.4158124577,3",
+      "source": "results/paired_summary.csv",
+      "scope": "Exact CSV evidence row; numeric token matcher conservatively rejects comma-preceded numbers.",
+      "status": "verified",
+      "detail": "'clean_accuracy,0.31,0.4158124577,3' found in results/paired_summary.csv"
+    },
+    {
+      "id": "both_correct_accuracy",
+      "value": "both_correct_accuracy,0.5430555556,0.3304566846,3",
+      "source": "results/paired_summary.csv",
+      "scope": "Exact CSV evidence row; numeric token matcher conservatively rejects comma-preceded numbers.",
+      "status": "verified",
+      "detail": "'both_correct_accuracy,0.5430555556,0.3304566846,3' found in results/paired_summary.csv"
+    },
+    {
+      "id": "disagreement_rate",
+      "value": "disagreement_rate,-0.5783333333,0.05634713835,3",
+      "source": "results/paired_summary.csv",
+      "scope": "Exact CSV evidence row; numeric token matcher conservatively rejects comma-preceded numbers.",
+      "status": "verified",
+      "detail": "'disagreement_rate,-0.5783333333,0.05634713835,3' found in results/paired_summary.csv"
+    },
+    {
+      "id": "same_wrong_rate",
+      "value": "same_wrong_rate,0.03527777778,0.3055213365,3",
+      "source": "results/paired_summary.csv",
+      "scope": "Exact CSV evidence row; numeric token matcher conservatively rejects comma-preceded numbers.",
+      "status": "verified",
+      "detail": "'same_wrong_rate,0.03527777778,0.3055213365,3' found in results/paired_summary.csv"
+    },
+    {
+      "id": "accuracy_B",
+      "value": "accuracy_B,0.2738888889,0.2883939403,3",
+      "source": "results/paired_summary.csv",
+      "scope": "Exact CSV evidence row; numeric token matcher conservatively rejects comma-preceded numbers.",
+      "status": "verified",
+      "detail": "'accuracy_B,0.2738888889,0.2883939403,3' found in results/paired_summary.csv"
+    },
+    {
+      "id": "accuracy_R",
+      "value": "accuracy_R,0.3527777778,0.3703061171,3",
+      "source": "results/paired_summary.csv",
+      "scope": "Exact CSV evidence row; numeric token matcher conservatively rejects comma-preceded numbers.",
+      "status": "verified",
+      "detail": "'accuracy_R,0.3527777778,0.3703061171,3' found in results/paired_summary.csv"
+    },
+    {
+      "id": "accuracy_E",
+      "value": "accuracy_E,0.2741666667,0.3528465593,3",
+      "source": "results/paired_summary.csv",
+      "scope": "Exact CSV evidence row; numeric token matcher conservatively rejects comma-preceded numbers.",
+      "status": "verified",
+      "detail": "'accuracy_E,0.2741666667,0.3528465593,3' found in results/paired_summary.csv"
+    }
+  ],
+  "summary": {
+    "verified": 7
+  }
+}

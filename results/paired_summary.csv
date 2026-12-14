@@ -1,0 +1,8 @@
+metric,mean_pp,sample_std_pp,n_seeds
+clean_accuracy,0.31,0.4158124577,3
+both_correct_accuracy,0.5430555556,0.3304566846,3
+disagreement_rate,-0.5783333333,0.05634713835,3
+same_wrong_rate,0.03527777778,0.3055213365,3
+accuracy_B,0.2738888889,0.2883939403,3
+accuracy_R,0.3527777778,0.3703061171,3
+accuracy_E,0.2741666667,0.3528465593,3

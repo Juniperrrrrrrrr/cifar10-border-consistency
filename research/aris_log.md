@@ -30,3 +30,27 @@
 - reviewer配置gpt-6-astra/xhigh，真实runtime型号无host attestation，独立性unknown、接受provisional；见novelty_review.md和novelty_review_trace.json。
 - `analyze-results`实际用于实现可复算预测指标、按种子差值和图2；仅合成测试通过，正式科学解释待campaign结束。
 - `result-to-claim`已读取，证据门和叙事生成工具正在准备，不记录为已完成科学判断。
+
+## 2026-12-14 — 完成真实实验与复算
+- `run-experiment`、`monitor-experiment`：12次正式运行×12epochs均完成，本地MPS合计训练2216.881秒；三个seed四组初始化与全部增强摘要一致。训练科学源文件跨记录提交号的git diff为空，见results/source_audit.json。
+- 最终测试12模型×370000输入全部完成，保存每项预测CSV及test来源sidecar。`analyze-results`实际从预测生成全部指标、逐seed差值、幅度/方向与Figure2。
+- `result-to-claim`证据收集：build_evidence.py对12次日志和六表交叉核验通过，生成NARRATIVE_REPORT.md、claims_evidence.csv、run_audit.json与自动TeX数字表。fresh语义评估已实际dispatch，结果待返回；不自称已接受。
+- 官方evidence_check.py的保守边界将逗号前后的纯数字判value_not_found（CSV值实际存在）；保留initial报告，改为完整原始CSV行字面存在检查后verified，并把两份报告均交给审阅者。未修改上游技能或把存在性升级为语义正确。
+- `paper-writing`阶段0：draft assurance（默认balanced），CVPR格式、Anonymous、illustration=false（仅使用真实像素/预测图）。已按真实证据生成PAPER_PLAN和18项验收contract，fresh计划/contract审阅已实际dispatch。没有可用配置的外部writer bridge，后续使用本地executor/native drafting协作；审阅仍单独记录。
+- Figure1/2/3均已生成并目视检查；注册条件产生重复ID及regression/samewrong重叠，保留并在caption明示。
+- 干净git-archive目录：无data/runs/ARIS安装，CPU参考及26测试通过，并仅用公开精简预测/元数据重建8张CSV（含全部训练成本）一致，见clean_results_reproduction.json。
+
+## 2026-12-14 — 证据到结论与写作
+- `result-to-claim`fresh审阅完成：独立从全部444万预测行重建8张CSV、核验32个初始scalar，与导出舍入误差内一致；bounded aggregate claim支持，语义provisional，实际runtime身份不可证。原始JSON与CLAIMS_FROM_RESULTS.md已保存。发现并保留seed29/up边际反例。
+- 附加joint direction×magnitude为审阅时后验描述性检查，完整36行与可执行重建脚本均保存；不用于模型、超参、检查点或案例选择。三项逆向均披露，不改主方案。脚本与CSV重建最大差0。
+- `paper-plan`/paper-writing contract经两轮真实审阅：首轮指出全文数值追溯、CE平均、方向反例、成本边界及无界“完整”条件等缺口；executor采纳并重提交，第二轮CONTRACT_ACCEPTED: yes，18条可核验断言冻结，语义仍provisional。最终PDF履行情况待逐项评分。
+- `paper-write`native drafting已启动，使用真实叙事、既有核实书目、自动数字表和真实图；引用语境审阅并行准备，尚未宣称PDF完成。
+
+2026-12-14 用户署名更正：将原匿名要求替换为Bing Zhao，不写机构/学号。同步修改main.tex可见作者、PDF author元数据和验收合同A1；保留原合同历史，科学方案/数值不变。
+
+## 2026-12-14 — PDF编译、逐页检查与版式修订
+- `paper-compile`：完整初稿编译10页（正文7，refs1，appendix2），缺Courier TFM通过既有cmtt字体解决；无未定义引用/溢出。原版PDF保留。
+- pdf技能：已使用Poppler渲染并实际检查全部10页；bundled pypdf提取文本/字体/metadata，无??或私有路径。
+- fresh `auto-paper-improvement-loop`首轮实际7/10，Almost（仅课程稿评价，不是会议录用）；主要指出旧版大片留白/结论中断、灰度区分、caption定义、signed delta措辞、重复防御、命令续行、cosine精确步进。原始反馈review_round1.md保留。
+- root逐项修复、图2加不同marker/line styles且不改数值、caption扩展、verb修正、脚本续行、明确cosine；新版本移除强制分页并平衡最后双栏，总9页。用户最新明确要求作者BingZhao、无机构，已更新作者/metadata与合同。用户要求减少留白，版式修订及合同解释已记录。
+- 已用public compact results/runs模式实测build_evidence重建，数字不变；最终fresh数字/PDF复核和逐条citation审阅正在实际进行。

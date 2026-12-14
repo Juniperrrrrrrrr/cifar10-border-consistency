@@ -1,0 +1,96 @@
+\section{Controlled Protocol}
+\label{sec:protocol}
+
+\subsection{Data and exact input construction}
+We use the official CIFAR-10 data~\citep{krizhevsky2009learning}, with $32\!\times\!32$ RGB images and ten classes.
+A stratified split with seed 2026 reserves 500 images per class for validation, leaving 45,000 training images and 5,000 validation images.
+The final evaluation uses all 10,000 official test images.
+Only the training subset determines the channel population means and standard deviations, saved in \path{results/provenance/statistics.json}; their values appear in Appendix~\ref{sec:reproduce}.
+
+Let $x\in[0,1]^{3\times32\times32}$ be a float32 image obtained by dividing RGB values by 255.
+We first apply a horizontal flip with probability $0.5$, shared by the paired views.
+We then pad four pixels on each side and crop a $32\times32$ window whose top-left origin in the padded image is $(4-d_y,4-d_x)$.
+Positive $d_x$ moves content right and positive $d_y$ moves it down.
+Training samples $\delta=(d_x,d_y)$ uniformly from the 80 nonzero integer pairs in $[-4,4]^2$, including diagonal displacements.
+
+The fill rule $f$ is black (B), reflection (R), or replication (E).
+B inserts zero in RGB space.
+R reflects without repeating the boundary pixel, and E repeats that pixel, following the corresponding PyTorch padding operations~\citep{pytorchPad}.
+At output location $(u,v)$, all fills retain the same source pixel whenever
+\begin{equation}
+0\leq u-d_y<32,\qquad 0\leq v-d_x<32.
+\label{eq:valid}
+\end{equation}
+Outside this common valid region, the rules supply the new border values.
+Normalization occurs \emph{after} filling and cropping, so B means black before normalization, rather than zero in standardized coordinates.
+The paired transformation samples no branch-specific randomness.
+
+\subsection{Model, groups, and matching}
+Every run uses the CIFAR ResNet-20 architecture~\citep{he2016deep}: a $3\times3$ stem, three residual stages with three basic blocks each and widths 16/32/64, global average pooling, and a linear classifier.
+Option-A shortcuts use stride-two spatial subsampling and symmetric zero channel padding when dimensions change.
+The $3\times3$ convolutions always use internal zero padding of one pixel.
+Convolution weights use Kaiming fan-out initialization, batch-normalization scales/biases start at one/zero, and the classifier uses PyTorch's default initialization.
+
+The four groups are Black, Reflect, Pair-CE, and Pair-JS.
+Black and Reflect supervise one translated view with cross-entropy.
+The paired groups supervise B and R views of the same original image.
+Each batch contains 128 originals, except the final partial batch.
+Paired views concatenate into up to 256 inputs for a \emph{single} network forward and therefore share the same batch-normalization operation.
+Across groups within each training seed, initial model states, original-image order, flips, and shifts match.
+A deterministic per-epoch schedule derived from \texttt{SeedSequence([seed,epoch,2026])} indexes augmentations by original image ID.
+Compact initialization and augmentation records are retained in \path{results/runs/}; the matched-record checks are in \path{results/run_audit.json}.
+
+This matching makes Pair-CE the primary control for adding JS.
+Black and Reflect remain informative references for one-fill training, but each processes half as many transformed inputs as a paired model.
+Their comparison with Pair-JS therefore changes more than the JS term.
+
+\subsection{Averaged supervision and two-view JS}
+For a matched pair with label $y$, write $p=\operatorname{softmax}(z_B)$ and $q=\operatorname{softmax}(z_R)$.
+The supervised loss averages the two cross-entropies:
+\begin{equation}
+\mathcal{L}_{\mathrm{CE}}=\tfrac12[\CE(p,y)+\CE(q,y)].
+\label{eq:ce}
+\end{equation}
+With $m=(p+q)/2$, the established symmetric consistency term is
+\begin{align}
+\JS(p,q)&=\tfrac12\KL(p\Vert m)+\tfrac12\KL(q\Vert m),\\
+\mathcal{L}&=\mathcal{L}_{\mathrm{CE}}+\lambda\JS(p,q).
+\label{eq:loss}
+\end{align}
+Each KL sums over classes with natural logarithms, followed by an average over original-image pairs in the batch.
+Pair-CE uses $\lambda=0$ and Pair-JS uses $\lambda=1$.
+The implementation uses stable float32 log probabilities and retains gradients through both branches and their mixture.
+Both paired paths compute and log raw JS, including Pair-CE at coefficient zero.
+The timing comparison in Section~\ref{sec:results} uses these implemented paths.
+
+\subsection{Optimization and locked evaluation}
+Stochastic gradient descent uses initial learning rate $0.1$, momentum $0.9$, and weight decay $0.0005$ on all parameters, including batch-normalization parameters and biases.
+PyTorch \texttt{CosineAnnealingLR} uses $T_{\max}=12$ and $\eta_{\min}=0$, stepping after each completed epoch.
+The seeds are 17, 29, and 43, giving 12 formal runs.
+A separate training-only timing pilot led to a uniform reduction from the planned 60 epochs before test access; \path{research/protocol_lock.json} records the fixed 12-epoch campaign.
+All reported models are the last-epoch checkpoints, with no validation/test checkpoint selection or post-test hyperparameter tuning.
+E is absent from training and validation.
+
+Final testing uses evaluation mode without gradients and no test flips.
+The twelve displacements are $(\pm a,0)$ and $(0,\pm a)$ for $a\in\{1,2,4\}$.
+Clean plus all B/R/E shifts gives 37 inputs per image, 370,000 inputs and 120,000 B/R pairs per model.
+Every image/shift pair has equal weight.
+Predictions retain the original image ID, label, displacement, fill, group, and seed in \path{results/predictions/}.
+
+\subsection{Outcomes and reporting units}
+Let $\hat y_B$ and $\hat y_R$ be the two top-1 predictions.
+We average the following indicators over all test image/shift pairs:
+\begin{align}
+C&=\mathbb{E}[\ind\{\hat y_B=y\ \land\ \hat y_R=y\}],\\
+D&=\mathbb{E}[\ind\{\hat y_B\ne\hat y_R\}],\\
+W&=\mathbb{E}[\ind\{\hat y_B=\hat y_R\ne y\}].
+\label{eq:partition}
+\end{align}
+Both-correct $C$ is the primary quality metric, disagreement $D$ measures hard-label sensitivity to fill, and same-wrong $W$ records common errors.
+These disjoint outcomes exhaust the pairs, so $C+D+W=1$ before display rounding.
+Disagreement includes pairs with either one correct prediction or two different incorrect predictions.
+
+All treatment differences are Pair-JS minus Pair-CE in percentage points, first computed within each seed.
+Mean $\pm$ sample standard deviation (SD) uses the three training seeds as replicates, with denominator $3-1$ in the sample variance.
+The multiple shifts of an image share source content and are not independent replicates; neither the SDs nor the figure bars are confidence intervals.
+Clean accuracy and per-fill shifted accuracies are reported separately from the paired partition.

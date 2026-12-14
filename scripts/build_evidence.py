@@ -327,7 +327,33 @@ def make_outputs(tables, records, lock, audit):
                 if mean * ps[metric][0] < 0:
                     reversals.append(f"{condition}={level}, {LABELS[metric].lower()} ({mean:+.3f} pp)")
         narrative.extend(["", "Opposite-sign conditional means relative to the pooled mean: " + ("; ".join(reversals) + "." if reversals else "none for the two primary metrics."),
+                          "This statement concerns conditional means pooled across the three training seeds. It does not assert that every individual seed improves in every condition.",
                           f"Source: `results/{filename}`, matched by seed and {condition}; Figure 2 uses magnitude means and sample SD over seeds. These are descriptive conditional analyses."])
+        adverse = derived.loc[derived.both_correct_accuracy_pp.lt(0) | derived.disagreement_rate_pp.gt(0)].sort_values(["seed", condition])
+        narrative.extend(["", "### Individual-seed conditional counterexamples", "",
+                          "Scope: individual training seeds, separate from the across-seed conditional means above. Every seed/condition with a negative both-correct change or a positive disagreement change is listed below; all changes are Pair-JS minus Pair-CE in percentage points. Same-wrong changes are retained to distinguish agreement from correctness. These are fixed-condition descriptive results, not newly selected experiments."])
+        if adverse.empty:
+            narrative.append("No individual seed/condition has both-correct change < 0 or disagreement change > 0.")
+        else:
+            narrative.extend(["", "| Seed | " + condition.title() + " | Both-correct change (pp) | Disagreement change (pp) | Same-wrong change (pp) |",
+                              "|---:|---|---:|---:|---:|"])
+            source_selectors = []
+            for row in adverse.itertuples():
+                level = getattr(row, condition)
+                narrative.append(f"| {row.seed} | {level} | {row.both_correct_accuracy_pp:+.7f} | {row.disagreement_rate_pp:+.7f} | {row.same_wrong_rate_pp:+.7f} |")
+                selector = f"seed={row.seed}; {condition}={level}; group=Pair-CE,Pair-JS"
+                for metric in ["both_correct_accuracy", "disagreement_rate", "same_wrong_rate"]:
+                    estimate = getattr(row, metric + "_pp")
+                    claims.append({"claim_id": f"S-{condition}-{level}-s{row.seed}-{metric}",
+                                   "proposed_statement": f"For seed {row.seed} at {condition}={level}, Pair-JS minus Pair-CE changes {LABELS[metric].lower()} by {estimate:+.7f} pp. This individual-seed condition is separate from the across-seed conditional mean.",
+                                   "status": "individual-seed descriptive counterexample; semantic review pending",
+                                   "metric": metric, "estimate": estimate, "uncertainty_sample_sd": "", "units": "percentage points",
+                                   "source_csv": f"results/{filename}", "source_selector": selector,
+                                   "run_ids": row.run_id_ce + ";" + row.run_id_js,
+                                   "figure_or_table": heading + ": individual-seed conditional counterexamples in NARRATIVE_REPORT.md",
+                                   "scope": "One training seed and one preregistered condition, aggregated over all corresponding image/shift pairs; no across-seed SD or uniform-improvement claim"})
+                source_selectors.append(f"Source selector: `results/{filename}` with `{selector}`; paired runs `{row.run_id_ce}` and `{row.run_id_js}`.")
+            narrative.extend(["", "\n\n".join(source_selectors)])
     narrative.extend(["", "## Training cost", "", "Training time excludes data loading, preloading, and initialization; it includes logging and checkpoint writes. MPS memory is the maximum observed allocated bytes sampled after forward/backward and includes resident training data. It is not an exact hardware or allocator peak.", "", "| Group | Total time per run (s) | Epoch time (s) | Observed allocated MiB | Originals per run | Transformed inputs per run |", "|---|---:|---:|---:|---:|---:|"])
     for group in GROUPS:
         part = summary.loc[summary.group.eq(group)]
@@ -354,7 +380,7 @@ def make_outputs(tables, records, lock, audit):
         tex.append(rf"\newcommand{{\Delta{suffix}}}{{{tex_value(mean, sd, True)}}}")
         tex.append(rf"\newcommand{{\MeanDelta{suffix}}}{{{mean:+.2f}}}")
     tex.extend([r"\newcommand{\MainResultsTable}{%", r"\begin{table*}[t]", r"\centering\small",
-                r"\caption{Four-group results for the locked 12-epoch protocol. Rates are percentages; entries are mean $\pm$ sample standard deviation over three training seeds. Time is seconds per training run. Memory is maximum observed MPS allocated MiB, including resident training data, not an exact hardware peak.}",
+                r"\caption{Four-group results for the locked 12-epoch protocol. Rates are percentages; entries are mean $\pm$ sample standard deviation over three training seeds. B/R/E denote black/reflection/replication. Both-correct, disagreement, and same-wrong use 10,000 test images times 12 equally weighted axial shifts. Time is seconds per training run. Memory is maximum observed MPS allocated MiB, including resident training data, not an exact hardware peak.}",
                 r"\label{tab:main-results}", r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{lrrrrrrr}", r"\toprule",
                 r"Group & Clean $\uparrow$ & Both correct $\uparrow$ & Disagree $\downarrow$ & Same wrong $\downarrow$ & Train (s) & Epoch (s) & Observed MiB \\", r"\midrule"])
     for group in GROUPS:
@@ -370,14 +396,14 @@ def make_outputs(tables, records, lock, audit):
         tex.append(group + " & " + " & ".join(tex_value(*gs[group, metric]) for metric in ["accuracy_B", "accuracy_R", "accuracy_E"]) + r" \\")
     tex.extend([r"\midrule", r"JS $-$ CE (pp) & " + " & ".join(tex_value(*ps[metric], signed=True) for metric in ["accuracy_B", "accuracy_R", "accuracy_E"]) + r" \\", r"\bottomrule", r"\end{tabular}", "}", r"\end{table}", "}",
                 r"\newcommand{\SeedDeltasTable}{%", r"\begin{table*}[t]", r"\centering\small",
-                r"\caption{Seed-paired changes, Pair-JS minus Pair-CE, in percentage points. The last row reports the mean and sample SD over seeds, not over translated observations.}",
+                r"\caption{Seed-paired changes, Pair-JS minus Pair-CE, in percentage points. B/R/E denote black/reflection/replication. Paired outcomes use 120,000 equally weighted image/shift pairs per model. The last row reports the mean and sample SD over seeds, not over translated observations.}",
                 r"\label{tab:seed-deltas}", r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{lrrrrrrr}", r"\toprule",
                 r"Seed & Clean & Both correct & Disagree & Same wrong & B & R & E \\", r"\midrule"])
     for row in deltas.sort_values("seed").itertuples():
         tex.append(str(row.seed) + " & " + " & ".join(f"${getattr(row, metric + '_pp'):+.2f}$" for metric in METRICS) + r" \\")
     tex.extend([r"\midrule", r"Mean $\pm$ SD & " + " & ".join(tex_value(*ps[metric], signed=True) for metric in METRICS) + r" \\", r"\bottomrule", r"\end{tabular}", "}", r"\end{table*}", "}"])
     tex.extend([r"\newcommand{\PerRunResultsTable}{%", r"\begin{table*}[t]", r"\centering\scriptsize",
-                r"\caption{Complete results for all 12 registered runs, ordered by seed and training group. Rates are percentages and come directly from \texttt{results/summary.csv}; no seed averaging is applied. Runtime is total training seconds. Observed memory is the maximum sampled MPS allocated MiB, including resident training data, not exact hardware peak memory.}",
+                r"\caption{Complete results for all 12 registered runs, ordered by seed and training group. Rates are percentages and come directly from \texttt{results/summary.csv}; no seed averaging is applied. Both and Disagr. denote B/R both-correct accuracy and disagreement. B/R/E denote black/reflection/replication; paired outcomes use 120,000 equally weighted image/shift pairs per model. Runtime is total training seconds. Observed memory is the maximum sampled MPS allocated MiB, including resident training data, not exact hardware peak memory.}",
                 r"\label{tab:per-run-results}", r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{lrrrrrrrrrr}", r"\toprule",
                 r"Group & Seed & Clean & Both & Disagr. & Same wrong & B & R & E & Train (s) & Observed MiB \\", r"\midrule"])
     for row in per_run.itertuples():

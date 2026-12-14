@@ -1,0 +1,7 @@
+condition,rank,seed,image_id,direction,dx,dy,label,ce_clean,js_clean,ce_B,ce_R,js_B,js_R
+success,1,17,3,down,0,4,0,8,0,8,8,0,0
+success,2,17,3,left,-4,0,0,8,0,8,0,0,0
+regression,1,17,15,down,0,4,8,8,8,8,8,6,6
+regression,2,17,15,left,-4,0,8,8,8,8,8,6,6
+same_wrong,1,17,15,down,0,4,8,8,8,8,8,6,6
+same_wrong,2,17,15,left,-4,0,8,8,8,8,8,6,6

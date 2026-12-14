@@ -1,0 +1,20 @@
+{
+  "torch": {
+    "version": "2.14.1",
+    "installer": "pip\n",
+    "direct_url": null,
+    "verified_public_release_metadata": "https://pypi.org/pypi/torch/2.14.1/json"
+  },
+  "torchvision": {
+    "version": "0.29.1",
+    "installer": "pip\n",
+    "direct_url": null,
+    "verified_public_release_metadata": "https://pypi.org/pypi/torchvision/0.29.1/json"
+  },
+  "numpy": {
+    "version": "2.3.5",
+    "installer": "conda",
+    "direct_url": "Local conda build wheel metadata present; local build path omitted from public project.",
+    "verified_public_release_metadata": "https://pypi.org/pypi/numpy/2.3.5/json"
+  }
+}

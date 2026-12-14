@@ -1,0 +1,35 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{times}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{flushend}
+\usepackage[pagebackref,breaklinks,colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Bing Zhao},pdftitle={Same Shift, Different Borders: A Paired CIFAR-10 Study of Input Padding},pdfsubject={Empirical course study}}
+\input{math_commands.tex}
+\input{generated_results.tex}
+\input{figures/latex_includes.tex}
+
+\title{Same Shift, Different Borders:\\A Paired CIFAR-10 Study of Input Padding}
+\author{Bing Zhao}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{sections/0_abstract.tex}
+\end{abstract}
+\input{sections/1_introduction.tex}
+\input{sections/2_related_work.tex}
+\input{sections/3_protocol.tex}
+\input{sections/4_results.tex}
+\input{sections/5_diagnosis.tex}
+\input{sections/6_conclusion.tex}
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+\appendix
+\input{sections/A_appendix.tex}
+\end{document}

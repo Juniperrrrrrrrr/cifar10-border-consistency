@@ -1,0 +1,33 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Input preprocessing and exposed borders.}
+Padding can be part of the input preprocessing rather than an operation inside the classifier.
+Tang et al.~\citep{tang2019impact} study padding inputs for pretrained image classifiers, while Shahnaz and Mollah~\citep{shahnaz2023resizing} consider resizing and padding in classification preprocessing.
+Our question holds input size and the surviving source pixels fixed at a chosen translation, trains from scratch, and measures correctness jointly across two fills.
+The Pair-CE control separates the incremental JS term from the benefit or cost of supervising both inputs.
+Thus the point of comparison is the response to a specified fill change, rather than an overall ranking of preprocessing strategies.
+
+\paragraph{Convolution boundaries and translation sensitivity.}
+Input fill is distinct from padding feature maps before convolution.
+Kayhan and van Gemert~\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.
+Islam et al.~\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.
+Lin et al.~\citep{lin2023unveiling} further analyze position-information patterns associated with padding.
+Gavrikov and Keuper~\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\citep{yang2023random} randomize feature-map padding.
+These works motivate controlling the internal boundary rule.
+All our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.
+Our top-1 measurements do not identify whether the networks use edge features or position information internally.
+
+Translation sensitivity also involves operations other than filling an exposed border.
+Zhang~\citep{zhang2019making} studies aliasing from downsampling and uses low-pass filtering to improve shift behavior.
+We leave the backbone and its downsampling fixed.
+At a given displacement the B/R comparison fixes the moved and discarded content, but the clean-to-shift difference still combines these changes with border fill.
+This distinction makes the measured agreement a property of a controlled input pair, rather than evidence of general translation invariance.
+
+\paragraph{Established consistency regularization.}
+AugMix~\citep{hendrycks2020augmix} combines supervised learning with JS consistency across original and augmented views.
+Tack et al.~\citep{tack2022consistency} use an average supervised loss for two augmented adversarial views together with two-view JS, providing a close algebraic precedent for our objective.
+We apply averaged cross-entropy and JS to the two matched fills, with ordinary softmax probabilities and no adversarial inner maximization.
+The experimental question concerns the effect of that established term in the present fill-controlled setting.
+Because both paired groups see two labeled views and use the same batch-normalization path, their difference is more specific than a comparison against a single-view training strategy.
+Accuracy under replication fill is a separate transfer measurement: replication is absent from training and validation, but it represents only one particular unseen border rule.

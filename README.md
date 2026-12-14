@@ -2,7 +2,22 @@
 
 A controlled CIFAR-10 study of **input translation fill**, comparing black, reflection, and held-out replication fill. The convolutional padding inside the CIFAR ResNet-20 stays fixed. The primary comparison is Pair-JS versus Pair-CE: identical paired views and concatenated BatchNorm forward, with and without an established two-view Jensen–Shannon consistency term.
 
-This course project is under active execution. The final protocol is locked to **12 epochs, four groups, and seeds 17/29/43** before any final test access. This reduced local-compute study does not estimate fully converged 60-epoch performance. See `research/protocol.md`, `research/protocol_lock.json`, and `STATUS.md` for current evidence. No hosted repository or complete experimental PDF is claimed until it exists.
+All 12 formal training runs and their final test evaluations are complete. The final protocol was locked to **12 epochs, four groups, and seeds 17/29/43** before any final test access. This reduced local-compute study does not estimate fully converged 60-epoch performance. See `research/protocol.md`, `research/protocol_lock.json`, and `STATUS.md` for current evidence. The paper is being compiled and reviewed; hosted repository publication awaits an explicitly authorized independent remote.
+
+## Measured results
+
+Three-seed means under the locked 12-epoch budget (all rates in percent):
+
+| Group | Clean | B/R both correct | B/R disagreement | Held-out E | Train seconds/run |
+|---|---:|---:|---:|---:|---:|
+| Black | 86.20 | 83.87 | 4.64 | 85.19 | 119.44 |
+| Reflect | 86.98 | 83.66 | 5.55 | 86.14 | 119.22 |
+| Pair-CE | 86.92 | 85.12 | 3.29 | 86.19 | 249.00 |
+| Pair-JS | 87.23 | 85.66 | 2.71 | 86.46 | 251.29 |
+
+Pair-JS minus Pair-CE is **+0.54 ± 0.33 percentage points** in both-correct and **−0.58 ± 0.06 points** in disagreement (paired mean ± sample SD over seeds). Both pooled signs hold for all three seeds. Seed 29 loses clean and E accuracy; seed-conditional direction/shift exceptions remain. Same-wrong increases by 0.04 ± 0.31 points on average. These are descriptive results for one short-budget setting. Source: `results/summary.csv`, `group_summary.csv`, `paired_deltas.csv`, `paired_summary.csv` and `CLAIMS_FROM_RESULTS.md`.
+
+Total formal training: 2,216.88 seconds (36.95 minutes) on the local Apple MPS GPU. Each single/paired run processes 540,000/1,080,000 transformed inputs. Maximum observed MPS allocated memory is 783.52/971.10 MiB, including resident data, not an exact hardware peak. All 4,440,000 final test prediction rows are saved in compressed CSVs. The complete run tables and conditional counterexamples accompany the manuscript.
 
 ## Environment
 
@@ -12,6 +27,7 @@ Run from the project root. The `python` below denotes the validated interpreter.
 
 ```bash
 python scripts/check_environment.py
+python scripts/profile_model.py
 python tests/reference_check.py
 python -m pytest -q tests
 ```
@@ -29,7 +45,7 @@ python -m src.data
 
 ## Training
 
-Three-batch smoke and a full training-only pilot are separate from the formal grid. Training logs include CE and JS separately, augmentation summaries, initialization/code identifiers, final checkpoints and cost. All four groups share the original-image order, per-ID flips/shifts and initial state for each seed. Pair-CE and Pair-JS concatenate B/R for one forward. SGD applies the registered weight decay to all parameters.
+Three-batch smoke and a full training-only pilot are separate from the formal grid. Training logs include CE and JS separately, augmentation summaries, initialization/code identifiers, final checkpoints and cost. All four groups share the original-image order, per-ID flips/shifts and initial state for each seed. Pair-CE and Pair-JS concatenate B/R for one forward. SGD applies the registered weight decay to all parameters. Both paired implementations compute and log raw JS, including coefficient zero in Pair-CE; their timing comparison is for this implementation and does not isolate the overhead of adding JS to an implementation that never computes it.
 
 ```bash
 python -m src.train --config configs/black-s17.json
@@ -52,10 +68,12 @@ The evaluator requires `locked: true`, an exactly registered checkpoint configur
 python -m src.evaluate --checkpoint runs/black-s17/last.pt --output results/predictions/black-s17.csv.gz --device mps --batch-size 500
 python -m src.analyze --predictions results/predictions --output results
 python scripts/make_figures.py
-python scripts/build_evidence.py
+python scripts/build_evidence.py --runs-root results/runs
+python scripts/posthoc_diagnostics.py
+bash scripts/reproduce_fast.sh
 ```
 
-The three mutually exclusive B/R outcomes are disagreement, both correct, and same wrong; they sum to one. Both-correct is the primary quality metric. Paired treatment differences are Pair-JS minus Pair-CE in percentage points. Sample standard deviations use training seeds, never the twelve dependent shifts as independent replicates. No significance claim is based on pseudo-replication.
+The three mutually exclusive B/R outcomes are disagreement, both correct, and same wrong; they sum to one. Both-correct is the primary quality metric. Paired treatment differences are Pair-JS minus Pair-CE in percentage points. Sample standard deviations use training seeds, never the twelve dependent shifts as independent replicates. No significance claim is based on pseudo-replication. `results/posthoc_direction_magnitude.csv` is an explicitly post-hoc descriptive check of all 36 seed/shift conditions, rebuilt from saved predictions without inference or selection.
 
 ## ARIS and paper
 

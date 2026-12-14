@@ -1,0 +1,91 @@
+{
+  "audit_scope": "Locked-run logs and generated CSV numerical consistency; prediction grid counts come from src.evaluate/src.analyze validation, not a new inference run.",
+  "br_pairs_per_model": 120000,
+  "checks": [
+    "12 registered completed runs",
+    "12 sequential full-data epochs per run",
+    "locked configs and loss decomposition",
+    "initial weights and all augmentation summaries match within seed",
+    "shared training-only normalization",
+    "training input counts and costs",
+    "370000 inputs and 120000 B/R pairs per model",
+    "paired outcomes sum to one",
+    "magnitude and direction reproduce pooled metrics",
+    "group and paired means/sample SD reproduce run rows"
+  ],
+  "epochs_per_run": 12,
+  "formal_runs": 12,
+  "generated_at": "2026-12-14T16:58:05.422705+08:00",
+  "groups": [
+    "Black",
+    "Reflect",
+    "Pair-CE",
+    "Pair-JS"
+  ],
+  "inputs_per_model": 370000,
+  "memory_scope": "MPS maximum observed allocated bytes sampled after forward/backward, including resident training data; not exact hardware or allocator peak.",
+  "paired_checks": [
+    {
+      "all_12_augmentation_summaries_match": true,
+      "evaluation_observations_match": true,
+      "groups": [
+        "Black",
+        "Reflect",
+        "Pair-CE",
+        "Pair-JS"
+      ],
+      "initialization_matches": true,
+      "seed": 17
+    },
+    {
+      "all_12_augmentation_summaries_match": true,
+      "evaluation_observations_match": true,
+      "groups": [
+        "Black",
+        "Reflect",
+        "Pair-CE",
+        "Pair-JS"
+      ],
+      "initialization_matches": true,
+      "seed": 29
+    },
+    {
+      "all_12_augmentation_summaries_match": true,
+      "evaluation_observations_match": true,
+      "groups": [
+        "Black",
+        "Reflect",
+        "Pair-CE",
+        "Pair-JS"
+      ],
+      "initialization_matches": true,
+      "seed": 43
+    }
+  ],
+  "run_ids": [
+    "black-s17",
+    "black-s29",
+    "black-s43",
+    "pair-ce-s17",
+    "pair-ce-s29",
+    "pair-ce-s43",
+    "pair-js-s17",
+    "pair-js-s29",
+    "pair-js-s43",
+    "reflect-s17",
+    "reflect-s29",
+    "reflect-s43"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "semantic_claim_review": "Not performed by this script; descriptive findings require a separately recorded reviewer judgment.",
+  "status": "passed",
+  "total_evaluated_inputs": 4440000,
+  "training_code_commits": [
+    "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+    "dc1562575f59737557eacf736a445bd4c0a3720b"
+  ]
+}

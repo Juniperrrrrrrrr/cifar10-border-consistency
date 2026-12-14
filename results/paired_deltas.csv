@@ -1,0 +1,4 @@
+seed,run_id_ce,run_id_js,clean_accuracy_pp,both_correct_accuracy_pp,disagreement_rate_pp,same_wrong_rate_pp,accuracy_B_pp,accuracy_R_pp,accuracy_E_pp
+17,pair-ce-s17,pair-js-s17,0.54,0.7441666667,-0.5483333333,-0.1958333333,0.4791666667,0.615,0.5208333333
+29,pair-ce-s29,pair-js-s29,-0.17,0.1616666667,-0.5433333333,0.3816666667,-0.05583333333,-0.07083333333,-0.13
+43,pair-ce-s43,pair-js-s43,0.56,0.7233333333,-0.6433333333,-0.08,0.3983333333,0.5141666667,0.4316666667

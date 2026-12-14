@@ -77,6 +77,8 @@ def _plot_magnitude(magnitude: pd.DataFrame, destination: Path) -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.25), constrained_layout=True)
     colors = {"Black": "#555555", "Reflect": "#338855", "Pair-CE": "#3377bb", "Pair-JS": "#cc6611"}
+    markers = {"Black": "o", "Reflect": "^", "Pair-CE": "s", "Pair-JS": "D"}
+    styles = {"Black": "-", "Reflect": "--", "Pair-CE": "-.", "Pair-JS": ":"}
     for axis, metric, title in zip(axes, ["disagreement_rate", "both_correct_accuracy"],
                                    ["B/R disagreement", "B/R both correct"]):
         for group in GROUP_ORDER:
@@ -86,9 +88,9 @@ def _plot_magnitude(magnitude: pd.DataFrame, destination: Path) -> None:
             grouped = selected.groupby("magnitude")[metric + "_pct"]
             mean, sd = grouped.mean(), grouped.std(ddof=1)
             axis.errorbar(mean.index, mean.to_numpy(),
-                          yerr=sd.fillna(0.0).to_numpy(), marker="o", capsize=3,
+                          yerr=sd.fillna(0.0).to_numpy(), marker=markers[group], linestyle=styles[group], capsize=3,
                           label=group, color=colors[group], linewidth=1.5)
-        axis.set(xlabel="Translation (pixels)", ylabel="Percent", title=title, xticks=[1, 2, 4])
+        axis.set(xlabel="Translation (pixels)", ylabel="B/R pairs (%)", title=title, xticks=[1, 2, 4])
         axis.grid(alpha=0.2)
     axes[1].legend(frameon=False, fontsize=8)
     fig.savefig(destination / "figure2_magnitude.pdf")

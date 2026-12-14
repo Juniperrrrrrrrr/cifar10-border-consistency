@@ -1,0 +1,36 @@
+\section{Qualitative Diagnosis and Limitations}
+\label{sec:diagnosis}
+
+\CasesFigure
+
+\paragraph{Registered cases show possible outcomes.}
+Figure~\ref{fig:cases} follows the pre-evaluation selection rule for seed 17 and magnitude four.
+Within each condition, cases are sorted by original image ID and then direction (down, left, right, up), and the first two image/shift combinations are displayed.
+Success means Pair-JS is both correct while Pair-CE is not; regression reverses that condition; same-wrong means Pair-JS predicts the same incorrect class under B and R.
+These rules select only original IDs 3 and 15 across the six displayed cases, with repeated shifts of the same originals.
+The regression and same-wrong conditions overlap and show the same two ID-15 shifts.
+The repeated content is a consequence of the registered ordering, not a selection for visual variety.
+
+The panels make the three outcome types inspectable using real pixels, labels, and saved predictions.
+Their selection is conditional on the outcomes, so they cannot estimate how prevalent those outcomes are or illustrate a representative range of classes and appearances.
+In particular, the shared errors in the regression/same-wrong panels explain why the same-wrong rate belongs beside disagreement in the quantitative analysis.
+The complete frequencies come from all saved predictions, not these selected examples.
+
+\paragraph{Scope of the observation.}
+The evidence concerns one dataset, one small backbone, three seeds, and an exploratory 12-epoch budget fixed before test access.
+It does not estimate converged 60-epoch behavior.
+Sample SD over three runs describes variation in this campaign and provides limited information about effect precision.
+The shared official test set and dependent shifts also limit how much replication is represented by the large input count.
+MPS backend nondeterminism can remain despite matched recorded initialization and augmentation schedules.
+
+The translations are artificial integer shifts of small images.
+Replication supplies one specific held-out fill, and its mixed seed-level result leaves broader transfer unresolved.
+Natural camera motions, additional datasets, other backbones, and other fill families would require separate prospective protocols.
+The current test results were not used to choose coefficients, epochs, checkpoints, seeds, or case criteria.
+The direction-by-magnitude check is explicitly post-hoc and does not replace that fixed protocol.
+
+Finally, changing the exposed border at a fixed displacement isolates an input intervention, not the network mechanism that responds to it.
+Internal zero padding and downsampling remain present in every model.
+Neither top-1 agreement nor joint correctness measures feature reliance, position encoding, calibration, or invariance to all translations.
+The clean-to-shift gap also includes relocation and loss of source content.
+Attributing that entire gap to border pixels, or attributing the JS effect to a particular internal feature mechanism, would require additional measurements.

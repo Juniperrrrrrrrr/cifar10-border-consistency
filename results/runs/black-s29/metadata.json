@@ -1,0 +1,65 @@
+{
+  "augmentation_hashes_path": "runs/black-s29/augmentations.json",
+  "code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+  "config": {
+    "batch_size": 128,
+    "cpu_threads": 4,
+    "data_root": "data",
+    "device": "mps",
+    "epochs": 12,
+    "group": "Black",
+    "lr": 0.1,
+    "purpose": "locked formal experiment",
+    "run_id": "black-s29",
+    "seed": 29
+  },
+  "device": "mps",
+  "epoch_seconds": [
+    10.018914290994871,
+    9.802987500006566,
+    9.795293458999367,
+    9.822504749987274,
+    9.823520416015526,
+    9.81253529098467,
+    9.81159050000133,
+    9.810349082981702,
+    9.797210749995429,
+    9.799767915974371,
+    9.80175133398734,
+    9.795140125002945
+  ],
+  "epochs": 12,
+  "epochs_completed": 12,
+  "final_model_sha256": "3b56b166bdf141dfa2a1d731e1dea39bd133d14bc5e6ae16c48cf6b406ea8870",
+  "group": "Black",
+  "initialization_sha256": "f2b8aa33ccfeabf288bd9028eabe95d457c402d3787c4e7a9e7209cb3ef65921",
+  "memory_measurement": "maximum observed torch MPS allocated bytes sampled after forward and backward; not a hardware peak",
+  "normalization": {
+    "manifest_sha256": "553f02397e2dd8290240daa15b0b81364364a3e20925d833f3c7bfa8a9cde39a",
+    "mean": [
+      0.49151359443082776,
+      0.48231470971200985,
+      0.4468138379970043
+    ],
+    "population_statistics": true,
+    "seed": 2026,
+    "split_sha256": "190c7a24816c19eb42b178a1d964dd73d58b13ce1239b358d78710af55bace9c",
+    "std": [
+      0.24705092701492043,
+      0.24347971893365983,
+      0.26150950634265074
+    ],
+    "test_loaded": false,
+    "train_count": 45000,
+    "validation_count": 5000
+  },
+  "original_images_processed": 540000,
+  "peak_memory_bytes": 821577472,
+  "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+  "run_id": "black-s29",
+  "seed": 29,
+  "status": "completed",
+  "torch": "2.14.1",
+  "training_seconds": 118.34344141601468,
+  "transformed_images_processed": 540000
+}

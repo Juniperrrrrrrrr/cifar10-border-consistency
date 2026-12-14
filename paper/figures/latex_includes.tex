@@ -1,0 +1,16 @@
+% Real-pixel and prediction-based figures; import at desired locations.
+\newcommand{\BorderExampleFigure}{%
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/figure1_borders.pdf}
+\caption{Identical input translation with different fills. The original CIFAR-10 test image 0 and the same four-pixel right shift with black (B), reflect (R), or replicate (E) fill share every retained pixel. Red dashed outlines mark the newly exposed columns. All images show actual pixels with nearest-neighbor display.}
+\label{fig:borders}\end{figure*}}
+\newcommand{\MagnitudeFigure}{%
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/figure2_magnitude.pdf}
+\caption{Disagreement between black-fill (B) and reflect-fill (R) predictions (left) and both-correct accuracy (right). Each magnitude contains 40,000 matched image/shift pairs per model (10,000 images, four directions), weighted equally. Marker shapes and line styles distinguish training groups in grayscale. Markers are means over three training seeds; error bars are sample standard deviations over seeds, not confidence intervals or uncertainty from treating shifts as independent images.}
+\label{fig:magnitude}\end{figure*}}
+\newcommand{\CasesFigure}{%
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/figure3_cases.pdf}
+\caption{Registered seed-17 examples at four-pixel shifts. Each triplet shows an original and its matched B/R views. Success, regression, and same-wrong conditions are defined before evaluation, selecting the first two image/shift combinations by image ID and then down/left/right/up. This selects repeated IDs; regression and same-wrong conditions overlap here and display the same two ID-15 shifts. The panels diagnose possible outcomes and do not estimate their prevalence. CE and JS denote Pair-CE and Pair-JS.}
+\label{fig:cases}\end{figure*}}

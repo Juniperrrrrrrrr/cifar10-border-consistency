@@ -157,21 +157,26 @@ def make_figures(predictions: Path, output: Path, data_root: Path) -> dict:
     fig.savefig(output / "figure1_borders.pdf")
     plt.close(fig)
 
-    # Each condition retains two slots. Missing candidates become explicit text
-    # panels, rather than being silently replaced with another condition.
-    fig, axes = plt.subplots(6, 3, figsize=(8.0, 13.2), constrained_layout=True)
+    # Each condition occupies a row of two Original/B/R triplets. Preserve
+    # the registered two slots even when no qualifying candidate is available.
+    # At CVPR full width this 12.6-inch canvas scales to approximately 0.54;
+    # labels start at 13 points so the printed figure stays legible.
+    fig, axes = plt.subplots(3, 6, figsize=(12.6, 7.7), constrained_layout=True)
     for condition_index, (condition, description) in enumerate(CONDITIONS):
         selected = cases.loc[cases.condition.eq(condition)]
+        row = condition_index
+        axes[row, 0].set_ylabel(condition.replace("_", " ").title(), fontsize=14, labelpad=10)
         for slot in range(2):
-            row = condition_index * 2 + slot
+            first_col = slot * 3
+            triplet = axes[row, first_col:first_col + 3]
             if slot >= len(selected):
-                for axis in axes[row]:
+                for axis in triplet:
                     axis.axis("off")
-                axes[row, 1].text(.5, .5,
-                                  f"{condition.replace('_', ' ').title()} — example {slot + 1}\n"
-                                  "No additional candidate satisfies the registered condition.",
-                                  ha="center", va="center", fontsize=9, wrap=True,
-                                  transform=axes[row, 1].transAxes)
+                triplet[1].text(.5, .5,
+                                f"{condition.replace('_', ' ').title()} #{slot + 1} unavailable\n"
+                                "No candidate satisfies\nthe registered condition.",
+                                ha="center", va="center", fontsize=13,
+                                transform=triplet[1].transAxes)
                 continue
             record = selected.iloc[slot]
             image_id, label = int(record.image_id), int(record.label)
@@ -179,19 +184,18 @@ def make_figures(predictions: Path, output: Path, data_root: Path) -> dict:
                 raise ValueError("Saved case labels or IDs do not match the official CIFAR-10 test set.")
             dx, dy = int(record.dx), int(record.dy)
             current = _views(dataset.data[image_id], dx, dy)
-            for col, fill in enumerate(["clean", "B", "R"]):
-                axis = axes[row, col]
+            for local_col, fill in enumerate(["clean", "B", "R"]):
+                axis = triplet[local_col]
                 _image(axis, current[fill], 0 if fill == "clean" else dx, 0 if fill == "clean" else dy)
-                suffix = "clean" if fill == "clean" else fill
-                ce_pred, js_pred = int(record["ce_" + suffix]), int(record["js_" + suffix])
-                axis.set_title("Original" if fill == "clean" else "Black (B)" if fill == "B" else "Reflect (R)", fontsize=9)
-                axis.set_xlabel(f"CE: {names[ce_pred]} ({ce_pred})\nJS: {names[js_pred]} ({js_pred})", fontsize=8)
-            axes[row, 0].set_ylabel(
-                f"{condition.replace('_', ' ').title()} #{slot + 1}\nID {image_id}; {record.direction} 4 px\n"
-                f"True: {names[label]} ({label})", fontsize=8)
-    fig.suptitle("Registered seed-17 examples: paired cross-entropy (CE) versus paired JS (JS)", fontsize=11)
+                axis.set_title("Original" if fill == "clean" else "Black (B)" if fill == "B" else "Reflect (R)", fontsize=13)
+                if fill == "clean":
+                    axis.set_xlabel(f"ID {image_id}; {record.direction} 4 px\nTrue: {names[label]} ({label})", fontsize=13)
+                else:
+                    ce_pred, js_pred = int(record["ce_" + fill]), int(record["js_" + fill])
+                    axis.set_xlabel(f"CE: {names[ce_pred]} ({ce_pred})\nJS: {names[js_pred]} ({js_pred})", fontsize=13)
+    fig.suptitle("Registered seed-17 examples: paired cross-entropy (CE) versus paired JS (JS)", fontsize=15)
     fig.supxlabel("Red dashed boxes mark exposed pixels. Selection: image ID, then down / left / right / up.\n"
-                  "Success: JS both correct, CE not; regression: reverse; same wrong: JS agrees incorrectly.", fontsize=8)
+                  "Success: JS both correct, CE not; regression: reverse; same wrong: JS agrees incorrectly.", fontsize=13)
     fig.savefig(output / "figure3_cases.png", dpi=200)
     fig.savefig(output / "figure3_cases.pdf")
     plt.close(fig)

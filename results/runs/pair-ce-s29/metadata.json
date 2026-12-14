@@ -1,0 +1,65 @@
+{
+  "augmentation_hashes_path": "runs/pair-ce-s29/augmentations.json",
+  "code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+  "config": {
+    "batch_size": 128,
+    "cpu_threads": 4,
+    "data_root": "data",
+    "device": "mps",
+    "epochs": 12,
+    "group": "Pair-CE",
+    "lr": 0.1,
+    "purpose": "locked formal experiment",
+    "run_id": "pair-ce-s29",
+    "seed": 29
+  },
+  "device": "mps",
+  "epoch_seconds": [
+    20.290762332995655,
+    20.139751792012248,
+    20.120348500000546,
+    20.1753695840016,
+    20.14289554199786,
+    20.101552959007677,
+    20.132086333003826,
+    20.12373895800556,
+    20.16664608300198,
+    20.1719342089782,
+    21.019374041003175,
+    20.977872165996814
+  ],
+  "epochs": 12,
+  "epochs_completed": 12,
+  "final_model_sha256": "c784e0e5bbe51569971d2000563df1ad1d371ec948938f69cc0931fcc830276a",
+  "group": "Pair-CE",
+  "initialization_sha256": "f2b8aa33ccfeabf288bd9028eabe95d457c402d3787c4e7a9e7209cb3ef65921",
+  "memory_measurement": "maximum observed torch MPS allocated bytes sampled after forward and backward; not a hardware peak",
+  "normalization": {
+    "manifest_sha256": "553f02397e2dd8290240daa15b0b81364364a3e20925d833f3c7bfa8a9cde39a",
+    "mean": [
+      0.49151359443082776,
+      0.48231470971200985,
+      0.4468138379970043
+    ],
+    "population_statistics": true,
+    "seed": 2026,
+    "split_sha256": "190c7a24816c19eb42b178a1d964dd73d58b13ce1239b358d78710af55bace9c",
+    "std": [
+      0.24705092701492043,
+      0.24347971893365983,
+      0.26150950634265074
+    ],
+    "test_loaded": false,
+    "train_count": 45000,
+    "validation_count": 5000
+  },
+  "original_images_processed": 540000,
+  "peak_memory_bytes": 1018270976,
+  "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+  "run_id": "pair-ce-s29",
+  "seed": 29,
+  "status": "completed",
+  "torch": "2.14.1",
+  "training_seconds": 244.01732437498868,
+  "transformed_images_processed": 1080000
+}

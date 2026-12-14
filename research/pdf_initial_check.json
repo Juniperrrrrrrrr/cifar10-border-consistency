@@ -1,0 +1,38 @@
+{
+  "pages": 10,
+  "author_metadata": "Anonymous",
+  "undefined_reference_markers": false,
+  "private_local_paths": false,
+  "fonts": [
+    "/BDGFXL+CMR9",
+    "/DURYDJ+CMTT9",
+    "/GZSISV+CMSY10",
+    "/HDBZDK+CMSY7",
+    "/IBOXGX+CMMI7",
+    "/LCNNMF+NimbusRomNo9L-Regu",
+    "/MIEDDU+NimbusRomNo9L-ReguItal",
+    "/PQILTH+CMMI9",
+    "/RAZVEJ+MSBM10",
+    "/RXMZQH+CMMI10",
+    "/UAGOMC+CMBX10",
+    "/UBXYUJ+CMTT10",
+    "/UCPVMP+NimbusRomNo9L-Medi",
+    "/UEFDXO+CMSY9",
+    "/XVGUHA+CMR7",
+    "/YSHGZJ+CMR10"
+  ],
+  "rendered_pages": [
+    "page-01.png",
+    "page-02.png",
+    "page-03.png",
+    "page-04.png",
+    "page-05.png",
+    "page-06.png",
+    "page-07.png",
+    "page-08.png",
+    "page-09.png",
+    "page-10.png"
+  ],
+  "root_visual_inspection": "All 10 pages inspected at 120dpi; no clipping or missing glyphs. First-round independent review pending.",
+  "status": "initial PDF passed deterministic/text/visual checks"
+}

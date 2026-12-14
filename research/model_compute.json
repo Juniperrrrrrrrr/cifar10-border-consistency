@@ -1,0 +1,109 @@
+{
+  "parameters": 269722,
+  "conv_linear_macs_per_image": 40551040,
+  "definition": "Conv2d and Linear forward multiply-accumulate count; excludes BN, activation, pooling, loss and backward. A MAC is one multiplication plus accumulation. This is an analytical count, not measured device FLOPs.",
+  "single_branch_transformed_images_per_run": 540000,
+  "paired_transformed_images_per_run": 1080000,
+  "layers": [
+    {
+      "layer": "conv1",
+      "type": "Conv2d",
+      "macs_per_image": 442368
+    },
+    {
+      "layer": "stage1.0.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage1.0.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage1.1.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage1.1.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage1.2.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage1.2.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage2.0.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 1179648
+    },
+    {
+      "layer": "stage2.0.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage2.1.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage2.1.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage2.2.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage2.2.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage3.0.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 1179648
+    },
+    {
+      "layer": "stage3.0.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage3.1.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage3.1.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage3.2.conv1",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "stage3.2.conv2",
+      "type": "Conv2d",
+      "macs_per_image": 2359296
+    },
+    {
+      "layer": "fc",
+      "type": "Linear",
+      "macs_per_image": 640
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "locked_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+  "compared_paths": [
+    "src/train.py",
+    "src/data.py",
+    "src/transforms.py",
+    "src/model.py",
+    "src/losses.py"
+  ],
+  "records": [
+    {
+      "run_id": "black-s17",
+      "recorded_code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "reflect-s17",
+      "recorded_code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "pair-ce-s17",
+      "recorded_code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "pair-js-s17",
+      "recorded_code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "black-s29",
+      "recorded_code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "reflect-s29",
+      "recorded_code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "pair-ce-s29",
+      "recorded_code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "pair-js-s29",
+      "recorded_code_commit": "0f072d09bf9fbddbea389cf251c75d83a148ca8d",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "black-s43",
+      "recorded_code_commit": "dc1562575f59737557eacf736a445bd4c0a3720b",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "reflect-s43",
+      "recorded_code_commit": "dc1562575f59737557eacf736a445bd4c0a3720b",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "pair-ce-s43",
+      "recorded_code_commit": "dc1562575f59737557eacf736a445bd4c0a3720b",
+      "training_sources_identical_to_locked_commit": true
+    },
+    {
+      "run_id": "pair-js-s43",
+      "recorded_code_commit": "dc1562575f59737557eacf736a445bd4c0a3720b",
+      "training_sources_identical_to_locked_commit": true
+    }
+  ],
+  "note": "Documentation/analysis tool commits occurred during the campaign; all scientific training sources are identical to the locked commit."
+}

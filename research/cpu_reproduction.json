@@ -1,0 +1,27 @@
+{
+  "source_commit": "dc1562575f59737557eacf736a445bd4c0a3720b",
+  "method": "git archive into a clean temporary directory; no data, runs, .vendor or .agents",
+  "records": [
+    {
+      "command": [
+        "python",
+        "tests/reference_check.py"
+      ],
+      "returncode": 0,
+      "stdout": "Reference checks passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "returncode": 0,
+      "stdout": "..........................                                               [100%]\n26 passed in 2.17s\n",
+      "stderr": ""
+    }
+  ]
+}

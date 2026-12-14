@@ -1,0 +1,84 @@
+{
+  "figure1": {
+    "dx": 4,
+    "dy": 0,
+    "image_id": 0,
+    "interpolation": "nearest",
+    "label": 3,
+    "source": "Official CIFAR-10 test pixels"
+  },
+  "figure3": {
+    "candidate_counts": {
+      "regression": 1741,
+      "same_wrong": 4572,
+      "success": 2119
+    },
+    "conditions": {
+      "regression": "CE both correct; JS not both correct",
+      "same_wrong": "JS predicts the same wrong class",
+      "success": "JS both correct; CE not both correct"
+    },
+    "magnitude": 4,
+    "maximum_per_condition": 2,
+    "seed": 17,
+    "selected_cases": 6,
+    "sort": [
+      "image_id",
+      [
+        "down",
+        "left",
+        "right",
+        "up"
+      ]
+    ],
+    "source_predictions": [
+      "pair-ce-s17.csv.gz",
+      "pair-js-s17.csv.gz"
+    ]
+  },
+  "protocol_lock": {
+    "budget_reason": "Single local Apple GPU; allocate approximately one GPU-hour for this course campaign, retaining all four groups and three paired seeds. Full 60-epoch grid has a conservative projected 4.35 GPU-hours. Uniformly reduce to 12 epochs before loading test data. Results are short-budget exploratory evidence, not fully converged benchmark claims.",
+    "checkpoint_selection": "last epoch",
+    "configs": [
+      "configs/black-s17.json",
+      "configs/reflect-s17.json",
+      "configs/pair-ce-s17.json",
+      "configs/pair-js-s17.json",
+      "configs/black-s29.json",
+      "configs/reflect-s29.json",
+      "configs/pair-ce-s29.json",
+      "configs/pair-js-s29.json",
+      "configs/black-s43.json",
+      "configs/reflect-s43.json",
+      "configs/pair-ce-s43.json",
+      "configs/pair-js-s43.json"
+    ],
+    "device": "mps",
+    "epochs": 12,
+    "estimated_formal_upper_seconds": 3130.7307959524915,
+    "groups": [
+      "Black",
+      "Reflect",
+      "Pair-CE",
+      "Pair-JS"
+    ],
+    "lambda": {
+      "Pair-CE": 0.0,
+      "Pair-JS": 1.0
+    },
+    "locked": true,
+    "locked_at": "2026-12-14T15:36:18.938509+08:00",
+    "optional_lambda_sweep": false,
+    "pilot_epoch_seconds": [
+      21.741186083003413
+    ],
+    "pilot_training_seconds": 21.77917854199768,
+    "requested_default_epochs": 60,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "test_access_before_lock": false
+  }
+}

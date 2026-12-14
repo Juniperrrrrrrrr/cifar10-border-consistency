@@ -5,8 +5,8 @@ AGENTS.md
 __pycache__/
 .pytest_cache/
 .venv/
-data/
-runs/
+/data/
+/runs/
 *.pt
 *.pth
 *.aux
@@ -21,3 +21,6 @@ runs/
 
 tmp/
 results/rebuilt/
+
+paper-backup*/
+paper/main_round*.pdf

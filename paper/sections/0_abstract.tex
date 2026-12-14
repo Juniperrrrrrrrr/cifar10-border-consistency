@@ -1,0 +1,8 @@
+Changing a fill can change a classifier's prediction even when every retained image pixel is identical; making the predictions agree is useful only if correctness is also preserved.
+We therefore compare two-view cross-entropy with and without consistency regularization, using matched black/reflection inputs, initialization, augmentation schedules, and batch-normalization forwards.
+The empirical course study uses CIFAR-10, ResNet-20, three training seeds, and a uniformly reduced, locked 12-epoch exploratory budget.
+Across twelve axial test shifts, mean both-correct accuracy increases from \PairCEBothCorrect\% to \PairJSBothCorrect\%, while hard-label disagreement decreases from \PairCEDisagreement\% to \PairJSDisagreement\%.
+The corresponding seed-paired changes are \DeltaBothCorrect\ percentage points and \DeltaDisagreement\ percentage points, with both pooled directions present in each seed; all uncertainties are sample standard deviations across seeds.
+Clean and held-out replicate-fill accuracy rise on average but decline in one seed, and shared wrong predictions increase slightly on average.
+An upward-shift counterexample also reduces disagreement while lowering joint correctness.
+These results support a modest aggregate benefit from consistency in this short-budget setting, with conditional failures that distinguish useful agreement from agreement alone.

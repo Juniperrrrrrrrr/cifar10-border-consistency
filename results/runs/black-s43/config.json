@@ -1,0 +1,12 @@
+{
+  "batch_size": 128,
+  "cpu_threads": 4,
+  "data_root": "data",
+  "device": "mps",
+  "epochs": 12,
+  "group": "Black",
+  "lr": 0.1,
+  "purpose": "locked formal experiment",
+  "run_id": "black-s43",
+  "seed": 43
+}

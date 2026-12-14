@@ -1,0 +1,38 @@
+\section{Introduction}
+\label{sec:intro}
+
+An integer image translation exposes a border that the original image never specified.
+Black, reflection, and replication fill supply different values in that region.
+For a fixed displacement, these inputs contain the same retained source pixels at the same locations, yet a classifier can assign different labels.
+Figure~\ref{fig:borders} makes this intervention concrete: the image geometry is fixed and only the newly exposed strip changes.
+This paired construction asks a more specific question than the usual clean-to-shift accuracy comparison, which also changes object location and removes content.
+
+\BorderExampleFigure
+
+Agreement alone does not answer whether a classifier handles that intervention well.
+A model that assigns the same incorrect class to both fills has no hard-label disagreement, but it has not classified either input correctly.
+We therefore make \emph{both-correct accuracy}, the fraction of black/reflection pairs for which both predictions match the label, the primary quality metric.
+Disagreement and same-wrong rates complete an exhaustive partition of the paired outcomes.
+Reporting all three distinguishes a useful increase in joint correctness from prediction convergence that preserves or creates common errors.
+
+This study tests an established consistency objective under this control.
+Supervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\citep{tack2022consistency}.
+We use its two-view form on black and reflection translations, without adversarial attacks.
+The decisive comparison is Pair-JS against Pair-CE: both models receive the same two supervised views, and only the JS coefficient changes.
+Matched seeds also share initial weights, image order, flips, displacements, optimization, and one concatenated batch-normalization forward.
+Single-fill Black and Reflect models provide training-strategy references with explicitly different transformed-input counts.
+
+In the locked 12-epoch CIFAR-10 ResNet-20 campaign, adding JS yields seed-paired mean changes of \DeltaBothCorrect\ percentage points (pp) in both-correct accuracy and \DeltaDisagreement\ pp in disagreement across three training seeds.
+Each seed has both favorable pooled directions.
+The result is more than convergence alone because joint correctness also rises, although the mean same-wrong rate rises by \DeltaSameWrong\ pp.
+Conditional results are less uniform: seed 29 loses clean and replicate-fill accuracy, and its upward-shift marginal loses joint correctness despite reduced disagreement.
+The empirical contribution is a matched input-fill comparison that measures joint correctness alongside agreement.
+
+The study provides three concrete pieces of evidence:
+\begin{itemize}
+\item A matched input-fill protocol that fixes translation geometry, retained pixels, and internal convolution padding while controlling the number of supervised views in the primary comparison.
+\item Complete four-group, three-seed results showing an aggregate gain in joint correctness alongside reduced disagreement under a short, fixed training budget.
+\item Seed and conditional counterexamples, plus registered real-image cases, that expose the limits of interpreting agreement as correctness.
+\end{itemize}
+Section~\ref{sec:protocol} specifies the control and metrics; Sections~\ref{sec:results} and~\ref{sec:diagnosis} present the quantitative and qualitative evidence.
+

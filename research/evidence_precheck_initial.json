@@ -1,0 +1,56 @@
+{
+  "results": [
+    {
+      "id": "clean_accuracy",
+      "value": "0.31",
+      "source": "results/paired_summary.csv",
+      "status": "value_not_found",
+      "detail": "'0.31' not found in 'results/paired_summary.csv' (1 file(s) checked) — send to the cross-model jury"
+    },
+    {
+      "id": "both_correct_accuracy",
+      "value": "0.5430555556",
+      "source": "results/paired_summary.csv",
+      "status": "value_not_found",
+      "detail": "'0.5430555556' not found in 'results/paired_summary.csv' (1 file(s) checked) — send to the cross-model jury"
+    },
+    {
+      "id": "disagreement_rate",
+      "value": "-0.5783333333",
+      "source": "results/paired_summary.csv",
+      "status": "value_not_found",
+      "detail": "'-0.5783333333' not found in 'results/paired_summary.csv' (1 file(s) checked) — send to the cross-model jury"
+    },
+    {
+      "id": "same_wrong_rate",
+      "value": "0.03527777778",
+      "source": "results/paired_summary.csv",
+      "status": "value_not_found",
+      "detail": "'0.03527777778' not found in 'results/paired_summary.csv' (1 file(s) checked) — send to the cross-model jury"
+    },
+    {
+      "id": "accuracy_B",
+      "value": "0.2738888889",
+      "source": "results/paired_summary.csv",
+      "status": "value_not_found",
+      "detail": "'0.2738888889' not found in 'results/paired_summary.csv' (1 file(s) checked) — send to the cross-model jury"
+    },
+    {
+      "id": "accuracy_R",
+      "value": "0.3527777778",
+      "source": "results/paired_summary.csv",
+      "status": "value_not_found",
+      "detail": "'0.3527777778' not found in 'results/paired_summary.csv' (1 file(s) checked) — send to the cross-model jury"
+    },
+    {
+      "id": "accuracy_E",
+      "value": "0.2741666667",
+      "source": "results/paired_summary.csv",
+      "status": "value_not_found",
+      "detail": "'0.2741666667' not found in 'results/paired_summary.csv' (1 file(s) checked) — send to the cross-model jury"
+    }
+  ],
+  "summary": {
+    "value_not_found": 7
+  }
+}
