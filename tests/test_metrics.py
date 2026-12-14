@@ -173,3 +173,46 @@ def test_analysis_refuses_validation_provenance(tmp_path):
     sidecar.write_text(json.dumps({"provenance": {"split": "test", "predictions_sha256": "stale"}}))
     with pytest.raises(ValueError, match="checksum"):
         analyze(tmp_path, tmp_path / "output", make_plot=False)
+
+
+def test_public_compact_metadata_rebuilds_all_tables_without_local_runs(tmp_path):
+    """The public prediction+metadata evidence suffices in a clean checkout."""
+    from src.analyze import COST_KEYS
+    results = tmp_path / "results"
+    predictions = results / "predictions"
+    predictions.mkdir(parents=True)
+    local_runs = tmp_path / "runs"
+    for group in ["Pair-CE", "Pair-JS"]:
+        for seed in [17, 29, 43]:
+            run_id = f"{group}-{seed}"
+            prediction = predictions / f"{run_id}.csv.gz"
+            synthetic_frame(group, seed).to_csv(prediction, index=False)
+            (predictions / f"{run_id}.json").write_text(json.dumps({"provenance": {
+                "split": "test", "predictions_sha256": hashlib.sha256(prediction.read_bytes()).hexdigest()}}))
+            compact = {
+                "training_seconds": 120.5, "peak_memory_bytes": 12345678,
+                "original_images_processed": 90000, "transformed_images_processed": 180000,
+                "epochs": 2, "device": "synthetic-cpu", "initialization_sha256": "synthetic-shared-init",
+                "epoch_seconds": [60.0, 60.5],
+            }
+            local = local_runs / run_id
+            public = results / "runs" / run_id
+            local.mkdir(parents=True)
+            public.mkdir(parents=True)
+            (local / "metadata.json").write_text(json.dumps({**compact, "private_training_fields": "not needed"}))
+            (public / "metadata.json").write_text(json.dumps(compact))
+    local_output = tmp_path / "local-tables"
+    clean_output = tmp_path / "clean-tables"
+    local_report = analyze(predictions, local_output, runs_root=local_runs, make_plot=False)
+    # This nonexistent runs root represents a clean checkout with only public
+    # compact results/runs metadata; no checkpoint or original dataset exists.
+    clean_report = analyze(predictions, clean_output, runs_root=tmp_path / "no-local-runs", make_plot=False)
+    assert local_report == clean_report
+    assert len(list(local_output.glob("*.csv"))) == 8
+    for local_table in local_output.glob("*.csv"):
+        pd.testing.assert_frame_equal(pd.read_csv(local_table), pd.read_csv(clean_output / local_table.name))
+    summary = pd.read_csv(clean_output / "summary.csv")
+    assert summary.metadata_available.all()
+    assert summary[COST_KEYS].notna().all().all()
+    assert summary.training_seconds.eq(120.5).all()
+    assert summary.mean_epoch_seconds.eq(60.25).all()

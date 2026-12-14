@@ -76,4 +76,19 @@
 
 ## 尚需完成
 
-新鲜上下文 reviewer 的查新验证，以及 Tang 2019 可访问全文范围核对仍未完成。即使以后通过同家族 reviewer，也只能记录 provisional，不能声称获得不同模型家族的独立接受。训练结果尚不在此子任务范围内，本文档没有填入任何项目效果数值。
+本记录初次生成时，fresh-context reviewer 查新验证尚未完成；后续有界 Phase C 见下方增补。Tang 2019 可访问全文范围核对仍未完成。训练结果尚不在此子任务范围内，本文档没有填入任何项目效果数值。
+
+## Phase C 后增补：损失直接先例与输入补边邻作
+
+日期：2026-12-14，Asia/Shanghai。输入为真实 reviewer 产物 `research/novelty_review.md`。该 reviewer 在有界公开文献范围内给出 PROCEED WITH CAUTION、5/10；未核验代码、运行或论文，未宣称 novelty PASS。按其 provenance，实际 runtime 身份与模型家族独立性未获得 host attestation，故 independence unknown、acceptance provisional。不能把请求的模型名当作实际身份确认。
+
+执行者随后实际发出 `Tack "Consistency Regularization for Adversarial Robustness" AAAI 2022` 与 `site:arxiv.org "Consistency Regularization for Adversarial Robustness"` 查询，并核验以下原始/作者来源：
+
+- Tack, Jihoon; Yu, Sihyun; Jeong, Jongheon; Kim, Minseon; Hwang, Sung Ju; Shin, Jinwoo，*Consistency Regularization for Adversarial Robustness*，AAAI 2022，36(8):8414–8422，DOI `10.1609/aaai.v36i8.20817`。AAAI landing page 被 BotStopper 拒绝，但 [官方 PDF](https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf)、[作者 arXiv](https://arxiv.org/abs/2103.04623)、[KAIST 作者机构记录](https://pure.kaist.ac.kr/en/publications/consistency-regularization-for-adversarial-robustness/)可读。实际读取 PDF 方法/目标段落（PDF 第 3–4 页）：两项监督对抗目标平均加两视图 JS，标准 AT 特例使用 CE、包含对抗内层最大化及温度缩放。没有通读整篇；不把它称为与本项目完全相同的训练。新增 bib key `tack2022consistency`，明确 mean-CE+two-view-JS 本身已有直接先例。
+- Shahnaz, Mosammath; Mollah, Ayatullah Faruk，*On the Performance of Convolutional Neural Networks with Resizing and Padding*，Springer LNNS 404，pp. 51–62。出版者推荐引用年为 2023，first-online 为 2022-06-28。[出版者摘要及引用块](https://link.springer.com/chapter/10.1007/978-981-19-0105-8_6)已读，全文不可读。直接邻作研究输入 resize/pad 与背景估计，不据摘要声称已排除本协议全部重合。新增 bib key `shahnaz2023resizing`。
+- Li, Zhiwei; Pang, Yitian; Wang, Weining; Sun, Zhenan; Li, Qi，*TTP: Test-Time Padding for Adversarial Detection and Robust Adaptation on Vision-Language Models*。[arXiv:2512.16523](https://arxiv.org/abs/2512.16523)，首版 2025-12-18、更新 2026-03-23，作者记录称 CVPR 2026 accepted，正式 proceedings 未进一步核验。仅读摘要/元数据：以输入空间补边改变 VLM 特征、进行检测与推理时适配。作为查新邻作保留，不扩大本研究的实验证据范围。
+- Hajbi, Anas，*Closing Equivariance Shortcuts: Per-Channel Normalized Regularization, Cross-Architecture Symmetry Transfer, and Modular Equivariance Buffering*，[arXiv:2612.08152](https://arxiv.org/abs/2612.08152)，作者记录首版 2026-12-01，未核实正式 venue。实际读 [§5.3 边界控制](https://arxiv.org/html/2612.08152v1)：比较 circular-wrap 与 zero-filled shift augmentation；主损失为特征等变性约束，非本项目 B/R 概率 JS。只读该段及摘要，未通读全文。保留在检索审计，防止对“受控补边比较”作宽泛首创宣称。
+
+采纳内容：将定位措辞收紧为 controlled empirical adaptation/extension，更新 related-work 的 Phase C 状态；两视图 JS 的最近代数先例加入 Tack；直接输入预处理邻作加入 Shahnaz–Mollah；保留 reviewer 对 Yang 的 2024 引用年修正。所有变更仅为文献与定位，不改变已锁定实验设置，也不转录任何他人实验成绩到本项目结果。
+
+可供 `aris_log.md` 合并的实际执行条目：**2026-12-14｜ARIS novelty-check（commit 676f77f0b4bb0d6e76a9188517f550d60fe4b1e6）Phase C 反馈整合｜输入 research/novelty_review.md 与公开原始来源｜实际核验 AAAI 官方目标段落、arXiv/作者机构元数据、Springer 摘要与引用块、Hajbi §5.3｜更新 research/related_work.md、paper/references.bib、research/search_log.md｜采纳 Tack 的直接目标先例与输入补边邻作，保留 provisional/independence unknown；不宣称全文或实验审计完成。**

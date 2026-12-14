@@ -23,3 +23,10 @@
 - `experiment-plan`预算落实：完整60轮网格保守4.35GPU小时，本地约1GPU小时课程预算下统一12轮，四组三种子共12次，测试前锁定且不加lambda sweep。
 - `run-experiment`实际启动本地MPS固定campaign；`monitor-experiment`将以epochs.csv、metadata与进程状态收集证据。
 - fresh实现审阅二轮：25项测试和CPU reference通过，已解决测试门禁、E仅最终测试、来源sidecar和中断重启。审阅配置gpt-6-astra/xhigh，runtime身份无独立attestation；同族provisional，非独立科学接受。原始回复保留implement-stage/SILENT_ASSUMPTION_SWEEP*.json。
+
+## 2026-12-14 — 查新复核与后续准备
+- `novelty-check`实际Phase A/B/D：公开检索、最近邻表、范围差异和可证伪问题，见related_work.md和search_log.md。
+- fresh Phase C实际返回PROCEED WITH CAUTION（5/10），建议受控实证扩展定位；新增Tack等AAAI2022作为双视图meanCE+JS直接先例，Yang书目年份已按出版社改2024。未找到完全匹配协议不等于证明新颖性；不可用全文明确列出。
+- reviewer配置gpt-6-astra/xhigh，真实runtime型号无host attestation，独立性unknown、接受provisional；见novelty_review.md和novelty_review_trace.json。
+- `analyze-results`实际用于实现可复算预测指标、按种子差值和图2；仅合成测试通过，正式科学解释待campaign结束。
+- `result-to-claim`已读取，证据门和叙事生成工具正在准备，不记录为已完成科学判断。

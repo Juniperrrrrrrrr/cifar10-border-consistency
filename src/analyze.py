@@ -98,6 +98,13 @@ def _plot_magnitude(magnitude: pd.DataFrame, destination: Path) -> None:
 
 def analyze(predictions: Path, output: Path, runs_root: Path = PROJECT_ROOT / "runs",
             make_plot: bool = True) -> dict:
+    """Rebuild every table without checkpoints or original image data.
+
+    Cost metadata are read from local runs first, then the public compact
+    results/runs evidence alongside results/predictions. Prediction CSVs, their
+    evaluation sidecars, COST_KEYS and epoch_seconds are sufficient to rebuild
+    all tables in a clean checkout; full training directories are optional.
+    """
     files = sorted(set(predictions.glob("*.csv.gz")) | set(predictions.glob("*.csv")))
     if not files:
         raise FileNotFoundError(f"No prediction CSV files in {predictions}")
@@ -124,7 +131,9 @@ def analyze(predictions: Path, output: Path, runs_root: Path = PROJECT_ROOT / "r
         row = {**base, **_pct_row(result["overall"]), **result["integrity"],
                "sample_signature": _sample_signature(frame)}
         metadata_path = runs_root / result["run_id"] / "metadata.json"
-        if metadata_path.exists():
+        if not metadata_path.is_file():
+            metadata_path = predictions.parent / "runs" / result["run_id"] / "metadata.json"
+        if metadata_path.is_file():
             metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
             row.update({key: metadata.get(key) for key in COST_KEYS})
             durations = metadata.get("epoch_seconds", [])
@@ -132,13 +141,13 @@ def analyze(predictions: Path, output: Path, runs_root: Path = PROJECT_ROOT / "r
         else:
             row.update({key: None for key in COST_KEYS})
             row["mean_epoch_seconds"] = None
-        row["metadata_available"] = metadata_path.exists()
+        row["metadata_available"] = metadata_path.is_file()
         rows.append(row)
         magnitude_rows.extend({**base, **_pct_row(item)} for item in result["by_magnitude"])
         direction_rows.extend({**base, **_pct_row(item)} for item in result["by_direction"])
         provenance.append({"run_id": result["run_id"], "prediction_file": path.name,
                            "prediction_sha256": prediction_sha256,
-                           "metadata_available": metadata_path.exists()})
+                           "metadata_available": metadata_path.is_file()})
     summary = pd.DataFrame(rows).sort_values(["group", "seed"])
     magnitude = pd.DataFrame(magnitude_rows).sort_values(["group", "seed", "magnitude"])
     directions = pd.DataFrame(direction_rows).sort_values(["group", "seed", "direction"])

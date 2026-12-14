@@ -1,0 +1,121 @@
+{
+  "skill": "novelty-check",
+  "phase": "C",
+  "purpose": "fresh-literature-verification",
+  "date": "2026-12-14",
+  "timestamp": "2026-12-14T15:39:13+08:00",
+  "backend": "codex",
+  "transport": "native",
+  "tool": "collaboration.spawn_agent",
+  "agent_id": "/root/novelty_review",
+  "agent_id_source": "host task name (canonical path; not runtime model attestation)",
+  "requested_reviewer_model": "gpt-6-astra",
+  "requested_reviewer_effort": "xhigh",
+  "configured_model_source": "host_spawn_configuration (declared in delegated task)",
+  "reported_reviewer_model": null,
+  "reported_reviewer_effort": null,
+  "actual_runtime_identity_available": false,
+  "host_identity_attestation_available": false,
+  "executor_model": null,
+  "reviewer_model": "gpt-6-astra",
+  "reviewer_model_source": "requested",
+  "model_family": null,
+  "review_independence": "unknown",
+  "independence_verified": false,
+  "acceptance_status": "provisional",
+  "review_completed": true,
+  "review_scope_complete": true,
+  "scope_definition": "Bounded independent literature and metadata check of supplied protocol, with explicit unavailable-full-text findings; not exhaustive novelty certification",
+  "full_text_coverage_complete": false,
+  "exhaustive_search": false,
+  "review_positive": false,
+  "verdict": "PROCEED WITH CAUTION",
+  "score": 5,
+  "score_out_of": 10,
+  "status": "ok",
+  "novelty_pass": false,
+  "files_referenced": [
+    "research/related_work.md",
+    "research/search_log.md",
+    "research/protocol.md",
+    "paper/references.bib",
+    ".agents/skills/novelty-check/SKILL.md",
+    ".agents/skills/shared-references/reviewer-backends.md",
+    ".agents/skills/shared-references/review-tracing.md"
+  ],
+  "raw_response_path": "research/novelty_review.md",
+  "full_trace_path": ".aris/traces/novelty-check/2026-12-14_run99",
+  "searched_claims": [
+    "matched input B/R fill sensitivity",
+    "increment of two-view JS over same two-view CE",
+    "held-out replication fill transfer",
+    "distinction from architectural padding and equivariance"
+  ],
+  "queries": [
+    "\"padding\" \"consistency\" \"Jensen\" image",
+    "\"border\" \"reflect\" \"classification\" \"consistency\"",
+    "\"The Impact of Padding on Image Classification\" pdf",
+    "\"input padding\" classification robustness consistency 2024 2025 2026",
+    "\"TTP: Test-Time Padding\" site:arxiv.org",
+    "\"padding\" \"consistency regularization\" image classification",
+    "\"reflection padding\" \"Jensen-Shannon\"",
+    "\"image border\" \"consistency\" classification augmentation",
+    "\"padding\" \"translation\" \"consistency\" after:2026-06-14 site:arxiv.org/abs",
+    "\"reflect\" \"replicate\" \"classification\" \"consistency\" site:arxiv.org",
+    "\"Consistency Regularization for Adversarial Robustness\" ICML 2021",
+    "\"The Impact of Padding on Image Classification\" site:unict.it",
+    "\"padding\" \"Jensen-Shannon\" \"border\" after:2024-01-01",
+    "\"border fill\" \"consistency\" CIFAR",
+    "\"padding\" \"paired\" \"CIFAR-10\" \"reflection\"",
+    "\"Consistency Regularization for Adversarial Robustness\" \"8414\" \"8422\" site:ojs.aaai.org",
+    "\"AugMix\" site:iclr.cc/virtual_2020 \"2020\"",
+    "\"On Translation Invariance in CNNs\" \"14274\" site:openaccess.thecvf.com",
+    "\"padding\" \"consistency\" after:2026-06-14 before:2026-12-15 site:arxiv.org/abs CIFAR"
+  ],
+  "new_neighbors": [
+    {
+      "name": "Tack et al., Consistency Regularization for Adversarial Robustness",
+      "year": 2022,
+      "url": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf"
+    },
+    {
+      "name": "Shahnaz and Mollah, On the Performance of Convolutional Neural Networks with Resizing and Padding",
+      "year": 2023,
+      "url": "https://link.springer.com/chapter/10.1007/978-981-19-0105-8_6"
+    },
+    {
+      "name": "Li et al., TTP",
+      "url": "https://arxiv.org/abs/2512.16523"
+    },
+    {
+      "name": "Hajbi, Closing Equivariance Shortcuts",
+      "url": "https://arxiv.org/abs/2612.08152"
+    }
+  ],
+  "actual_corrections": [
+    {
+      "files": [
+        "paper/references.bib",
+        "research/related_work.md"
+      ],
+      "entry": "yang2023random",
+      "field": "citation year",
+      "old": 2023,
+      "new": 2024,
+      "note": "Retain cite key; preserve AusDM 2023 and first-online 2023-12-05 separately",
+      "source": "https://link.springer.com/chapter/10.1007/978-981-99-8696-5_1"
+    }
+  ],
+  "unavailable_fulltexts": [
+    "Tang 2019 publisher subscription text",
+    "Shahnaz and Mollah publisher subscription text",
+    "Islam final journal text (selected public preprint sections read)"
+  ],
+  "access_failures": [
+    "Gavrikov CVF HTML: internal error; author repository citation checked",
+    "AAAI landing page: access denied; official CDN PDF accessible",
+    "Yang Springer downloadable BibTeX: internal error; on-page recommended citation checked"
+  ],
+  "verdict_limits_source": ".agents/skills/novelty-check/SKILL.md (read directly; limits not included verbatim in initial delegated prompt)",
+  "outside_personal_research_accessed": false
+}
