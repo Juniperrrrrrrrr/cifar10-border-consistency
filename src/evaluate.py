@@ -131,11 +131,51 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+
+def load_protocol_lock(project_root: Path | None = None) -> dict:
+    """Require an explicitly locked final-test protocol, not just a file."""
+    root = PROJECT_ROOT if project_root is None else Path(project_root)
+    path = root / "research" / "protocol_lock.json"
+    if not path.is_file():
+        raise RuntimeError("Final test access requires research/protocol_lock.json.")
+    lock = json.loads(path.read_text(encoding="utf-8"))
+    if lock.get("locked") is not True:
+        raise RuntimeError("Final test access requires locked == true.")
+    if not isinstance(lock.get("configs"), list) or not lock["configs"]:
+        raise RuntimeError("The locked protocol must enumerate registered config files.")
+    return lock
+
+
+def validate_registered_checkpoint(state: dict, lock: dict, project_root: Path | None = None) -> str:
+    """Bind final test access to a complete, registered checkpoint config."""
+    root = PROJECT_ROOT if project_root is None else Path(project_root)
+    config = state.get("config")
+    if not isinstance(config, dict):
+        raise RuntimeError("Checkpoint has no training config.")
+    for field in ["run_id", "group", "seed", "epochs"]:
+        if field not in config:
+            raise RuntimeError(f"Checkpoint config lacks {field}.")
+    if config["group"] != state.get("group") or int(config["seed"]) != int(state.get("seed", -1)):
+        raise RuntimeError("Checkpoint group/seed disagree with its config.")
+    registered = []
+    for config_path in lock["configs"]:
+        path = Path(config_path)
+        if not path.is_absolute():
+            path = root / path
+        registered.append(json.loads(path.read_text(encoding="utf-8")))
+    if not any(config == candidate for candidate in registered):
+        raise RuntimeError("Checkpoint config does not match any locked registered config.")
+    if int(state.get("epoch", -1)) != int(config["epochs"]) or int(config["epochs"]) < 1:
+        raise RuntimeError("Final test requires the last registered training epoch checkpoint.")
+    if config.get("max_steps"):
+        raise RuntimeError("Truncated smoke configurations cannot enter the final test.")
+    return str(config["run_id"])
+
+
 def evaluate(args: argparse.Namespace) -> dict:
     """Load a checkpoint only after checking the final-test protocol gate."""
+    locked_protocol = load_protocol_lock()
     lock = PROJECT_ROOT / "research" / "protocol_lock.json"
-    if args.split == "test" and not lock.is_file():
-        raise RuntimeError("Final test access requires research/protocol_lock.json.")
     if args.batch_size < 1:
         raise ValueError("batch-size must be positive")
     # Delay imports so prediction summaries and their unit tests need no device.
@@ -150,18 +190,14 @@ def evaluate(args: argparse.Namespace) -> dict:
     if output.exists() and not args.overwrite:
         raise FileExistsError(f"Refusing to replace predictions without --overwrite: {output}")
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    run_id = validate_registered_checkpoint(state, locked_protocol)
     model = ResNet20()
     model.load_state_dict(state["model"])
     device = torch.device(args.device)
     model.to(device).eval()
-    dataset = CIFAR10(root=str(args.data_root), train=args.split != "test", download=False)
-    if args.split == "validation":
-        with np.load(Path(args.data_root) / "split.npz") as split:
-            image_ids = np.asarray(split["val_indices"], dtype=np.int64)
-    else:
-        image_ids = np.arange(len(dataset), dtype=np.int64)
+    dataset = CIFAR10(root=str(args.data_root), train=False, download=False)
+    image_ids = np.arange(len(dataset), dtype=np.int64)
     mean, std = state["mean"], state["std"]
-    run_id = checkpoint.parent.name
     group, seed = str(state["group"]), int(state["seed"])
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(output.name + f".tmp-{os.getpid()}")
@@ -194,7 +230,7 @@ def evaluate(args: argparse.Namespace) -> dict:
         temporary.unlink(missing_ok=True)
         raise
     summary["provenance"] = {
-        "split": args.split, "checkpoint_sha256": _sha256(checkpoint),
+        "split": "test", "checkpoint_sha256": _sha256(checkpoint),
         "predictions_sha256": _sha256(output), "evaluation_seconds": elapsed,
         "device": str(device),
         "protocol_lock_sha256": _sha256(lock) if lock.exists() else None,
@@ -216,7 +252,6 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=500)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--data-root", type=Path, default=PROJECT_ROOT / "data")
-    parser.add_argument("--split", choices=["test", "validation"], default="test")
     parser.add_argument("--overwrite", action="store_true")
     evaluate(parser.parse_args())
 

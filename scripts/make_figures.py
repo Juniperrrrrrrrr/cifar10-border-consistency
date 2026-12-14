@@ -9,6 +9,7 @@ alphabetic direction (down, left, right, up). No candidates are substituted.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -19,7 +20,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 import numpy as np
 import pandas as pd
 
-from src.evaluate import metrics_from_frame
+from src.evaluate import load_protocol_lock, metrics_from_frame
 
 CONDITIONS = [
     ("success", "JS both correct; CE not both correct"),
@@ -39,6 +40,10 @@ def _find_predictions(directory: Path, group: str) -> tuple[Path, pd.DataFrame]:
             matches.append(path)
     if len(matches) != 1:
         raise ValueError(f"Expected exactly one seed-17 {group} prediction CSV, found {len(matches)}.")
+    sidecar = matches[0].with_name(matches[0].name.removesuffix(".csv.gz").removesuffix(".csv") + ".json")
+    evidence = json.loads(sidecar.read_text(encoding="utf-8")).get("provenance", {})
+    if evidence.get("split") != "test" or evidence.get("predictions_sha256") != hashlib.sha256(matches[0].read_bytes()).hexdigest():
+        raise ValueError("Figure cases require verified final-test prediction provenance.")
     frame = pd.read_csv(matches[0])
     metrics_from_frame(frame, require_full_grid=True)
     return matches[0], frame
@@ -128,11 +133,8 @@ def _views(pixels, dx: int, dy: int) -> dict:
 
 def make_figures(predictions: Path, output: Path, data_root: Path) -> dict:
     lock = PROJECT_ROOT / "research" / "protocol_lock.json"
-    if not lock.is_file():
-        raise RuntimeError("Reading official test images requires research/protocol_lock.json.")
-    # Read the lock as an explicit provenance artifact before constructing the
-    # official dataset. The schema is defined by the campaign protocol.
-    lock_content = json.loads(lock.read_text(encoding="utf-8"))
+    # Parse the final-test lock before constructing the official dataset.
+    lock_content = load_protocol_lock(PROJECT_ROOT)
     ce_path, ce = _find_predictions(predictions, "Pair-CE")
     js_path, js = _find_predictions(predictions, "Pair-JS")
     cases, counts = select_cases(ce, js)

@@ -1,5 +1,6 @@
 """Synthetic checks only: none of these fixtures are CIFAR-10 results."""
 import json
+import hashlib
 
 import numpy as np
 import pandas as pd
@@ -89,7 +90,10 @@ def test_rebuilds_tables_from_gzip_predictions(tmp_path):
     predictions.mkdir()
     for group in ["Pair-CE", "Pair-JS"]:
         for seed in [17, 29, 43]:
-            synthetic_frame(group, seed).to_csv(predictions / f"{group}-{seed}.csv.gz", index=False)
+            prediction = predictions / f"{group}-{seed}.csv.gz"
+            synthetic_frame(group, seed).to_csv(prediction, index=False)
+            (predictions / f"{group}-{seed}.json").write_text(json.dumps({"provenance": {
+                "split": "test", "predictions_sha256": hashlib.sha256(prediction.read_bytes()).hexdigest()}}))
     result = analyze(predictions, output, runs_root=tmp_path / "runs", make_plot=False)
     assert result["n_runs"] == 6
     assert result["n_paired_seeds"] == 3
@@ -121,3 +125,51 @@ def test_one_training_seed_has_undefined_sample_standard_deviation():
     assert result.mean_pp.eq(5.0).all()
     assert result.sample_std_pp.isna().all()
     assert result.n_seeds.eq(1).all()
+
+
+def test_protocol_lock_must_be_explicitly_true_with_registered_configs(tmp_path):
+    from src.evaluate import load_protocol_lock
+    folder = tmp_path / "research"
+    folder.mkdir()
+    lock_path = folder / "protocol_lock.json"
+    for value in [{}, {"locked": False}, {"locked": "true"}, {"locked": True, "configs": []}]:
+        lock_path.write_text(json.dumps(value))
+        with pytest.raises(RuntimeError):
+            load_protocol_lock(tmp_path)
+    lock_path.write_text(json.dumps({"locked": True, "configs": ["configs/run.json"]}))
+    assert load_protocol_lock(tmp_path)["locked"] is True
+
+
+def test_checkpoint_must_match_locked_configuration(tmp_path):
+    from src.evaluate import validate_registered_checkpoint
+    (tmp_path / "configs").mkdir()
+    config = {"run_id": "pair-js-s17", "group": "Pair-JS", "seed": 17, "epochs": 60}
+    (tmp_path / "configs/run.json").write_text(json.dumps(config))
+    lock = {"locked": True, "configs": ["configs/run.json"]}
+    state = {"config": config.copy(), "group": "Pair-JS", "seed": 17, "epoch": 60}
+    assert validate_registered_checkpoint(state, lock, tmp_path) == "pair-js-s17"
+    for field, value in [("epochs", 1), ("run_id", "unregistered")]:
+        altered = {**state, "config": {**config, field: value}}
+        with pytest.raises(RuntimeError, match="does not match"):
+            validate_registered_checkpoint(altered, lock, tmp_path)
+    with pytest.raises(RuntimeError, match="group/seed"):
+        validate_registered_checkpoint({**state, "seed": 29}, lock, tmp_path)
+    with pytest.raises(RuntimeError, match="last registered"):
+        validate_registered_checkpoint({**state, "epoch": 59}, lock, tmp_path)
+    truncated_config = {**config, "max_steps": 3}
+    (tmp_path / "configs/run.json").write_text(json.dumps(truncated_config))
+    with pytest.raises(RuntimeError, match="Truncated smoke"):
+        validate_registered_checkpoint({**state, "config": truncated_config}, lock, tmp_path)
+
+
+def test_analysis_refuses_validation_provenance(tmp_path):
+    prediction = tmp_path / "Pair-CE-17.csv.gz"
+    synthetic_frame().to_csv(prediction, index=False)
+    sidecar = tmp_path / "Pair-CE-17.json"
+    sidecar.write_text(json.dumps({"provenance": {"split": "validation",
+                                               "predictions_sha256": hashlib.sha256(prediction.read_bytes()).hexdigest()}}))
+    with pytest.raises(ValueError, match="Only final-test"):
+        analyze(tmp_path, tmp_path / "output", make_plot=False)
+    sidecar.write_text(json.dumps({"provenance": {"split": "test", "predictions_sha256": "stale"}}))
+    with pytest.raises(ValueError, match="checksum"):
+        analyze(tmp_path, tmp_path / "output", make_plot=False)

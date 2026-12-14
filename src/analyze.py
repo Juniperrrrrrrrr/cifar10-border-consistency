@@ -104,6 +104,16 @@ def analyze(predictions: Path, output: Path, runs_root: Path = PROJECT_ROOT / "r
     rows, magnitude_rows, direction_rows, provenance = [], [], [], []
     seen = set()
     for path in files:
+        sidecar_path = path.with_name(path.name.removesuffix(".csv.gz").removesuffix(".csv") + ".json")
+        if not sidecar_path.is_file():
+            raise ValueError(f"Final-test evaluation provenance is missing for {path.name}.")
+        sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+        evidence = sidecar.get("provenance", {})
+        prediction_sha256 = hashlib.sha256(path.read_bytes()).hexdigest()
+        if evidence.get("split") != "test":
+            raise ValueError(f"Only final-test predictions may enter result tables: {path.name}.")
+        if evidence.get("predictions_sha256") != prediction_sha256:
+            raise ValueError(f"Prediction provenance checksum differs: {path.name}.")
         frame = pd.read_csv(path)
         result = metrics_from_frame(frame, require_full_grid=True)
         identity = (result["group"], result["seed"])
@@ -127,7 +137,7 @@ def analyze(predictions: Path, output: Path, runs_root: Path = PROJECT_ROOT / "r
         magnitude_rows.extend({**base, **_pct_row(item)} for item in result["by_magnitude"])
         direction_rows.extend({**base, **_pct_row(item)} for item in result["by_direction"])
         provenance.append({"run_id": result["run_id"], "prediction_file": path.name,
-                           "prediction_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                           "prediction_sha256": prediction_sha256,
                            "metadata_available": metadata_path.exists()})
     summary = pd.DataFrame(rows).sort_values(["group", "seed"])
     magnitude = pd.DataFrame(magnitude_rows).sort_values(["group", "seed", "magnitude"])

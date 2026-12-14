@@ -1,0 +1,126 @@
+{
+  "review_round": 1,
+  "review_scope": "Fresh-context ARIS research-implement-feature Phase 4; no base commit exists, so primary source files were inspected directly. No project-external personal research was read.",
+  "reviewer": {
+    "requested_model": "gpt-6-astra",
+    "requested_effort": "xhigh",
+    "configured_model": "gpt-6-astra",
+    "configured_effort": "xhigh",
+    "identity_evidence": "Parent reports host spawn configuration: fork_turns=none, model=gpt-6-astra, reasoning_effort=xhigh; host returned task_name /root/implementation_review. Host did not return an independent runtime model attestation.",
+    "reported_actual_identity": null,
+    "review_independence": "same-family",
+    "independence_basis": "Configured reviewer and executor are in the GPT family; runtime reviewer identity was not independently returned.",
+    "acceptance_status": "provisional",
+    "identity_status": "unknown runtime identity; configured route known"
+  },
+  "undeclared": [
+    {
+      "site": "src/model.py:47-63; research/protocol.md, model specification",
+      "decision": "Use convolution Kaiming-normal fan_out initialization, BN weight=1/bias=0, and PyTorch-default linear initialization. This is declared in the protocol but missing from the assumption ledger.",
+      "why_it_matters": "The brief specifies architecture and shared initialization across treatments, not its distribution. The chosen initialization is part of the reproducible training recipe. The shared seed mechanism itself is correct.",
+      "class": "semantic"
+    },
+    {
+      "site": "src/train.py:61",
+      "decision": "Apply weight_decay=0.0005 to model.parameters() without exclusions, including BatchNorm affine parameters and biases.",
+      "why_it_matters": "The brief names a weight-decay coefficient but does not resolve which parameters receive it. Decay of normalization parameters and biases changes the optimization recipe, even though all four groups consistently share it.",
+      "class": "semantic"
+    },
+    {
+      "site": "src/train.py:54-78,103-105,123-137",
+      "decision": "Report training_seconds from immediately before the epoch loop through epoch logging/checkpoint saves, excluding data loading, normalization tensor preparation, model creation and optimizer setup. MPS memory is sampled current allocated memory and includes the full resident training-split source dataset tensor. The sampling limitation is declared in the protocol, but these cost semantics are absent from the ledger.",
+      "why_it_matters": "The study compares training time and memory between single- and paired-input groups. Readers need the measured scope to interpret these costs; sampled allocated memory is not an exact hardware peak or model-only footprint.",
+      "class": "semantic"
+    },
+    {
+      "site": "src/train.py:45-48; scripts/campaign.py:11-17",
+      "decision": "An existing run directory always blocks training, while the campaign tries to restart an incomplete/failed run using the same run_id. No archive/new-attempt or resume policy is declared.",
+      "why_it_matters": "The brief requires failures and reruns to remain separately recorded. The current policy preserves old files but prevents the advertised campaign from progressing after interruption.",
+      "class": "interface"
+    }
+  ],
+  "stale_rows": [
+    {
+      "id": "A008",
+      "site": "src/evaluate.py:136-138",
+      "declared": "Test pickle is not deserialized until protocol lock.",
+      "actual": "The direct evaluation entry point checks only existence of protocol_lock.json, not locked=true or a checkpoint's inclusion in the locked plan.",
+      "evidence": "With a synthetic temporary lock containing {\"locked\":false}, a mocked torch.load was reached. No real checkpoint or dataset was read.",
+      "disposition": "Implementation gap, not a reason to weaken the ledger requirement."
+    }
+  ],
+  "semantic_undeclared": 3,
+  "verdict": "gaps",
+  "functional_defects": [
+    {
+      "id": "F1",
+      "priority": "P1",
+      "site": "src/evaluate.py:136-157",
+      "defect": "Final-test gate accepts an existing but unlocked protocol file, and does not verify that the checkpoint is a completed final epoch from the registered campaign.",
+      "impact": "The supported direct CLI can touch the official test set with a pilot or interrupted checkpoint before the registered final evaluation.",
+      "evidence": "Mocked checkpoint loader was reached with {\"locked\":false}. The code has no checkpoint config/epoch comparison.",
+      "scoped_fix": "Parse the existing lock, require locked=true, require an included formal config and its final epoch before dataset construction."
+    },
+    {
+      "id": "F2",
+      "priority": "P1",
+      "site": "src/evaluate.py:158-181,219",
+      "defect": "The validation CLI uses the same B/R/E grid as final testing and is allowed before any lock.",
+      "impact": "E is supposed to be reserved for final testing; validation inspection can expose the nominally unseen fill during design decisions.",
+      "evidence": "A one-image synthetic validation run without a lock wrote 12 E rows. No CIFAR-10 test data were loaded.",
+      "scoped_fix": "Remove unsupported validation evaluation or keep pre-final validation limited to the permitted fills."
+    },
+    {
+      "id": "F3",
+      "priority": "P2",
+      "site": "src/analyze.py:101-131",
+      "defect": "Analysis ignores evaluation sidecars and never preserves or checks their split provenance.",
+      "impact": "Validation output from the supported evaluator is accepted as a complete-grid result and exported with no split label, allowing it to be mistaken for final-test evidence.",
+      "evidence": "The synthetic validation evaluator output rebuilt successfully; neither summary.csv nor analysis source provenance contained split=validation.",
+      "scoped_fix": "Use the existing evaluator sidecar to require final-test provenance for the final analysis path, and retain it in output provenance."
+    },
+    {
+      "id": "F4",
+      "priority": "P2",
+      "site": "scripts/campaign.py:11-17; src/train.py:45-48",
+      "defect": "Rerunning campaign after an incomplete or failed run dispatches train with the same occupied directory, which immediately raises FileExistsError.",
+      "impact": "An ordinary training interruption cannot be recovered using the campaign command, despite its completed-run skip logic.",
+      "evidence": "In a temporary directory, invoking train for an existing runs/pair-ce-s17 directory raises FileExistsError before any data/model access.",
+      "scoped_fix": "Explicitly archive failed/incomplete attempts under separate names or implement the intended resume policy; preserve their records."
+    }
+  ],
+  "positive_findings": [
+    "Per-original-ID flip and nonzero displacement arrays are deterministic for seed/epoch and shared by all groups. Pair-CE and Pair-JS concatenate B/R into one forward, so their BatchNorm batch construction matches.",
+    "Black is raw RGB zero before normalization; all tested translations, reflect/replicate conventions and retained pixels match NumPy exactly.",
+    "The JS formula has correct KL-to-mixture direction, class sum and batch mean, float32 arithmetic, and gradients through both distributions and the implicit mixture. Lambda=0 exactly matches pair CE in the tested fixtures.",
+    "Training-only statistics use the 45,000 designated training indices; held-out validation pixels are not used in their moments or training sample selection.",
+    "Metric reconstruction aligns by image/shift/fill keys, checks the paired-outcome partition and computes sample standard deviations over training seeds, not image shifts."
+  ],
+  "deterministic_evidence": {
+    "command": "/opt/anaconda3/bin/python -m pytest tests -q",
+    "result": "22 passed in 1.66s",
+    "targeted_reproductions": "Temporary synthetic data and mocks only; no official test read and no code changes.",
+    "files_inspected": [
+      "implement-stage/SPEC.md",
+      "implement-stage/ASSUMPTIONS.md",
+      "implement-stage/BUILD_NOTE.md",
+      "src/data.py",
+      "src/transforms.py",
+      "src/model.py",
+      "src/losses.py",
+      "src/train.py",
+      "src/evaluate.py",
+      "src/analyze.py",
+      "tests/reference_check.py",
+      "tests/test_core.py",
+      "tests/test_metrics.py",
+      "tests/test_protocol.py",
+      "research/protocol.md",
+      "scripts/campaign.py",
+      "configs/pilot.json",
+      "configs/smoke.json"
+    ]
+  },
+  "limitation": "This is a provisional same-family implementation/assumption sweep. It cannot independently acquit the method or substitute for real training, final evaluation, or a cross-family scientific review."
+}
+
