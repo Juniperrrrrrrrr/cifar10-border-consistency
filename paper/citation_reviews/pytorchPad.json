@@ -1,0 +1,51 @@
+{
+  "key": "pytorchPad",
+  "verdict": "KEEP",
+  "existence": {
+    "verified": true,
+    "type": "Official PyTorch API documentation",
+    "url": "https://docs.pytorch.org/docs/main/generated/torch.nn.functional.pad.html"
+  },
+  "metadata": {
+    "author": "PyTorch Contributors",
+    "page_heading": "torch.nn.functional.pad",
+    "bibliography_title": "torch.nn.functional.pad Documentation",
+    "title_assessment": "Accurate descriptive title for the official API page.",
+    "bibliography_year": 2026,
+    "publication_year": null,
+    "access_date": "2026-12-14",
+    "year_assessment": "No publication date is displayed. The year 2026 is acceptable only as the access-year convention, supported by the explicit access-date note; it is not a verified publication year.",
+    "url_assessment": "Correct live main-branch documentation URL; not version-pinned."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/3_protocol.tex",
+      "line": 18,
+      "claim": "R reflects without repeating the boundary pixel, and E repeats that pixel, following the corresponding PyTorch padding operations.",
+      "verdict": "SUPPORTS",
+      "note": "functional.pad lists reflect and replicate and links to concrete ReflectionPad2d and ReplicationPad2d examples. Those examples respectively mirror interior values without duplicating the edge at the join and extend the boundary by repeating endpoint values. This directly supports the sole attached claim."
+    }
+  ],
+  "sources": [
+    "https://docs.pytorch.org/docs/main/generated/torch.nn.functional.pad.html",
+    "https://docs.pytorch.org/docs/main/generated/torch.nn.ReflectionPad2d.html",
+    "https://docs.pytorch.org/docs/main/generated/torch.nn.ReplicationPad2d.html"
+  ],
+  "limitations": [
+    "The cited main documentation is mutable and has no separately stated publication date.",
+    "Full API descriptions and examples were accessible; no abstract-only restriction applied.",
+    "Only this bibliography entry and its actual citation use were reviewed. No other citation reviews were consulted."
+  ],
+  "required_fixes": [],
+  "optional_improvements": [
+    "Pin a documentation release or archived snapshot for reproducibility.",
+    "If bibliography style requires a publication year rather than access year, use an undated entry and retain the explicit access date."
+  ],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

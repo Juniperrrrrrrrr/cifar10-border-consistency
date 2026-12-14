@@ -9,6 +9,7 @@ independent semantic result-to-claim review.
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, ROUND_HALF_UP
 import json
 from datetime import datetime
 from pathlib import Path
@@ -237,13 +238,20 @@ def audit_inputs(root, results, runs_root):
     return lock, tables, records, audit
 
 
+def display_number(value, signed=False):
+    # Report the decimal CSV value consistently at half-way ties.
+    rounded = Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    if rounded == 0:
+        rounded = abs(rounded)
+    return format(rounded, "+.2f" if signed else ".2f")
+
+
 def fmt(mean, sd, signed=False):
-    return f"{mean:+.2f}" + f" ± {sd:.2f}" if signed else f"{mean:.2f} ± {sd:.2f}"
+    return display_number(mean, signed) + " ± " + display_number(sd)
 
 
 def tex_value(mean, sd, signed=False):
-    value = f"{mean:+.2f}" if signed else f"{mean:.2f}"
-    return rf"${value} \pm {sd:.2f}$"
+    return rf"${display_number(mean, signed)} \pm {display_number(sd)}$"
 
 
 def conditional_deltas(frame, condition):
@@ -302,8 +310,8 @@ def make_outputs(tables, records, lock, audit):
         narrative.append(f"| {row.seed} | {row.both_correct_accuracy_pp:+.3f} | {row.disagreement_rate_pp:+.3f} | {row.clean_accuracy_pp:+.3f} | {row.accuracy_E_pp:+.3f} |")
     narrative.extend(["", "## Complete per-run results", "", "Each row is one registered formal run, with rates in percent. All 12 rows below come directly from `results/summary.csv`; no across-seed averaging is applied. The unique run ID identifies its compact logs in `results/runs/<run_id>/`. Paper Table `tab:per-run-results` contains the same metrics, runtime, and observed-memory values.", "", "| Run ID | Group | Seed | Clean | Both correct | Disagreement | Same wrong | B | R | E | Train (s) | Observed MiB |", "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"])
     for row in per_run.itertuples():
-        values = [f"{getattr(row, metric + '_pct'):.2f}" for metric in METRICS]
-        values += [f"{row.training_seconds:.2f}", f"{row.peak_memory_bytes/2**20:.2f}"]
+        values = [display_number(getattr(row, metric + '_pct')) for metric in METRICS]
+        values += [display_number(row.training_seconds), display_number(row.peak_memory_bytes/2**20)]
         narrative.append(f"| {row.run_id} | {row.group} | {row.seed} | " + " | ".join(values) + " |")
     narrative.extend(["", "Source: `results/summary.csv`, selected by `run_id`; audit: `results/run_audit.json`. Runtime and memory definitions match the training-cost section below."])
     for filename, condition, heading in [("by_magnitude.csv", "magnitude", "Shift-magnitude analysis"), ("by_direction.csv", "direction", "Direction analysis")]:
@@ -378,7 +386,7 @@ def make_outputs(tables, records, lock, audit):
             tex.append(rf"\newcommand{{\{prefix}{suffix}}}{{{tex_value(mean, sd)}}}")
         mean, sd = ps[metric]
         tex.append(rf"\newcommand{{\Delta{suffix}}}{{{tex_value(mean, sd, True)}}}")
-        tex.append(rf"\newcommand{{\MeanDelta{suffix}}}{{{mean:+.2f}}}")
+        tex.append(rf"\newcommand{{\MeanDelta{suffix}}}{{{display_number(mean, True)}}}")
     tex.extend([r"\newcommand{\MainResultsTable}{%", r"\begin{table*}[t]", r"\centering\small",
                 r"\caption{Four-group results for the locked 12-epoch protocol. Rates are percentages; entries are mean $\pm$ sample standard deviation over three training seeds. B/R/E denote black/reflection/replication. Both-correct, disagreement, and same-wrong use 10,000 test images times 12 equally weighted axial shifts. Time is seconds per training run. Memory is maximum observed MPS allocated MiB, including resident training data, not an exact hardware peak.}",
                 r"\label{tab:main-results}", r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{lrrrrrrr}", r"\toprule",
@@ -400,7 +408,7 @@ def make_outputs(tables, records, lock, audit):
                 r"\label{tab:seed-deltas}", r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{lrrrrrrr}", r"\toprule",
                 r"Seed & Clean & Both correct & Disagree & Same wrong & B & R & E \\", r"\midrule"])
     for row in deltas.sort_values("seed").itertuples():
-        tex.append(str(row.seed) + " & " + " & ".join(f"${getattr(row, metric + '_pp'):+.2f}$" for metric in METRICS) + r" \\")
+        tex.append(str(row.seed) + " & " + " & ".join("$" + display_number(getattr(row, metric + '_pp'), True) + "$" for metric in METRICS) + r" \\")
     tex.extend([r"\midrule", r"Mean $\pm$ SD & " + " & ".join(tex_value(*ps[metric], signed=True) for metric in METRICS) + r" \\", r"\bottomrule", r"\end{tabular}", "}", r"\end{table*}", "}"])
     tex.extend([r"\newcommand{\PerRunResultsTable}{%", r"\begin{table*}[t]", r"\centering\scriptsize",
                 r"\caption{Complete results for all 12 registered runs, ordered by seed and training group. Rates are percentages and come directly from \texttt{results/summary.csv}; no seed averaging is applied. Both and Disagr. denote B/R both-correct accuracy and disagreement. B/R/E denote black/reflection/replication; paired outcomes use 120,000 equally weighted image/shift pairs per model. Runtime is total training seconds. Observed memory is the maximum sampled MPS allocated MiB, including resident training data, not exact hardware peak memory.}",
@@ -409,8 +417,8 @@ def make_outputs(tables, records, lock, audit):
     for row in per_run.itertuples():
         if row.seed != SEEDS[0] and row.group == GROUPS[0]:
             tex.append(r"\midrule")
-        values = [f"{getattr(row, metric + '_pct'):.2f}" for metric in METRICS]
-        values += [f"{row.training_seconds:.2f}", f"{row.peak_memory_bytes/2**20:.2f}"]
+        values = [display_number(getattr(row, metric + '_pct')) for metric in METRICS]
+        values += [display_number(row.training_seconds), display_number(row.peak_memory_bytes/2**20)]
         tex.append(f"{row.group} & {row.seed} & " + " & ".join(values) + r" \\")
     tex.extend([r"\bottomrule", r"\end{tabular}", "}", r"\end{table*}", "}"])
     return "\n".join(narrative) + "\n", pd.DataFrame(claims), "\n".join(tex) + "\n"

@@ -1,0 +1,16 @@
+{
+  "backend": "native Codex sub-agent",
+  "agent_id": "/root/paper_final_audit",
+  "fresh_context": true,
+  "configured_model": "gpt-6-astra",
+  "configured_reasoning_effort": "ultra",
+  "configuration_evidence": "Host task invocation supplied this configured model and effort.",
+  "runtime_reported_model": null,
+  "runtime_reported_effort": null,
+  "runtime_identity_attested": false,
+  "reviewer_family": "openai",
+  "executor_family": "openai",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "identity_limit": "Configured identity is recorded separately from unavailable runtime self-identification; no cross-family acceptance is claimed."
+}

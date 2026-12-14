@@ -36,3 +36,9 @@
 | 2026-12-14 16:34:22 | paper-writing Phase1.5 | PAPER_ACCEPTANCE_CONTRACT.md | paper | Round2 resubmission accepted provisionally after individual review of all18 assertions; final PDF ungraded |
 | 2026-12-14 16:34:22 | paper-writing Phase1.5 | paper/CONTRACT_REVIEW_20261214_163422.md | paper | Round2 resubmission accepted provisionally after individual review of all18 assertions; final PDF ungraded |
 | 2026-12-14 16:34:22 | paper-writing Phase1.5 | paper/CONTRACT_REVIEW.md | paper | Round2 resubmission accepted provisionally after individual review of all18 assertions; final PDF ungraded |
+| 2026-12-14 | paper-writing | paper/main.tex; paper/sections/; paper/main.pdf; submission/paper.pdf | paper | Complete nine-page English course report, Bing Zhao, compact layout |
+| 2026-12-14 | auto-paper-improvement-loop | paper/review_round1.md; paper/review_round2.md; paper/PAPER_IMPROVEMENT_LOG.md | review | Two actual fresh PDF/source reviews, course scores7/10 and8.5/10,provisional |
+| 2026-12-14 | paper-claim-audit | paper/PAPER_CLAIM_AUDIT.json; paper/PAPER_CLAIM_AUDIT.md | review |300claim/cell checks,112primary input hashes; display ties corrected |
+| 2026-12-14 | citation-audit | paper/CITATION_AUDIT.json; paper/CITATION_AUDIT.md; paper/citation_reviews/ | review |13cited entries,16uses,allKEEP,actual per-entry primary-source checks |
+| 2026-12-14 | paper-writing | paper/CONTRACT_FULFILLMENT.md; paper/PIPELINE_REPORT.md | paper |18assertion final artifact check and honest stage/assurance report |
+| 2026-12-14 | run-experiment | research/delivery_reproduction.json; research/export_check.json; research/rounding_check.json | implementation |Puregit-archive reproduction,public export and unchanged-raw-results display checks |

@@ -54,3 +54,10 @@
 - fresh `auto-paper-improvement-loop`首轮实际7/10，Almost（仅课程稿评价，不是会议录用）；主要指出旧版大片留白/结论中断、灰度区分、caption定义、signed delta措辞、重复防御、命令续行、cosine精确步进。原始反馈review_round1.md保留。
 - root逐项修复、图2加不同marker/line styles且不改数值、caption扩展、verb修正、脚本续行、明确cosine；新版本移除强制分页并平衡最后双栏，总9页。用户最新明确要求作者BingZhao、无机构，已更新作者/metadata与合同。用户要求减少留白，版式修订及合同解释已记录。
 - 已用public compact results/runs模式实测build_evidence重建，数字不变；最终fresh数字/PDF复核和逐条citation审阅正在实际进行。
+
+## 2026-12-14 — 最终审计
+- fresh第二轮全文/PDF实际评分8.5/10（课程稿用途，非会议录用）；全部9页实际查看，署名BingZhao、无机构/学号、无大片留白。无CRITICAL/MAJOR内容问题，只有可选排版微调，不再增加实验或修改已冻结科学文本。
+- `paper-claim-audit`实际PASS：300项（97精确、203合理舍入），112原始输入hash核验；原始回复与详细JSON/MD保留。6处十进制half-way显示统一ROUND_HALF_UP，9张原CSV逐字节未变，主效应未变。
+- `citation-audit`实际完成13条真实使用文献/16处引用，13个fresh逐条审阅，全部KEEP，无必改；官方primary来源及摘要/全文访问范围、CVF/IEEE分页差异均记录。公开26个逐条MD/JSON见paper/citation_reviews。实际runtime身份无host attestation，semantic acceptance仍provisional，不声称跨family认证。
+- 本地可交付Git快照f215ce2从纯git archive（不手动复制结果）通过CPU参考、26测试、9张指标/成本表复算、compact records模式TeX重建和LaTeX编译。导出已核实包含48份compact日志、12份压缩预测，排除数据原件、原始检查点、技能symlink和私有路径。
+- 用户明确要新建公开GitHub仓库；本机活跃账号Juniperrrrrrrrr经联网验证，独立候选不存在，已实际创建cifar10-border-consistency。最终code/paper推送和匿名访问核验随后记录。

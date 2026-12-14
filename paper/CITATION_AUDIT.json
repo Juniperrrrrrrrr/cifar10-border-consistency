@@ -1,0 +1,1020 @@
+{
+  "audit_skill": "citation-audit",
+  "verdict": "PASS",
+  "reason_code": "all_entries_keep",
+  "summary": "13 cited entries and 16 citation uses reviewed against primary sources; counts {'KEEP': 13}. Assurance provisional; runtime identities unknown.",
+  "audited_input_hashes": {
+    "references.bib": "sha256:b329254490e21dd392c1929785e192cc1aa233f272d899a9eb501e01893182f4",
+    "main.tex": "sha256:90935d739a4e0edb10890e583de3e8f32cabdaf4032231e1bbe7f6cbfc1947c1",
+    "sections/0_abstract.tex": "sha256:18ad5ebb908842ea9847dae6f955df8f200a96ea65a41469dd11aea00f2bdba7",
+    "sections/1_introduction.tex": "sha256:2ad7c5f10e044785c84b65b76305405715e534634b4c34c10ef22ea050efc78c",
+    "sections/2_related_work.tex": "sha256:1fb8b9863271bcccb2b99b659ac5ae7a60bf4a4dfe04c6b928d7a381069117e5",
+    "sections/3_protocol.tex": "sha256:c5fde9c36fc0f9fffe5fd21d4a5c5df7b12fae3e449d198e258cf5820b348be6",
+    "sections/4_results.tex": "sha256:a72bf75265262d704fc714026645b3a286002583f67b1f2b7faf169715d90cf4",
+    "sections/5_diagnosis.tex": "sha256:4a5bfdcd040ac1a0fa27b5f54ce13d756a2257cb1e81a49c4d43e4e2fd8eff10",
+    "sections/6_conclusion.tex": "sha256:fae90c8d33aef411a779516cae188e6f0257d0f098c442ffac73613a4696ac21",
+    "sections/A_appendix.tex": "sha256:b5a3451a2d9e1676714c6c8d0733267da357ff7e1eb47bf273429683dc6e8b57",
+    "citation_reviews/contexts.txt": "sha256:4c222c9f99046b37b9d281f4a0b72baea8bbf830989251ba11e789f3115ee881"
+  },
+  "trace_path": ".aris/traces/citation-audit/2026-12-14_run01/",
+  "agent_id": "/root/citation_audit",
+  "thread_id": "/root/citation_audit",
+  "executor_model": null,
+  "executor_family": null,
+  "reviewer_model": null,
+  "reviewer_family": null,
+  "reviewer_reasoning": null,
+  "requested_reviewer_model": "gpt-6-astra",
+  "requested_reviewer_efforts": [
+    "ultra",
+    "xhigh"
+  ],
+  "review_independence": "unknown",
+  "acceptance_status": "provisional",
+  "review_completed": true,
+  "review_scope_complete": true,
+  "generated_at": "2026-12-14T11:05:42.880039Z",
+  "details": {
+    "total_entries": 13,
+    "citation_uses": 16,
+    "counts": {
+      "KEEP": 13
+    },
+    "per_entry": [
+      {
+        "key": "gavrikov2023interplay",
+        "verdict": "KEEP",
+        "existence": {
+          "confirmed": true,
+          "note": "Confirmed by the authors' arXiv record and official repository."
+        },
+        "metadata": {
+          "verdict": "MATCH",
+          "authors": [
+            "Paul Gavrikov",
+            "Janis Keuper"
+          ],
+          "title": "On the Interplay of Convolutional Padding and Adversarial Robustness",
+          "booktitle": "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops",
+          "year": 2023,
+          "pages": "3981--3990",
+          "note": "All listed bibliographic fields match the authors' recommended BibTeX. arXiv confirms ICCV-W 2023 BRAVO acceptance. The bibliography PDF URL has the same paper identity as the authors' linked CVF page, but direct publisher access failed."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 16,
+            "claim": "Gavrikov and Keuper study convolutional padding and adversarial robustness.",
+            "verdict": "SUPPORTS",
+            "note": "The abstract explicitly studies how different convolutional padding modes, including absence of padding, affect adversarial robustness. This directly supports the actual topic-level claim. The adjacent Yang clause belongs to a different citation and is outside this review."
+          }
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2308.06612",
+          "https://github.com/paulgavrikov/padding_robustness"
+        ],
+        "limitations": [
+          "Claim assessment is based on the arXiv abstract, corroborated by the authors' repository abstract; no full paper was inspected.",
+          "CVF HTML and PDF returned access errors. Pagination was verified from the authors' official BibTeX, not an opened publisher PDF."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "gavrikov2023interplay",
+            "file": "sections/2_related_work.tex",
+            "line": 16,
+            "context": "\\paragraph{Convolution boundaries and translation sensitivity.}\nInput fill is distinct from padding feature maps before convolution.\nKayhan and van Gemert~\\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.\nIslam et al.~\\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.\nLin et al.~\\citep{lin2023unveiling} further analyze position-information patterns associated with padding.\nGavrikov and Keuper~\\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\\citep{yang2023random} randomize feature-map padding.\nThese works motivate controlling the internal boundary rule.\nAll our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.\nOur top-1 measurements do not identify whether the networks use edge features or position information internally."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/gavrikov2023interplay.md"
+      },
+      {
+        "key": "he2016deep",
+        "verdict": "KEEP",
+        "existence": {
+          "confirmed": true,
+          "note": "Confirmed by the official CVF proceedings page and IEEE publisher record."
+        },
+        "metadata": {
+          "verdict": "MATCH",
+          "authors": [
+            "Kaiming He",
+            "Xiangyu Zhang",
+            "Shaoqing Ren",
+            "Jian Sun"
+          ],
+          "title": "Deep Residual Learning for Image Recognition",
+          "booktitle": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+          "year": 2016,
+          "pages": "770--778",
+          "doi": "10.1109/CVPR.2016.90",
+          "note": "All populated references.bib fields match the primary records."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/3_protocol.tex",
+            "line": 29,
+            "claim": "The CIFAR ResNet-20 architecture has a 3x3 stem, three stages with three basic blocks each, widths 16/32/64, global average pooling, and a linear classifier.",
+            "verdict": "SUPPORTS",
+            "note": "Author full text section 4.2, PDF page 7, gives the 6n+2 architecture, pairs of convolutions as residual blocks, and n=3 for 20 layers, supporting the listed structure."
+          }
+        ],
+        "sources": [
+          "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+          "https://doi.org/10.1109/CVPR.2016.90",
+          "https://arxiv.org/pdf/1512.03385",
+          "https://arxiv.org/html/1512.03385v1"
+        ],
+        "limitations": [
+          "CVF PDF retrieval failed; architecture was checked against accessible full author preprint text, not only an abstract.",
+          "The source supports the architecture specification; actual usage in every manuscript experiment is not externally verifiable from this citation.",
+          "Adjacent uncited implementation details were not expanded into additional citation claims."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "he2016deep",
+            "file": "sections/3_protocol.tex",
+            "line": 29,
+            "context": "\\subsection{Model, groups, and matching}\nEvery run uses the CIFAR ResNet-20 architecture~\\citep{he2016deep}: a $3\\times3$ stem, three residual stages with three basic blocks each and widths 16/32/64, global average pooling, and a linear classifier.\nOption-A shortcuts use stride-two spatial subsampling and symmetric zero channel padding when dimensions change.\nThe $3\\times3$ convolutions always use internal zero padding of one pixel.\nConvolution weights use Kaiming fan-out initialization, batch-normalization scales/biases start at one/zero, and the classifier uses PyTorch's default initialization."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/he2016deep.md"
+      },
+      {
+        "key": "hendrycks2020augmix",
+        "verdict": "KEEP",
+        "existence": {
+          "verified": true,
+          "note": "Confirmed by the official ICLR 2020 page and arXiv record/full text."
+        },
+        "metadata": {
+          "verdict": "CORRECT",
+          "note": "Title, all six authors and their order, ICLR venue, 2020 conference year, and arXiv URL match primary records. Ekin D. Cubuk matches the paper; the conference page expands the middle name to Dogus. The initial arXiv submission in 2019 does not invalidate the 2020 conference year.",
+          "required_fixes": []
+        },
+        "uses": [
+          {
+            "file": "paper/sections/1_introduction.tex",
+            "line": 19,
+            "context": "Supervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\\citep{tack2022consistency}.",
+            "verdict": "SUPPORTS",
+            "note": "Section 3, pseudocode p. 3 and Eq. (1) p. 4 combine a labeled classification loss with JS. This supports the stated precedent; it does not claim AugMix used the manuscript's exact two-view supervised objective."
+          },
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 28,
+            "context": "AugMix~\\citep{hendrycks2020augmix} combines supervised learning with JS consistency across original and augmented views.",
+            "verdict": "SUPPORTS",
+            "note": "Section 3, Eqs. (1)-(2), uses the original prediction and two augmented predictions for JS. Official cifar.py independently confirms clean-image cross-entropy plus three-view JS. The manuscript's description is accurate."
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://iclr.cc/virtual_2020/poster_S1gmrxHFvB.html",
+            "type": "primary conference record",
+            "supports": "Existence, title, author order, ICLR 2020 venue/year."
+          },
+          {
+            "url": "https://arxiv.org/abs/1912.02781",
+            "type": "primary author manuscript record",
+            "supports": "Title, authors, manuscript identity and version dates."
+          },
+          {
+            "url": "https://arxiv.org/pdf/1912.02781",
+            "type": "primary full text",
+            "supports": "Title page; Section 3, pp. 3-4, pseudocode and Eqs. (1)-(2)."
+          },
+          {
+            "url": "https://github.com/google-research/augmix/blob/master/cifar.py",
+            "type": "official implementation",
+            "supports": "train() computes cross-entropy on clean images and adds JS across clean and two augmented softmax distributions."
+          }
+        ],
+        "limitations": [
+          "OpenReview direct PDF request returned a browser-verification page; the complete author-posted arXiv v2 PDF was accessible and inspected instead.",
+          "This citation establishes a consistency-loss precedent, not evidence for this manuscript's border-fill outcomes. No empirical replication was performed.",
+          "Only this entry and its two actual TeX citation uses were reviewed. No other audit conclusions were consulted; sibling citation claims were outside scope.",
+          "Actual reviewer model/effort and orchestration independence are not independently attested."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "review_date": "2026-12-14",
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "ultra",
+        "actual_model": null,
+        "actual_effort": null,
+        "independence": "unknown",
+        "acceptance": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "hendrycks2020augmix",
+            "file": "sections/1_introduction.tex",
+            "line": 19,
+            "context": "This study tests an established consistency objective under this control.\nSupervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\\citep{tack2022consistency}.\nWe use its two-view form on black and reflection translations, without adversarial attacks.\nThe decisive comparison is Pair-JS against Pair-CE: both models receive the same two supervised views, and only the JS coefficient changes.\nMatched seeds also share initial weights, image order, flips, displacements, optimization, and one concatenated batch-normalization forward.\nSingle-fill Black and Reflect models provide training-strategy references with explicitly different transformed-input counts."
+          },
+          {
+            "key": "hendrycks2020augmix",
+            "file": "sections/2_related_work.tex",
+            "line": 28,
+            "context": "\\paragraph{Established consistency regularization.}\nAugMix~\\citep{hendrycks2020augmix} combines supervised learning with JS consistency across original and augmented views.\nTack et al.~\\citep{tack2022consistency} use an average supervised loss for two augmented adversarial views together with two-view JS, providing a close algebraic precedent for our objective.\nWe apply averaged cross-entropy and JS to the two matched fills, with ordinary softmax probabilities and no adversarial inner maximization.\nThe experimental question concerns the effect of that established term in the present fill-controlled setting.\nBecause both paired groups see two labeled views and use the same batch-normalization path, their difference is more specific than a comparison against a single-view training strategy.\nAccuracy under replication fill is a separate transfer measurement: replication is absent from training and validation, but it represents only one particular unseen border rule.\n"
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/hendrycks2020augmix.md",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional"
+      },
+      {
+        "key": "islam2024position",
+        "verdict": "KEEP",
+        "existence": {
+          "verified": true,
+          "note": "Publisher record and author preprint confirm existence."
+        },
+        "metadata": {
+          "verdict": "MATCH",
+          "file": "paper/references.bib",
+          "line": 86,
+          "verified_fields": [
+            "author",
+            "title",
+            "journal",
+            "year",
+            "volume",
+            "pages",
+            "doi",
+            "url"
+          ],
+          "note": "All recorded fields agree with the publisher record, including author order, 2024, volume 132, pages 3889–3910, and DOI 10.1007/s11263-024-02069-9."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 14,
+            "claim": "Islam et al. examine position, padding, and predictions, including the role of canvas values and distance to boundaries.",
+            "verdict": "SUPPORTS",
+            "note": "The publisher abstract addresses boundary-distance analysis and its public appendix §1.7 discusses canvas settings. The author preprint introduction and Fig. 2 corroborate canvas-value selection and location-based analysis."
+          }
+        ],
+        "sources": [
+          "https://link.springer.com/article/10.1007/s11263-024-02069-9",
+          "https://arxiv.org/abs/2101.12322",
+          "https://arxiv.org/html/2101.12322v1"
+        ],
+        "limitations": [
+          "Publisher main text is subscription restricted; metadata, abstract, and public appendix were accessible.",
+          "Accessible full author preprint dates to 2021 and is corroborating evidence, not verified identical to the 2024 published text."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "islam2024position",
+            "file": "sections/2_related_work.tex",
+            "line": 14,
+            "context": "\\paragraph{Convolution boundaries and translation sensitivity.}\nInput fill is distinct from padding feature maps before convolution.\nKayhan and van Gemert~\\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.\nIslam et al.~\\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.\nLin et al.~\\citep{lin2023unveiling} further analyze position-information patterns associated with padding.\nGavrikov and Keuper~\\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\\citep{yang2023random} randomize feature-map padding.\nThese works motivate controlling the internal boundary rule.\nAll our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.\nOur top-1 measurements do not identify whether the networks use edge features or position information internally."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/islam2024position.md"
+      },
+      {
+        "key": "kayhan2020translation",
+        "verdict": "KEEP",
+        "existence": {
+          "verified": true,
+          "note": "Author-deposited arXiv paper and TU Delft institutional publication record confirm the work."
+        },
+        "metadata": {
+          "authors": [
+            "Osman Semih Kayhan",
+            "Jan C. van Gemert"
+          ],
+          "title": "On Translation Invariance in CNNs: Convolutional Layers Can Exploit Absolute Spatial Location",
+          "venue": "2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+          "year": 2020,
+          "pages_in_entry": "14274--14285",
+          "pages_in_institutional_final_publication_record": "14262--14273",
+          "doi": "10.1109/CVPR42600.2020.01428",
+          "arxiv": "2003.07064",
+          "assessment": "Authors, title, venue, year and arXiv URL match. Indexed text from the primary CVF PDF independently confirms printed pages 14274 and 14275, establishing different CVF versus IEEE/institutional pagination. Keep the existing CVF-style 14274--14285 range; no factual page-range error was established. The final CVF page was not directly retrieved. The linked arXiv manuscript is 12 pages and identifies CVPR 2020; its internal page numbering does not establish conference pagination.",
+          "cvf_first_page_verified": "14274",
+          "cvf_second_page_verified": "14275"
+        },
+        "uses": [
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 13,
+            "claim": "Kayhan and van Gemert show how convolutional boundaries can provide absolute spatial information.",
+            "verdict": "SUPPORTS",
+            "note": "The abstract and introduction attribute absolute location encoding to image-boundary effects; section 3 explains how finite-support convolution boundaries encode location. Section 3 explicitly includes feature maps in its use of image. The actual sentence is within the demonstrated scope."
+          }
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2003.07064",
+          "https://arxiv.org/pdf/2003.07064",
+          "https://repository.tudelft.nl/record/uuid:a2d03dab-201b-472e-b69e-32004ba54a3d",
+          "https://openaccess.thecvf.com/content_CVPR_2020/papers/Kayhan_On_Translation_Invariance_in_CNNs_Convolutional_Layers_Can_Exploit_Absolute_CVPR_2020_paper.pdf#page=1",
+          "https://openaccess.thecvf.com/content_CVPR_2020/papers/Kayhan_On_Translation_Invariance_in_CNNs_Convolutional_Layers_Can_Exploit_Absolute_CVPR_2020_paper.pdf#page=2"
+        ],
+        "limitations": [
+          "Direct CVF landing-page/PDF and DOI-page fetches failed. Web search nevertheless returned primary CVF PDF text including printed first and second pages 14274 and 14275; final printed page 14285 was not independently retrieved.",
+          "TU Delft records the final IEEE publication as 14262--14273, DOI 10.1109/CVPR42600.2020.01428. This is a version-pagination difference, not sufficient grounds for changing the existing CVF range.",
+          "Not abstract-only: the complete 12-page arXiv PDF was accessible; its introduction and section 3 were inspected for the single cited claim.",
+          "No other citation audit outputs were consulted. A primary CVF URL lead was supplied by the coordinating agent and independently checked. Runtime model and effort cannot be independently attested."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "kayhan2020translation",
+            "file": "sections/2_related_work.tex",
+            "line": 13,
+            "context": "\\paragraph{Convolution boundaries and translation sensitivity.}\nInput fill is distinct from padding feature maps before convolution.\nKayhan and van Gemert~\\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.\nIslam et al.~\\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.\nLin et al.~\\citep{lin2023unveiling} further analyze position-information patterns associated with padding.\nGavrikov and Keuper~\\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\\citep{yang2023random} randomize feature-map padding.\nThese works motivate controlling the internal boundary rule.\nAll our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.\nOur top-1 measurements do not identify whether the networks use edge features or position information internally."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/kayhan2020translation.md"
+      },
+      {
+        "key": "krizhevsky2009learning",
+        "verdict": "KEEP",
+        "existence": {
+          "status": "CONFIRMED",
+          "note": "The author homepage and official CIFAR page identify Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009, and link the report. The CIFAR page explicitly requests this citation."
+        },
+        "metadata": {
+          "status": "MATCH",
+          "author": "Alex Krizhevsky",
+          "title": "Learning Multiple Layers of Features from Tiny Images",
+          "year": 2009,
+          "institution": "University of Toronto",
+          "entry_type": "techreport",
+          "url": "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf",
+          "note": "Author/title/year match the official dataset reference. The dataset page calls the work a technical report; the author homepage lists it as an MSc thesis, so the current techreport form is defensible. Institution is corroborated by the author's own 2012 ImageNet paper, reference 12. The full 2009 PDF was not accessible."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/3_protocol.tex",
+            "line": 5,
+            "claim": "We use the official CIFAR-10 data, with 32 x 32 RGB images and ten classes.",
+            "verdict": "SUPPORTS",
+            "note": "Official CIFAR page describes 32x32 colour images in ten classes and explicitly specifies red, green, and blue channels in its dataset layout. It directs dataset users to cite this report. The manuscript's actual use of the data is an author-reported procedure, not independently validated by the citation."
+          },
+          {
+            "file": "paper/sections/A_appendix.tex",
+            "line": 14,
+            "claim": "CIFAR-10 is available from its official dataset page.",
+            "verdict": "SUPPORTS",
+            "note": "The supplied official URL resolves to the author's University of Toronto CIFAR page, which provides Python, Matlab, and binary download links and requests citation of the 2009 report."
+          }
+        ],
+        "sources": [
+          "https://www.cs.toronto.edu/~kriz/cifar.html",
+          "https://cave.cs.toronto.edu/kriz/cifar.html",
+          "https://cave.cs.toronto.edu/kriz/index.html",
+          "https://cave.cs.toronto.edu/kriz/imagenet_classification_with_deep_convolutional.pdf#page=9",
+          "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf"
+        ],
+        "limitations": [
+          "The 2009 PDF could not be retrieved through the browsing tool at the original or redirected official URL; the local download attempt also failed DNS resolution. No report-full-text claims are made.",
+          "This is not an abstract-only assessment: the complete official dataset webpage and author homepage were available; metadata institution was corroborated by the author's own later-paper reference. Only the two actual cited sentences were assessed.",
+          "Download archives and local experimental use of the dataset were not verified."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "krizhevsky2009learning",
+            "file": "sections/3_protocol.tex",
+            "line": 5,
+            "context": "\\subsection{Data and exact input construction}\nWe use the official CIFAR-10 data~\\citep{krizhevsky2009learning}, with $32\\!\\times\\!32$ RGB images and ten classes.\nA stratified split with seed 2026 reserves 500 images per class for validation, leaving 45,000 training images and 5,000 validation images.\nThe final evaluation uses all 10,000 official test images.\nOnly the training subset determines the channel population means and standard deviations, saved in \\path{results/provenance/statistics.json}; their values appear in Appendix~\\ref{sec:reproduce}."
+          },
+          {
+            "key": "krizhevsky2009learning",
+            "file": "sections/A_appendix.tex",
+            "line": 14,
+            "context": "CIFAR-10 is available from its \\href{https://www.cs.toronto.edu/~kriz/cifar.html}{official dataset page}~\\citep{krizhevsky2009learning}.\nThe download script accepts only an archive matching torchvision's official MD5.\nPreparation records the stratified split, original indices, and per-image provenance under \\path{results/provenance/}.\nThe training-only population means are $(0.4915135944,0.4823147097,0.4468138380)$ and standard deviations are $(0.2470509270,0.2434797189,0.2615095063)$, in RGB order.\nTheir authority is \\path{results/provenance/statistics.json}, not an externally supplied dataset normalization recipe."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/krizhevsky2009learning.md"
+      },
+      {
+        "key": "lin2023unveiling",
+        "verdict": "KEEP",
+        "existence": {
+          "confirmed": true,
+          "note": "Confirmed by the official PMLR proceedings record."
+        },
+        "metadata": {
+          "verdict": "MATCH",
+          "author": [
+            "Chieh Hubert Lin",
+            "Hung-Yu Tseng",
+            "Hsin-Ying Lee",
+            "Maneesh Kumar Singh",
+            "Ming-Hsuan Yang"
+          ],
+          "title": "Unveiling The Mask of Position-Information Pattern Through the Mist of Image Features",
+          "booktitle": "Proceedings of the 40th International Conference on Machine Learning",
+          "series": "Proceedings of Machine Learning Research",
+          "volume": "202",
+          "pages": "21204--21222",
+          "year": 2023,
+          "url": "https://proceedings.mlr.press/v202/lin23k.html",
+          "note": "All supplied fields match the official record. Omitted optional publisher fields are not errors."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 15,
+            "claim": "Lin et al. further analyze position-information patterns associated with padding.",
+            "verdict": "SUPPORTS",
+            "note": "The official abstract defines Position-information Pattern from Padding (PPP) and reports experiments studying its properties and formation, directly supporting this generic attribution."
+          }
+        ],
+        "sources": [
+          "https://proceedings.mlr.press/v202/lin23k.html"
+        ],
+        "limitations": [
+          "Reviewed official publisher metadata and abstract; these are sufficient for the sole cited sentence. Full text was not reviewed, and stronger claims about particular padding schemes, mechanisms, or outcomes were not assessed.",
+          "No other citation reviews were consulted. No manuscript or bibliography edits were made.",
+          "Requested runtime model and effort could not be independently verified."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "lin2023unveiling",
+            "file": "sections/2_related_work.tex",
+            "line": 15,
+            "context": "\\paragraph{Convolution boundaries and translation sensitivity.}\nInput fill is distinct from padding feature maps before convolution.\nKayhan and van Gemert~\\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.\nIslam et al.~\\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.\nLin et al.~\\citep{lin2023unveiling} further analyze position-information patterns associated with padding.\nGavrikov and Keuper~\\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\\citep{yang2023random} randomize feature-map padding.\nThese works motivate controlling the internal boundary rule.\nAll our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.\nOur top-1 measurements do not identify whether the networks use edge features or position information internally."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/lin2023unveiling.md"
+      },
+      {
+        "key": "pytorchPad",
+        "verdict": "KEEP",
+        "existence": {
+          "verified": true,
+          "type": "Official PyTorch API documentation",
+          "url": "https://docs.pytorch.org/docs/main/generated/torch.nn.functional.pad.html"
+        },
+        "metadata": {
+          "author": "PyTorch Contributors",
+          "page_heading": "torch.nn.functional.pad",
+          "bibliography_title": "torch.nn.functional.pad Documentation",
+          "title_assessment": "Accurate descriptive title for the official API page.",
+          "bibliography_year": 2026,
+          "publication_year": null,
+          "access_date": "2026-12-14",
+          "year_assessment": "No publication date is displayed. The year 2026 is acceptable only as the access-year convention, supported by the explicit access-date note; it is not a verified publication year.",
+          "url_assessment": "Correct live main-branch documentation URL; not version-pinned."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/3_protocol.tex",
+            "line": 18,
+            "claim": "R reflects without repeating the boundary pixel, and E repeats that pixel, following the corresponding PyTorch padding operations.",
+            "verdict": "SUPPORTS",
+            "note": "functional.pad lists reflect and replicate and links to concrete ReflectionPad2d and ReplicationPad2d examples. Those examples respectively mirror interior values without duplicating the edge at the join and extend the boundary by repeating endpoint values. This directly supports the sole attached claim."
+          }
+        ],
+        "sources": [
+          "https://docs.pytorch.org/docs/main/generated/torch.nn.functional.pad.html",
+          "https://docs.pytorch.org/docs/main/generated/torch.nn.ReflectionPad2d.html",
+          "https://docs.pytorch.org/docs/main/generated/torch.nn.ReplicationPad2d.html"
+        ],
+        "limitations": [
+          "The cited main documentation is mutable and has no separately stated publication date.",
+          "Full API descriptions and examples were accessible; no abstract-only restriction applied.",
+          "Only this bibliography entry and its actual citation use were reviewed. No other citation reviews were consulted."
+        ],
+        "required_fixes": [],
+        "optional_improvements": [
+          "Pin a documentation release or archived snapshot for reproducibility.",
+          "If bibliography style requires a publication year rather than access year, use an undated entry and retain the explicit access date."
+        ],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "pytorchPad",
+            "file": "sections/3_protocol.tex",
+            "line": 18,
+            "context": "The fill rule $f$ is black (B), reflection (R), or replication (E).\nB inserts zero in RGB space.\nR reflects without repeating the boundary pixel, and E repeats that pixel, following the corresponding PyTorch padding operations~\\citep{pytorchPad}.\nAt output location $(u,v)$, all fills retain the same source pixel whenever\n\\begin{equation}\n0\\leq u-d_y<32,\\qquad 0\\leq v-d_x<32.\n\\label{eq:valid}\n\\end{equation}\nOutside this common valid region, the rules supply the new border values.\nNormalization occurs \\emph{after} filling and cropping, so B means black before normalization, rather than zero in standardized coordinates.\nThe paired transformation samples no branch-specific randomness."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/pytorchPad.md"
+      },
+      {
+        "key": "shahnaz2023resizing",
+        "verdict": "KEEP",
+        "existence": {
+          "verified": true,
+          "evidence": "已独立打开 Springer 出版社章节页面；题名、作者和 DOI 一致。"
+        },
+        "metadata": {
+          "verdict": "MATCH",
+          "bib_file": "paper/references.bib",
+          "bib_line": 63,
+          "verified": {
+            "author": [
+              "Mosammath Shahnaz",
+              "Ayatullah Faruk Mollah"
+            ],
+            "title": "On the Performance of Convolutional Neural Networks with Resizing and Padding",
+            "booktitle": "Proceedings of International Conference on Frontiers in Computing and Systems",
+            "series": "Lecture Notes in Networks and Systems",
+            "volume": "404",
+            "pages": "51–62",
+            "year": 2023,
+            "first_online": "2022-06-28",
+            "publisher": "Springer, Singapore",
+            "doi": "10.1007/978-981-19-0105-8_6",
+            "url": "https://link.springer.com/chapter/10.1007/978-981-19-0105-8_6"
+          },
+          "note": "2023 符合出版社推荐引用年份；2022-06-28 是首次上线日期，现有 note 准确。Springer 是有效出版者名称，未列地点不构成错误。",
+          "required_fixes": []
+        },
+        "uses": [
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 6,
+            "claim": "Shahnaz and Mollah consider resizing and padding in classification preprocessing.",
+            "verdict": "SUPPORTS",
+            "note": "出版社摘要明确描述对图像分类预处理中的缩放及填充方案进行实证研究，足以支持该概括性论断；正文未据此主张具体实验结果。"
+          }
+        ],
+        "sources": [
+          {
+            "id": "publisher",
+            "url": "https://link.springer.com/chapter/10.1007/978-981-19-0105-8_6",
+            "type": "publisher_primary_source",
+            "accessed": "2026-12-14",
+            "sections_read": [
+              "页面题头和作者",
+              "Abstract",
+              "Cite this paper",
+              "About this paper"
+            ],
+            "full_text_read": false
+          }
+        ],
+        "limitations": [
+          "出版社仅提供订阅内容预览；未读取全文。此次用途属于摘要层级，核查已足够；不对方法细节或具体数值背书。",
+          "仅核查指定 bib 条目及指定 related-work 文件中的用途，未读取其他核查记录。",
+          "实际模型和推理强度未获可验证信息；独立性未知，验收暂定。"
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "actual_model": null,
+        "actual_effort": null,
+        "independence": "unknown",
+        "acceptance": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "shahnaz2023resizing",
+            "file": "sections/2_related_work.tex",
+            "line": 6,
+            "context": "\\paragraph{Input preprocessing and exposed borders.}\nPadding can be part of the input preprocessing rather than an operation inside the classifier.\nTang et al.~\\citep{tang2019impact} study padding inputs for pretrained image classifiers, while Shahnaz and Mollah~\\citep{shahnaz2023resizing} consider resizing and padding in classification preprocessing.\nOur question holds input size and the surviving source pixels fixed at a chosen translation, trains from scratch, and measures correctness jointly across two fills.\nThe Pair-CE control separates the incremental JS term from the benefit or cost of supervising both inputs.\nThus the point of comparison is the response to a specified fill change, rather than an overall ranking of preprocessing strategies."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/shahnaz2023resizing.md",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional"
+      },
+      {
+        "key": "tack2022consistency",
+        "verdict": "KEEP",
+        "existence": {
+          "verified": true,
+          "evidence": "Publisher PDF retrieved and institution publication record independently opened."
+        },
+        "metadata": {
+          "status": "MATCH",
+          "bib_file": "paper/references.bib",
+          "bib_lines": [
+            51,
+            61
+          ],
+          "authors": [
+            "Jihoon Tack",
+            "Sihyun Yu",
+            "Jongheon Jeong",
+            "Minseon Kim",
+            "Sung Ju Hwang",
+            "Jinwoo Shin"
+          ],
+          "title": "Consistency Regularization for Adversarial Robustness",
+          "booktitle": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "year": 2022,
+          "volume": "36",
+          "number": "8",
+          "pages": "8414--8422",
+          "doi": "10.1609/aaai.v36i8.20817",
+          "url": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf",
+          "verification": "Title/authors/year/pages from official PDF and KAIST; DOI/volume from KAIST; issue 8 from AAAI publisher issue-index search result. Proceedings title is a valid venue rendering; KAIST uses the fuller series title and AAAI-22 Technical Tracks 8 as the host-publication title. No substantive metadata mismatch."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/1_introduction.tex",
+            "line": 19,
+            "context_lines": [
+              18,
+              23
+            ],
+            "claim": "Supervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\\citep{tack2022consistency}.",
+            "verdict": "SUPPORTS",
+            "evidence": "AAAI PDF pp. 8416–8417, Eq. (4), Eq. (6), and final standard-AT objective support the two-view supervised-plus-JS precedent. The following manuscript sentence explicitly removes adversarial attacks.",
+            "source": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf",
+            "required_fix": null,
+            "contexts_json_line": 17
+          },
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 29,
+            "context_lines": [
+              27,
+              33
+            ],
+            "claim": "Tack et al.~\\citep{tack2022consistency} use an average supervised loss for two augmented adversarial views together with two-view JS, providing a close algebraic precedent for our objective.",
+            "verdict": "SUPPORTS",
+            "evidence": "AAAI PDF p. 8417 averages two adversarial supervised objectives and adds two-view JS; p. 8416 defines temperature scaling. The next manuscript sentence distinguishes ordinary softmax and no inner maximization.",
+            "source": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf",
+            "required_fix": null,
+            "contexts_json_line": 30
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf",
+            "type": "publisher full-text PDF",
+            "retrieved": true,
+            "locators": [
+              "p. 8414 author/title/AAAI-22 heading",
+              "p. 8416 Eq. (4)",
+              "p. 8417 Eq. (6), final objectives, Experimental Setups"
+            ],
+            "retrieval": "web.open returned 9-page full text; screenshot of page index 3 requested successfully but no independently viewable raster was emitted."
+          },
+          {
+            "url": "https://pure.kaist.ac.kr/en/publications/consistency-regularization-for-adversarial-robustness/",
+            "type": "authors institution publication record",
+            "retrieved": true,
+            "locators": [
+              "authors/title",
+              "host-publication/pages/DOI/year",
+              "publication-series volume"
+            ]
+          },
+          {
+            "url": "https://new.aaai.org/Library/AAAI/aaai22-issue08.php",
+            "type": "publisher issue index",
+            "retrieved": "search result only",
+            "locators": [
+              "Volume 36, Technical Tracks 8; matching authors/title/pages"
+            ],
+            "retrieval": "Primary publisher search result retrieved; direct open failed."
+          },
+          {
+            "url": "https://ojs.aaai.org/index.php/AAAI/article/view/20817",
+            "type": "publisher landing page",
+            "retrieved": false,
+            "retrieval": "BotStopper Access Denied"
+          },
+          {
+            "url": "https://doi.org/10.1609/aaai.v36i8.20817",
+            "type": "DOI resolver",
+            "retrieved": false,
+            "retrieval": "web tool inaccessible"
+          },
+          {
+            "url": "https://api.crossref.org/works/10.1609/aaai.v36i8.20817",
+            "type": "registry API",
+            "retrieved": false,
+            "retrieval": "web tool inaccessible"
+          }
+        ],
+        "limitations": [
+          "The algebraic precedent does not establish results for black/reflection fill, matched seeds, shared batch normalization, or unseen replication fill; these are manuscript-specific claims.",
+          "Tack uses temperature-scaled JS (tau=0.5 experimentally) and independently attacked augmentations. Current adjacent prose distinguishes the manuscript setting, so no required citation correction.",
+          "contexts.json has stale line numbers (17 and 30); actual citations are 19 and 29 at review time.",
+          "No implementation replication or whole-manuscript review performed; no other citation-audit conclusions consulted.",
+          "Runtime model and reasoning effort were not reported. Requested gpt-6-astra/ultra is not verified actual identity; acceptance remains provisional and reviewer independence is unknown."
+        ],
+        "concrete_fixes": {
+          "required": [],
+          "optional": [
+            {
+              "file": "paper/sections/2_related_work.tex",
+              "line": 29,
+              "suggestion": "For maximal precision insert “temperature-scaled” before “two-view JS”."
+            }
+          ],
+          "audit_data": [
+            {
+              "file": "paper/.aris/citation-audit/contexts.json",
+              "suggestion": "Refresh this key’s citation line locators to introduction:19 and related_work:29."
+            }
+          ]
+        },
+        "provenance": {
+          "reported_runtime_model": null,
+          "reported_runtime_effort": null,
+          "requested_model": "gpt-6-astra",
+          "requested_effort": "ultra",
+          "acceptance": "provisional",
+          "independence": "unknown",
+          "fresh_source_retrieval": true,
+          "other_audit_conclusions_read": false
+        },
+        "status": "completed",
+        "completed_at_utc": "2026-12-14T08:48:10Z",
+        "manuscript_or_bib_edited": false,
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "tack2022consistency",
+            "file": "sections/1_introduction.tex",
+            "line": 19,
+            "context": "This study tests an established consistency objective under this control.\nSupervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\\citep{tack2022consistency}.\nWe use its two-view form on black and reflection translations, without adversarial attacks.\nThe decisive comparison is Pair-JS against Pair-CE: both models receive the same two supervised views, and only the JS coefficient changes.\nMatched seeds also share initial weights, image order, flips, displacements, optimization, and one concatenated batch-normalization forward.\nSingle-fill Black and Reflect models provide training-strategy references with explicitly different transformed-input counts."
+          },
+          {
+            "key": "tack2022consistency",
+            "file": "sections/2_related_work.tex",
+            "line": 29,
+            "context": "\\paragraph{Established consistency regularization.}\nAugMix~\\citep{hendrycks2020augmix} combines supervised learning with JS consistency across original and augmented views.\nTack et al.~\\citep{tack2022consistency} use an average supervised loss for two augmented adversarial views together with two-view JS, providing a close algebraic precedent for our objective.\nWe apply averaged cross-entropy and JS to the two matched fills, with ordinary softmax probabilities and no adversarial inner maximization.\nThe experimental question concerns the effect of that established term in the present fill-controlled setting.\nBecause both paired groups see two labeled views and use the same batch-normalization path, their difference is more specific than a comparison against a single-view training strategy.\nAccuracy under replication fill is a separate transfer measurement: replication is absent from training and validation, but it represents only one particular unseen border rule.\n"
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/tack2022consistency.md",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional"
+      },
+      {
+        "key": "tang2019impact",
+        "verdict": "KEEP",
+        "existence": {
+          "verified": true,
+          "evidence": "The publisher chapter page resolves for the recorded DOI."
+        },
+        "metadata": {
+          "verdict": "MATCH",
+          "bib_file": "paper/references.bib",
+          "bib_start_line": 38,
+          "authors": [
+            "Hongxiang Tang",
+            "Alessandro Ortis",
+            "Sebastiano Battiato"
+          ],
+          "title": "The Impact of Padding on Image Classification by Using Pre-trained Convolutional Neural Networks",
+          "booktitle": "Image Analysis and Processing – ICIAP 2019",
+          "series": "Lecture Notes in Computer Science",
+          "volume": "11752",
+          "pages": "337–344",
+          "publisher": "Springer",
+          "year": 2019,
+          "doi": "10.1007/978-3-030-30645-8_31",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-030-30645-8_31",
+          "required_fixes": []
+        },
+        "uses": [
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 6,
+            "claim": "Tang et al. study padding inputs for pretrained image classifiers.",
+            "verdict": "SUPPORTS",
+            "evidence": "The publisher abstract identifies input padding as preprocessing for pretrained CNN classification without retraining.",
+            "evidence_level": "publisher_abstract",
+            "source": "https://link.springer.com/chapter/10.1007/978-3-030-30645-8_31"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://link.springer.com/chapter/10.1007/978-3-030-30645-8_31",
+            "type": "publisher_primary",
+            "accessed": "2026-12-14",
+            "sections": [
+              "Abstract",
+              "Cite this paper",
+              "About this paper"
+            ],
+            "full_text_accessed": false
+          }
+        ],
+        "limitations": [
+          "Publisher abstract and metadata only; subscription full text was not accessed.",
+          "No inference is made about particular padding values, datasets, architectures, result magnitudes, or a paired-consistency objective.",
+          "No other audit outputs were read; execution-level reviewer model and independence cannot be verified."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "ultra",
+        "reviewer_model": null,
+        "reviewer_reasoning": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "tang2019impact",
+            "file": "sections/2_related_work.tex",
+            "line": 6,
+            "context": "\\paragraph{Input preprocessing and exposed borders.}\nPadding can be part of the input preprocessing rather than an operation inside the classifier.\nTang et al.~\\citep{tang2019impact} study padding inputs for pretrained image classifiers, while Shahnaz and Mollah~\\citep{shahnaz2023resizing} consider resizing and padding in classification preprocessing.\nOur question holds input size and the surviving source pixels fixed at a chosen translation, trains from scratch, and measures correctness jointly across two fills.\nThe Pair-CE control separates the incremental JS term from the benefit or cost of supervising both inputs.\nThus the point of comparison is the response to a specified fill change, rather than an overall ranking of preprocessing strategies."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/tang2019impact.md",
+        "runtime_model": null,
+        "runtime_effort": null
+      },
+      {
+        "key": "yang2023random",
+        "verdict": "KEEP",
+        "existence": {
+          "verified": true,
+          "type": "Springer conference chapter; matching arXiv preprint"
+        },
+        "metadata": {
+          "status": "MATCH",
+          "title": "Random Padding Data Augmentation",
+          "authors": [
+            "Nan Yang",
+            "Laicheng Zhong",
+            "Fan Huang",
+            "Wei Bao",
+            "Dong Yuan"
+          ],
+          "booktitle": "Data Science and Machine Learning (AusDM 2023)",
+          "series": "Communications in Computer and Information Science",
+          "volume": "1943",
+          "pages": "3–18",
+          "year": 2024,
+          "first_online": "2023-12-05",
+          "publisher": "Springer, Singapore",
+          "doi": "10.1007/978-981-99-8696-5_1",
+          "note": "Publisher citation year is 2024. Existing note correctly distinguishes online publication in 2023. Final-chapter author order differs from the preprint; bibliography follows the chapter correctly."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 16,
+            "claim": "Yang et al. randomize feature-map padding.",
+            "verdict": "SUPPORTS",
+            "note": "Both primary abstracts describe randomly applying zero padding to half of feature-map borders. This directly supports the narrow cited clause."
+          }
+        ],
+        "sources": [
+          "https://link.springer.com/chapter/10.1007/978-981-99-8696-5_1",
+          "https://arxiv.org/abs/2302.08682"
+        ],
+        "limitations": [
+          "Publisher page exposes abstract and metadata; chapter full text was not accessed. Only abstracts were inspected for content, which suffices for the actual claim. No experiment or broader causal claim was assessed."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "yang2023random",
+            "file": "sections/2_related_work.tex",
+            "line": 16,
+            "context": "\\paragraph{Convolution boundaries and translation sensitivity.}\nInput fill is distinct from padding feature maps before convolution.\nKayhan and van Gemert~\\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.\nIslam et al.~\\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.\nLin et al.~\\citep{lin2023unveiling} further analyze position-information patterns associated with padding.\nGavrikov and Keuper~\\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\\citep{yang2023random} randomize feature-map padding.\nThese works motivate controlling the internal boundary rule.\nAll our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.\nOur top-1 measurements do not identify whether the networks use edge features or position information internally."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/yang2023random.md"
+      },
+      {
+        "key": "zhang2019making",
+        "verdict": "KEEP",
+        "existence": {
+          "status": "VERIFIED",
+          "note": "Official PMLR proceedings record and published full text both available."
+        },
+        "metadata": {
+          "status": "MATCH",
+          "author": "Richard Zhang",
+          "title": "Making Convolutional Networks Shift-Invariant Again",
+          "booktitle": "Proceedings of the 36th International Conference on Machine Learning",
+          "series": "Proceedings of Machine Learning Research",
+          "volume": "97",
+          "pages": "7324--7334",
+          "year": "2019",
+          "url": "https://proceedings.mlr.press/v97/zhang19a.html",
+          "note": "Every field present in the local entry matches the official BibTeX; omitted optional editor/month/publisher fields do not require correction."
+        },
+        "uses": [
+          {
+            "file": "paper/sections/2_related_work.tex",
+            "line": 22,
+            "claim": "Zhang studies aliasing from downsampling and uses low-pass filtering to improve shift behavior.",
+            "verdict": "SUPPORTS",
+            "note": "Published paper section 1 explains downsampling aliasing; section 3.2 inserts low-pass filtering before subsampling to improve shift-equivariance. The cited sentence makes only this qualitative claim."
+          }
+        ],
+        "sources": [
+          "https://proceedings.mlr.press/v97/zhang19a.html",
+          "https://proceedings.mlr.press/v97/zhang19a/zhang19a.pdf"
+        ],
+        "limitations": [
+          "Full text accessible. Review limited to the single actual citation use and this bibliography entry; no other citation reviews consulted."
+        ],
+        "required_fixes": [],
+        "review_completed": true,
+        "requested_model": "gpt-6-astra",
+        "requested_effort": "xhigh",
+        "runtime_model": null,
+        "runtime_effort": null,
+        "review_independence": "unknown",
+        "acceptance_status": "provisional",
+        "axis_failures": [],
+        "current_uses": [
+          {
+            "key": "zhang2019making",
+            "file": "sections/2_related_work.tex",
+            "line": 22,
+            "context": "Translation sensitivity also involves operations other than filling an exposed border.\nZhang~\\citep{zhang2019making} studies aliasing from downsampling and uses low-pass filtering to improve shift behavior.\nWe leave the backbone and its downsampling fixed.\nAt a given displacement the B/R comparison fixes the moved and discarded content, but the clean-to-shift difference still combines these changes with border fill.\nThis distinction makes the measured agreement a property of a controlled input pair, rather than evidence of general translation invariance."
+          }
+        ],
+        "fresh_reviewer_trace": "citation_reviews/zhang2019making.md"
+      }
+    ],
+    "fresh_per_entry_review": true,
+    "public_review_path": "citation_reviews/",
+    "full_manuscript_read": true,
+    "bibliography_or_prose_modified_by_auditor": false,
+    "authoring_completion_basis": "paper/authoring_log.md and parent confirmation of complete manuscript; parent confirmed citation contexts frozen after round-one changes.",
+    "freshness": "Current cite contexts re-extracted and all declared input SHA-256 values computed at artifact emission. Subsequent source changes require rechecking/refresh.",
+    "identity_limit": "Native spawn supplied requested model and effort only. Actual runtime identity is unavailable; no same-family or cross-family certification is claimed.",
+    "html_status": "not_requested_by_parent; canonical requested deliverables are Markdown and JSON"
+  },
+  "publication_path_normalization": {
+    "path_base": "paper directory",
+    "change": "The byte-identical extracted contexts file is retained under citation_reviews/contexts.txt for a self-contained public export. Original report remains in local ignored traces. No verdict, numeric result or hash value changed."
+  }
+}

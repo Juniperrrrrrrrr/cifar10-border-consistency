@@ -1,0 +1,13 @@
+{
+  "measured_at": "2026-12-14T10:09:34.675892+00:00",
+  "purpose": "Current host recheck; not a reconstructed historical training-time measurement",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+  "torch": "2.14.1",
+  "torchvision": "0.29.1",
+  "numpy": "2.3.5",
+  "cpu_count": 10,
+  "hardware_memory_bytes": 25769803776,
+  "mps_available": true,
+  "cuda_available": false
+}

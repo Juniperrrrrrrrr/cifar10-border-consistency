@@ -1,0 +1,54 @@
+{
+  "key": "krizhevsky2009learning",
+  "verdict": "KEEP",
+  "existence": {
+    "status": "CONFIRMED",
+    "note": "The author homepage and official CIFAR page identify Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images, 2009, and link the report. The CIFAR page explicitly requests this citation."
+  },
+  "metadata": {
+    "status": "MATCH",
+    "author": "Alex Krizhevsky",
+    "title": "Learning Multiple Layers of Features from Tiny Images",
+    "year": 2009,
+    "institution": "University of Toronto",
+    "entry_type": "techreport",
+    "url": "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf",
+    "note": "Author/title/year match the official dataset reference. The dataset page calls the work a technical report; the author homepage lists it as an MSc thesis, so the current techreport form is defensible. Institution is corroborated by the author's own 2012 ImageNet paper, reference 12. The full 2009 PDF was not accessible."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/3_protocol.tex",
+      "line": 5,
+      "claim": "We use the official CIFAR-10 data, with 32 x 32 RGB images and ten classes.",
+      "verdict": "SUPPORTS",
+      "note": "Official CIFAR page describes 32x32 colour images in ten classes and explicitly specifies red, green, and blue channels in its dataset layout. It directs dataset users to cite this report. The manuscript's actual use of the data is an author-reported procedure, not independently validated by the citation."
+    },
+    {
+      "file": "paper/sections/A_appendix.tex",
+      "line": 14,
+      "claim": "CIFAR-10 is available from its official dataset page.",
+      "verdict": "SUPPORTS",
+      "note": "The supplied official URL resolves to the author's University of Toronto CIFAR page, which provides Python, Matlab, and binary download links and requests citation of the 2009 report."
+    }
+  ],
+  "sources": [
+    "https://www.cs.toronto.edu/~kriz/cifar.html",
+    "https://cave.cs.toronto.edu/kriz/cifar.html",
+    "https://cave.cs.toronto.edu/kriz/index.html",
+    "https://cave.cs.toronto.edu/kriz/imagenet_classification_with_deep_convolutional.pdf#page=9",
+    "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf"
+  ],
+  "limitations": [
+    "The 2009 PDF could not be retrieved through the browsing tool at the original or redirected official URL; the local download attempt also failed DNS resolution. No report-full-text claims are made.",
+    "This is not an abstract-only assessment: the complete official dataset webpage and author homepage were available; metadata institution was corroborated by the author's own later-paper reference. Only the two actual cited sentences were assessed.",
+    "Download archives and local experimental use of the dataset were not verified."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

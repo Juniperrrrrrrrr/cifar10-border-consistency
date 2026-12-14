@@ -1,0 +1,7 @@
+# he2016deep — KEEP
+
+- **Existence and metadata:** Confirmed. Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun, *Deep Residual Learning for Image Recognition*, CVPR 2016, pp. 770–778; DOI `10.1109/CVPR.2016.90`. All populated bibliography fields agree with the [CVF proceedings record](https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html) and [IEEE publisher record](https://doi.org/10.1109/CVPR.2016.90).
+- **Actual use:** `paper/sections/3_protocol.tex:29` — **SUPPORTS**. The citation identifies CIFAR ResNet-20 with a 3×3 stem, three stages of three basic blocks, widths 16/32/64, global average pooling, and a linear classifier. [Author full text, §4.2, p. 7](https://arxiv.org/pdf/1512.03385) specifies this architecture as 6n+2 weighted layers, with paired convolutions forming blocks; n=3 gives the stated 20-layer model.
+- **Required fixes:** None.
+- **Limitations:** The CVF PDF retrieval failed; full author preprint text was accessible, so this is not an abstract-only review. The source establishes the architecture, not the manuscript's assertion that every experimental run actually used it. Adjacent uncited implementation details were outside the cited sentence's scope. No manuscript or bibliography edits; no other citation reviews consulted.
+- **Review record:** requested_model=`gpt-6-astra`; requested_effort=`xhigh`; runtime_model=null; runtime_effort=null; review_independence=`unknown`; acceptance_status=`provisional`; review_completed=true.

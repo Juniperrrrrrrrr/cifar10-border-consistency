@@ -1,0 +1,66 @@
+{
+  "key": "hendrycks2020augmix",
+  "verdict": "KEEP",
+  "existence": {
+    "verified": true,
+    "note": "Confirmed by the official ICLR 2020 page and arXiv record/full text."
+  },
+  "metadata": {
+    "verdict": "CORRECT",
+    "note": "Title, all six authors and their order, ICLR venue, 2020 conference year, and arXiv URL match primary records. Ekin D. Cubuk matches the paper; the conference page expands the middle name to Dogus. The initial arXiv submission in 2019 does not invalidate the 2020 conference year.",
+    "required_fixes": []
+  },
+  "uses": [
+    {
+      "file": "paper/sections/1_introduction.tex",
+      "line": 19,
+      "context": "Supervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\\citep{tack2022consistency}.",
+      "verdict": "SUPPORTS",
+      "note": "Section 3, pseudocode p. 3 and Eq. (1) p. 4 combine a labeled classification loss with JS. This supports the stated precedent; it does not claim AugMix used the manuscript's exact two-view supervised objective."
+    },
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 28,
+      "context": "AugMix~\\citep{hendrycks2020augmix} combines supervised learning with JS consistency across original and augmented views.",
+      "verdict": "SUPPORTS",
+      "note": "Section 3, Eqs. (1)-(2), uses the original prediction and two augmented predictions for JS. Official cifar.py independently confirms clean-image cross-entropy plus three-view JS. The manuscript's description is accurate."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://iclr.cc/virtual_2020/poster_S1gmrxHFvB.html",
+      "type": "primary conference record",
+      "supports": "Existence, title, author order, ICLR 2020 venue/year."
+    },
+    {
+      "url": "https://arxiv.org/abs/1912.02781",
+      "type": "primary author manuscript record",
+      "supports": "Title, authors, manuscript identity and version dates."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1912.02781",
+      "type": "primary full text",
+      "supports": "Title page; Section 3, pp. 3-4, pseudocode and Eqs. (1)-(2)."
+    },
+    {
+      "url": "https://github.com/google-research/augmix/blob/master/cifar.py",
+      "type": "official implementation",
+      "supports": "train() computes cross-entropy on clean images and adds JS across clean and two augmented softmax distributions."
+    }
+  ],
+  "limitations": [
+    "OpenReview direct PDF request returned a browser-verification page; the complete author-posted arXiv v2 PDF was accessible and inspected instead.",
+    "This citation establishes a consistency-loss precedent, not evidence for this manuscript's border-fill outcomes. No empirical replication was performed.",
+    "Only this entry and its two actual TeX citation uses were reviewed. No other audit conclusions were consulted; sibling citation claims were outside scope.",
+    "Actual reviewer model/effort and orchestration independence are not independently attested."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "review_date": "2026-12-14",
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "ultra",
+  "actual_model": null,
+  "actual_effort": null,
+  "independence": "unknown",
+  "acceptance": "provisional"
+}

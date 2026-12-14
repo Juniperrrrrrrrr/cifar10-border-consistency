@@ -1,0 +1,42 @@
+{
+  "key": "gavrikov2023interplay",
+  "verdict": "KEEP",
+  "existence": {
+    "confirmed": true,
+    "note": "Confirmed by the authors' arXiv record and official repository."
+  },
+  "metadata": {
+    "verdict": "MATCH",
+    "authors": ["Paul Gavrikov", "Janis Keuper"],
+    "title": "On the Interplay of Convolutional Padding and Adversarial Robustness",
+    "booktitle": "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops",
+    "year": 2023,
+    "pages": "3981--3990",
+    "note": "All listed bibliographic fields match the authors' recommended BibTeX. arXiv confirms ICCV-W 2023 BRAVO acceptance. The bibliography PDF URL has the same paper identity as the authors' linked CVF page, but direct publisher access failed."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 16,
+      "claim": "Gavrikov and Keuper study convolutional padding and adversarial robustness.",
+      "verdict": "SUPPORTS",
+      "note": "The abstract explicitly studies how different convolutional padding modes, including absence of padding, affect adversarial robustness. This directly supports the actual topic-level claim. The adjacent Yang clause belongs to a different citation and is outside this review."
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2308.06612",
+    "https://github.com/paulgavrikov/padding_robustness"
+  ],
+  "limitations": [
+    "Claim assessment is based on the arXiv abstract, corroborated by the authors' repository abstract; no full paper was inspected.",
+    "CVF HTML and PDF returned access errors. Pagination was verified from the authors' official BibTeX, not an opened publisher PDF."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

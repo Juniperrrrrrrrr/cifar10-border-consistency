@@ -1,0 +1,41 @@
+{
+  "key": "islam2024position",
+  "verdict": "KEEP",
+  "existence": {
+    "verified": true,
+    "note": "Publisher record and author preprint confirm existence."
+  },
+  "metadata": {
+    "verdict": "MATCH",
+    "file": "paper/references.bib",
+    "line": 86,
+    "verified_fields": ["author", "title", "journal", "year", "volume", "pages", "doi", "url"],
+    "note": "All recorded fields agree with the publisher record, including author order, 2024, volume 132, pages 3889–3910, and DOI 10.1007/s11263-024-02069-9."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 14,
+      "claim": "Islam et al. examine position, padding, and predictions, including the role of canvas values and distance to boundaries.",
+      "verdict": "SUPPORTS",
+      "note": "The publisher abstract addresses boundary-distance analysis and its public appendix §1.7 discusses canvas settings. The author preprint introduction and Fig. 2 corroborate canvas-value selection and location-based analysis."
+    }
+  ],
+  "sources": [
+    "https://link.springer.com/article/10.1007/s11263-024-02069-9",
+    "https://arxiv.org/abs/2101.12322",
+    "https://arxiv.org/html/2101.12322v1"
+  ],
+  "limitations": [
+    "Publisher main text is subscription restricted; metadata, abstract, and public appendix were accessible.",
+    "Accessible full author preprint dates to 2021 and is corroborating evidence, not verified identical to the 2024 published text."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

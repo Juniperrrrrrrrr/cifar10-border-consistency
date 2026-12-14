@@ -1,0 +1,149 @@
+{
+  "key": "tack2022consistency",
+  "verdict": "KEEP",
+  "existence": {
+    "verified": true,
+    "evidence": "Publisher PDF retrieved and institution publication record independently opened."
+  },
+  "metadata": {
+    "status": "MATCH",
+    "bib_file": "paper/references.bib",
+    "bib_lines": [
+      51,
+      61
+    ],
+    "authors": [
+      "Jihoon Tack",
+      "Sihyun Yu",
+      "Jongheon Jeong",
+      "Minseon Kim",
+      "Sung Ju Hwang",
+      "Jinwoo Shin"
+    ],
+    "title": "Consistency Regularization for Adversarial Robustness",
+    "booktitle": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "year": 2022,
+    "volume": "36",
+    "number": "8",
+    "pages": "8414--8422",
+    "doi": "10.1609/aaai.v36i8.20817",
+    "url": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf",
+    "verification": "Title/authors/year/pages from official PDF and KAIST; DOI/volume from KAIST; issue 8 from AAAI publisher issue-index search result. Proceedings title is a valid venue rendering; KAIST uses the fuller series title and AAAI-22 Technical Tracks 8 as the host-publication title. No substantive metadata mismatch."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/1_introduction.tex",
+      "line": 19,
+      "context_lines": [
+        18,
+        23
+      ],
+      "claim": "Supervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\\citep{tack2022consistency}.",
+      "verdict": "SUPPORTS",
+      "evidence": "AAAI PDF pp. 8416–8417, Eq. (4), Eq. (6), and final standard-AT objective support the two-view supervised-plus-JS precedent. The following manuscript sentence explicitly removes adversarial attacks.",
+      "source": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf",
+      "required_fix": null,
+      "contexts_json_line": 17
+    },
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 29,
+      "context_lines": [
+        27,
+        33
+      ],
+      "claim": "Tack et al.~\\citep{tack2022consistency} use an average supervised loss for two augmented adversarial views together with two-view JS, providing a close algebraic precedent for our objective.",
+      "verdict": "SUPPORTS",
+      "evidence": "AAAI PDF p. 8417 averages two adversarial supervised objectives and adds two-view JS; p. 8416 defines temperature scaling. The next manuscript sentence distinguishes ordinary softmax and no inner maximization.",
+      "source": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf",
+      "required_fix": null,
+      "contexts_json_line": 30
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.aaai.org/ojs/20817/20817-13-24830-1-2-20220628.pdf",
+      "type": "publisher full-text PDF",
+      "retrieved": true,
+      "locators": [
+        "p. 8414 author/title/AAAI-22 heading",
+        "p. 8416 Eq. (4)",
+        "p. 8417 Eq. (6), final objectives, Experimental Setups"
+      ],
+      "retrieval": "web.open returned 9-page full text; screenshot of page index 3 requested successfully but no independently viewable raster was emitted."
+    },
+    {
+      "url": "https://pure.kaist.ac.kr/en/publications/consistency-regularization-for-adversarial-robustness/",
+      "type": "authors institution publication record",
+      "retrieved": true,
+      "locators": [
+        "authors/title",
+        "host-publication/pages/DOI/year",
+        "publication-series volume"
+      ]
+    },
+    {
+      "url": "https://new.aaai.org/Library/AAAI/aaai22-issue08.php",
+      "type": "publisher issue index",
+      "retrieved": "search result only",
+      "locators": [
+        "Volume 36, Technical Tracks 8; matching authors/title/pages"
+      ],
+      "retrieval": "Primary publisher search result retrieved; direct open failed."
+    },
+    {
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/20817",
+      "type": "publisher landing page",
+      "retrieved": false,
+      "retrieval": "BotStopper Access Denied"
+    },
+    {
+      "url": "https://doi.org/10.1609/aaai.v36i8.20817",
+      "type": "DOI resolver",
+      "retrieved": false,
+      "retrieval": "web tool inaccessible"
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1609/aaai.v36i8.20817",
+      "type": "registry API",
+      "retrieved": false,
+      "retrieval": "web tool inaccessible"
+    }
+  ],
+  "limitations": [
+    "The algebraic precedent does not establish results for black/reflection fill, matched seeds, shared batch normalization, or unseen replication fill; these are manuscript-specific claims.",
+    "Tack uses temperature-scaled JS (tau=0.5 experimentally) and independently attacked augmentations. Current adjacent prose distinguishes the manuscript setting, so no required citation correction.",
+    "contexts.json has stale line numbers (17 and 30); actual citations are 19 and 29 at review time.",
+    "No implementation replication or whole-manuscript review performed; no other citation-audit conclusions consulted.",
+    "Runtime model and reasoning effort were not reported. Requested gpt-6-astra/ultra is not verified actual identity; acceptance remains provisional and reviewer independence is unknown."
+  ],
+  "concrete_fixes": {
+    "required": [],
+    "optional": [
+      {
+        "file": "paper/sections/2_related_work.tex",
+        "line": 29,
+        "suggestion": "For maximal precision insert “temperature-scaled” before “two-view JS”."
+      }
+    ],
+    "audit_data": [
+      {
+        "file": "paper/.aris/citation-audit/contexts.json",
+        "suggestion": "Refresh this key’s citation line locators to introduction:19 and related_work:29."
+      }
+    ]
+  },
+  "provenance": {
+    "reported_runtime_model": null,
+    "reported_runtime_effort": null,
+    "requested_model": "gpt-6-astra",
+    "requested_effort": "ultra",
+    "acceptance": "provisional",
+    "independence": "unknown",
+    "fresh_source_retrieval": true,
+    "other_audit_conclusions_read": false
+  },
+  "status": "completed",
+  "completed_at_utc": "2026-12-14T08:48:10Z",
+  "manuscript_or_bib_edited": false
+}

@@ -1,0 +1,46 @@
+{
+  "key": "he2016deep",
+  "verdict": "KEEP",
+  "existence": {
+    "confirmed": true,
+    "note": "Confirmed by the official CVF proceedings page and IEEE publisher record."
+  },
+  "metadata": {
+    "verdict": "MATCH",
+    "authors": ["Kaiming He", "Xiangyu Zhang", "Shaoqing Ren", "Jian Sun"],
+    "title": "Deep Residual Learning for Image Recognition",
+    "booktitle": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "year": 2016,
+    "pages": "770--778",
+    "doi": "10.1109/CVPR.2016.90",
+    "note": "All populated references.bib fields match the primary records."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/3_protocol.tex",
+      "line": 29,
+      "claim": "The CIFAR ResNet-20 architecture has a 3x3 stem, three stages with three basic blocks each, widths 16/32/64, global average pooling, and a linear classifier.",
+      "verdict": "SUPPORTS",
+      "note": "Author full text section 4.2, PDF page 7, gives the 6n+2 architecture, pairs of convolutions as residual blocks, and n=3 for 20 layers, supporting the listed structure."
+    }
+  ],
+  "sources": [
+    "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+    "https://doi.org/10.1109/CVPR.2016.90",
+    "https://arxiv.org/pdf/1512.03385",
+    "https://arxiv.org/html/1512.03385v1"
+  ],
+  "limitations": [
+    "CVF PDF retrieval failed; architecture was checked against accessible full author preprint text, not only an abstract.",
+    "The source supports the architecture specification; actual usage in every manuscript experiment is not externally verifiable from this citation.",
+    "Adjacent uncited implementation details were not expanded into additional citation claims."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

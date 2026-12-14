@@ -1,0 +1,54 @@
+{
+  "key": "kayhan2020translation",
+  "verdict": "KEEP",
+  "existence": {
+    "verified": true,
+    "note": "Author-deposited arXiv paper and TU Delft institutional publication record confirm the work."
+  },
+  "metadata": {
+    "authors": [
+      "Osman Semih Kayhan",
+      "Jan C. van Gemert"
+    ],
+    "title": "On Translation Invariance in CNNs: Convolutional Layers Can Exploit Absolute Spatial Location",
+    "venue": "2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "year": 2020,
+    "pages_in_entry": "14274--14285",
+    "pages_in_institutional_final_publication_record": "14262--14273",
+    "doi": "10.1109/CVPR42600.2020.01428",
+    "arxiv": "2003.07064",
+    "assessment": "Authors, title, venue, year and arXiv URL match. Indexed text from the primary CVF PDF independently confirms printed pages 14274 and 14275, establishing different CVF versus IEEE/institutional pagination. Keep the existing CVF-style 14274--14285 range; no factual page-range error was established. The final CVF page was not directly retrieved. The linked arXiv manuscript is 12 pages and identifies CVPR 2020; its internal page numbering does not establish conference pagination.",
+    "cvf_first_page_verified": "14274",
+    "cvf_second_page_verified": "14275"
+  },
+  "uses": [
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 13,
+      "claim": "Kayhan and van Gemert show how convolutional boundaries can provide absolute spatial information.",
+      "verdict": "SUPPORTS",
+      "note": "The abstract and introduction attribute absolute location encoding to image-boundary effects; section 3 explains how finite-support convolution boundaries encode location. Section 3 explicitly includes feature maps in its use of image. The actual sentence is within the demonstrated scope."
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2003.07064",
+    "https://arxiv.org/pdf/2003.07064",
+    "https://repository.tudelft.nl/record/uuid:a2d03dab-201b-472e-b69e-32004ba54a3d",
+    "https://openaccess.thecvf.com/content_CVPR_2020/papers/Kayhan_On_Translation_Invariance_in_CNNs_Convolutional_Layers_Can_Exploit_Absolute_CVPR_2020_paper.pdf#page=1",
+    "https://openaccess.thecvf.com/content_CVPR_2020/papers/Kayhan_On_Translation_Invariance_in_CNNs_Convolutional_Layers_Can_Exploit_Absolute_CVPR_2020_paper.pdf#page=2"
+  ],
+  "limitations": [
+    "Direct CVF landing-page/PDF and DOI-page fetches failed. Web search nevertheless returned primary CVF PDF text including printed first and second pages 14274 and 14275; final printed page 14285 was not independently retrieved.",
+    "TU Delft records the final IEEE publication as 14262--14273, DOI 10.1109/CVPR42600.2020.01428. This is a version-pagination difference, not sufficient grounds for changing the existing CVF range.",
+    "Not abstract-only: the complete 12-page arXiv PDF was accessible; its introduction and section 3 were inspected for the single cited claim.",
+    "No other citation audit outputs were consulted. A primary CVF URL lead was supplied by the coordinating agent and independently checked. Runtime model and effort cannot be independently attested."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

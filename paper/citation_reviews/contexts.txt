@@ -1,0 +1,147 @@
+[hendrycks2020augmix] sections/1_introduction.tex:19
+This study tests an established consistency objective under this control.
+Supervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\citep{tack2022consistency}.
+We use its two-view form on black and reflection translations, without adversarial attacks.
+The decisive comparison is Pair-JS against Pair-CE: both models receive the same two supervised views, and only the JS coefficient changes.
+Matched seeds also share initial weights, image order, flips, displacements, optimization, and one concatenated batch-normalization forward.
+Single-fill Black and Reflect models provide training-strategy references with explicitly different transformed-input counts.
+
+[tack2022consistency] sections/1_introduction.tex:19
+This study tests an established consistency objective under this control.
+Supervised learning with Jensen--Shannon (JS) consistency has precedents in AugMix~\citep{hendrycks2020augmix} and in the closely related two-view loss of Tack et al.~\citep{tack2022consistency}.
+We use its two-view form on black and reflection translations, without adversarial attacks.
+The decisive comparison is Pair-JS against Pair-CE: both models receive the same two supervised views, and only the JS coefficient changes.
+Matched seeds also share initial weights, image order, flips, displacements, optimization, and one concatenated batch-normalization forward.
+Single-fill Black and Reflect models provide training-strategy references with explicitly different transformed-input counts.
+
+[tang2019impact] sections/2_related_work.tex:6
+\paragraph{Input preprocessing and exposed borders.}
+Padding can be part of the input preprocessing rather than an operation inside the classifier.
+Tang et al.~\citep{tang2019impact} study padding inputs for pretrained image classifiers, while Shahnaz and Mollah~\citep{shahnaz2023resizing} consider resizing and padding in classification preprocessing.
+Our question holds input size and the surviving source pixels fixed at a chosen translation, trains from scratch, and measures correctness jointly across two fills.
+The Pair-CE control separates the incremental JS term from the benefit or cost of supervising both inputs.
+Thus the point of comparison is the response to a specified fill change, rather than an overall ranking of preprocessing strategies.
+
+[shahnaz2023resizing] sections/2_related_work.tex:6
+\paragraph{Input preprocessing and exposed borders.}
+Padding can be part of the input preprocessing rather than an operation inside the classifier.
+Tang et al.~\citep{tang2019impact} study padding inputs for pretrained image classifiers, while Shahnaz and Mollah~\citep{shahnaz2023resizing} consider resizing and padding in classification preprocessing.
+Our question holds input size and the surviving source pixels fixed at a chosen translation, trains from scratch, and measures correctness jointly across two fills.
+The Pair-CE control separates the incremental JS term from the benefit or cost of supervising both inputs.
+Thus the point of comparison is the response to a specified fill change, rather than an overall ranking of preprocessing strategies.
+
+[kayhan2020translation] sections/2_related_work.tex:13
+\paragraph{Convolution boundaries and translation sensitivity.}
+Input fill is distinct from padding feature maps before convolution.
+Kayhan and van Gemert~\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.
+Islam et al.~\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.
+Lin et al.~\citep{lin2023unveiling} further analyze position-information patterns associated with padding.
+Gavrikov and Keuper~\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\citep{yang2023random} randomize feature-map padding.
+These works motivate controlling the internal boundary rule.
+All our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.
+Our top-1 measurements do not identify whether the networks use edge features or position information internally.
+
+[islam2024position] sections/2_related_work.tex:14
+\paragraph{Convolution boundaries and translation sensitivity.}
+Input fill is distinct from padding feature maps before convolution.
+Kayhan and van Gemert~\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.
+Islam et al.~\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.
+Lin et al.~\citep{lin2023unveiling} further analyze position-information patterns associated with padding.
+Gavrikov and Keuper~\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\citep{yang2023random} randomize feature-map padding.
+These works motivate controlling the internal boundary rule.
+All our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.
+Our top-1 measurements do not identify whether the networks use edge features or position information internally.
+
+[lin2023unveiling] sections/2_related_work.tex:15
+\paragraph{Convolution boundaries and translation sensitivity.}
+Input fill is distinct from padding feature maps before convolution.
+Kayhan and van Gemert~\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.
+Islam et al.~\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.
+Lin et al.~\citep{lin2023unveiling} further analyze position-information patterns associated with padding.
+Gavrikov and Keuper~\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\citep{yang2023random} randomize feature-map padding.
+These works motivate controlling the internal boundary rule.
+All our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.
+Our top-1 measurements do not identify whether the networks use edge features or position information internally.
+
+[gavrikov2023interplay] sections/2_related_work.tex:16
+\paragraph{Convolution boundaries and translation sensitivity.}
+Input fill is distinct from padding feature maps before convolution.
+Kayhan and van Gemert~\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.
+Islam et al.~\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.
+Lin et al.~\citep{lin2023unveiling} further analyze position-information patterns associated with padding.
+Gavrikov and Keuper~\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\citep{yang2023random} randomize feature-map padding.
+These works motivate controlling the internal boundary rule.
+All our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.
+Our top-1 measurements do not identify whether the networks use edge features or position information internally.
+
+[yang2023random] sections/2_related_work.tex:16
+\paragraph{Convolution boundaries and translation sensitivity.}
+Input fill is distinct from padding feature maps before convolution.
+Kayhan and van Gemert~\citep{kayhan2020translation} show how convolutional boundaries can provide absolute spatial information.
+Islam et al.~\citep{islam2024position} examine position, padding, and predictions, including the role of canvas values and distance to boundaries.
+Lin et al.~\citep{lin2023unveiling} further analyze position-information patterns associated with padding.
+Gavrikov and Keuper~\citep{gavrikov2023interplay} study convolutional padding and adversarial robustness, and Yang et al.~\citep{yang2023random} randomize feature-map padding.
+These works motivate controlling the internal boundary rule.
+All our convolutional padding remains zero-filled and identical across groups; changing the exposed input strip does not remove architectural boundary effects.
+Our top-1 measurements do not identify whether the networks use edge features or position information internally.
+
+[zhang2019making] sections/2_related_work.tex:22
+Translation sensitivity also involves operations other than filling an exposed border.
+Zhang~\citep{zhang2019making} studies aliasing from downsampling and uses low-pass filtering to improve shift behavior.
+We leave the backbone and its downsampling fixed.
+At a given displacement the B/R comparison fixes the moved and discarded content, but the clean-to-shift difference still combines these changes with border fill.
+This distinction makes the measured agreement a property of a controlled input pair, rather than evidence of general translation invariance.
+
+[hendrycks2020augmix] sections/2_related_work.tex:28
+\paragraph{Established consistency regularization.}
+AugMix~\citep{hendrycks2020augmix} combines supervised learning with JS consistency across original and augmented views.
+Tack et al.~\citep{tack2022consistency} use an average supervised loss for two augmented adversarial views together with two-view JS, providing a close algebraic precedent for our objective.
+We apply averaged cross-entropy and JS to the two matched fills, with ordinary softmax probabilities and no adversarial inner maximization.
+The experimental question concerns the effect of that established term in the present fill-controlled setting.
+Because both paired groups see two labeled views and use the same batch-normalization path, their difference is more specific than a comparison against a single-view training strategy.
+Accuracy under replication fill is a separate transfer measurement: replication is absent from training and validation, but it represents only one particular unseen border rule.
+
+
+[tack2022consistency] sections/2_related_work.tex:29
+\paragraph{Established consistency regularization.}
+AugMix~\citep{hendrycks2020augmix} combines supervised learning with JS consistency across original and augmented views.
+Tack et al.~\citep{tack2022consistency} use an average supervised loss for two augmented adversarial views together with two-view JS, providing a close algebraic precedent for our objective.
+We apply averaged cross-entropy and JS to the two matched fills, with ordinary softmax probabilities and no adversarial inner maximization.
+The experimental question concerns the effect of that established term in the present fill-controlled setting.
+Because both paired groups see two labeled views and use the same batch-normalization path, their difference is more specific than a comparison against a single-view training strategy.
+Accuracy under replication fill is a separate transfer measurement: replication is absent from training and validation, but it represents only one particular unseen border rule.
+
+
+[krizhevsky2009learning] sections/3_protocol.tex:5
+\subsection{Data and exact input construction}
+We use the official CIFAR-10 data~\citep{krizhevsky2009learning}, with $32\!\times\!32$ RGB images and ten classes.
+A stratified split with seed 2026 reserves 500 images per class for validation, leaving 45,000 training images and 5,000 validation images.
+The final evaluation uses all 10,000 official test images.
+Only the training subset determines the channel population means and standard deviations, saved in \path{results/provenance/statistics.json}; their values appear in Appendix~\ref{sec:reproduce}.
+
+[pytorchPad] sections/3_protocol.tex:18
+The fill rule $f$ is black (B), reflection (R), or replication (E).
+B inserts zero in RGB space.
+R reflects without repeating the boundary pixel, and E repeats that pixel, following the corresponding PyTorch padding operations~\citep{pytorchPad}.
+At output location $(u,v)$, all fills retain the same source pixel whenever
+\begin{equation}
+0\leq u-d_y<32,\qquad 0\leq v-d_x<32.
+\label{eq:valid}
+\end{equation}
+Outside this common valid region, the rules supply the new border values.
+Normalization occurs \emph{after} filling and cropping, so B means black before normalization, rather than zero in standardized coordinates.
+The paired transformation samples no branch-specific randomness.
+
+[he2016deep] sections/3_protocol.tex:29
+\subsection{Model, groups, and matching}
+Every run uses the CIFAR ResNet-20 architecture~\citep{he2016deep}: a $3\times3$ stem, three residual stages with three basic blocks each and widths 16/32/64, global average pooling, and a linear classifier.
+Option-A shortcuts use stride-two spatial subsampling and symmetric zero channel padding when dimensions change.
+The $3\times3$ convolutions always use internal zero padding of one pixel.
+Convolution weights use Kaiming fan-out initialization, batch-normalization scales/biases start at one/zero, and the classifier uses PyTorch's default initialization.
+
+[krizhevsky2009learning] sections/A_appendix.tex:14
+CIFAR-10 is available from its \href{https://www.cs.toronto.edu/~kriz/cifar.html}{official dataset page}~\citep{krizhevsky2009learning}.
+The download script accepts only an archive matching torchvision's official MD5.
+Preparation records the stratified split, original indices, and per-image provenance under \path{results/provenance/}.
+The training-only population means are $(0.4915135944,0.4823147097,0.4468138380)$ and standard deviations are $(0.2470509270,0.2434797189,0.2615095063)$, in RGB order.
+Their authority is \path{results/provenance/statistics.json}, not an externally supplied dataset normalization recipe.

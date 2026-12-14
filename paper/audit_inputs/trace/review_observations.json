@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-14T10:38:43.260762+00:00",
+  "agent_id": "/root/paper_final_audit",
+  "completed_checks": [
+    "All group means/SDs independently reaggregated from 12 summary rows; all paired deltas/SDs recomputed within seeds.",
+    "All direction/magnitude deltas checked against absolute raw marginals; all 36 post-hoc cells reproduce both registered marginals.",
+    "All run metadata and epoch records agree on complete 12-epoch runs, timings, memory, exposure counts; matching initialization and all 12 augmentation hashes within seed."
+  ],
+  "visual_pages_viewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "current_pdf_sha256": "sha256:6bcfa3ab52c2f5a22e18fe4f6bc1b40aa3cabdc985921afc99b2aaf474cce876",
+  "prior_reviews_read": false,
+  "methods_source_comparison": "All five inspected training sources are byte-identical to each code commit recorded in the twelve formal runs.",
+  "runtime_model_attestation": "unavailable",
+  "final_verdict": "PASS"
+}

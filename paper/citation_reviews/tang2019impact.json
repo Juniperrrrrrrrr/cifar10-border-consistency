@@ -1,0 +1,57 @@
+{
+  "key": "tang2019impact",
+  "verdict": "KEEP",
+  "existence": {
+    "verified": true,
+    "evidence": "The publisher chapter page resolves for the recorded DOI."
+  },
+  "metadata": {
+    "verdict": "MATCH",
+    "bib_file": "paper/references.bib",
+    "bib_start_line": 38,
+    "authors": ["Hongxiang Tang", "Alessandro Ortis", "Sebastiano Battiato"],
+    "title": "The Impact of Padding on Image Classification by Using Pre-trained Convolutional Neural Networks",
+    "booktitle": "Image Analysis and Processing – ICIAP 2019",
+    "series": "Lecture Notes in Computer Science",
+    "volume": "11752",
+    "pages": "337–344",
+    "publisher": "Springer",
+    "year": 2019,
+    "doi": "10.1007/978-3-030-30645-8_31",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-030-30645-8_31",
+    "required_fixes": []
+  },
+  "uses": [
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 6,
+      "claim": "Tang et al. study padding inputs for pretrained image classifiers.",
+      "verdict": "SUPPORTS",
+      "evidence": "The publisher abstract identifies input padding as preprocessing for pretrained CNN classification without retraining.",
+      "evidence_level": "publisher_abstract",
+      "source": "https://link.springer.com/chapter/10.1007/978-3-030-30645-8_31"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://link.springer.com/chapter/10.1007/978-3-030-30645-8_31",
+      "type": "publisher_primary",
+      "accessed": "2026-12-14",
+      "sections": ["Abstract", "Cite this paper", "About this paper"],
+      "full_text_accessed": false
+    }
+  ],
+  "limitations": [
+    "Publisher abstract and metadata only; subscription full text was not accessed.",
+    "No inference is made about particular padding values, datasets, architectures, result magnitudes, or a paired-consistency objective.",
+    "No other audit outputs were read; execution-level reviewer model and independence cannot be verified."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "ultra",
+  "reviewer_model": null,
+  "reviewer_reasoning": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

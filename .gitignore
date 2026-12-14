@@ -24,3 +24,6 @@ results/rebuilt/
 
 paper-backup*/
 paper/main_round*.pdf
+
+*.brf
+paper/compile_console.txt

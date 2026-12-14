@@ -2,7 +2,9 @@
 
 A controlled CIFAR-10 study of **input translation fill**, comparing black, reflection, and held-out replication fill. The convolutional padding inside the CIFAR ResNet-20 stays fixed. The primary comparison is Pair-JS versus Pair-CE: identical paired views and concatenated BatchNorm forward, with and without an established two-view Jensen–Shannon consistency term.
 
-All 12 formal training runs and their final test evaluations are complete. The final protocol was locked to **12 epochs, four groups, and seeds 17/29/43** before any final test access. This reduced local-compute study does not estimate fully converged 60-epoch performance. See `research/protocol.md`, `research/protocol_lock.json`, and `STATUS.md` for current evidence. The paper is being compiled and reviewed; hosted repository publication awaits an explicitly authorized independent remote.
+All 12 formal training runs and their final test evaluations are complete. The final protocol was locked to **12 epochs, four groups, and seeds 17/29/43** before any final test access. This reduced local-compute study does not estimate fully converged 60-epoch performance. See `research/protocol.md`, `research/protocol_lock.json`, and `STATUS.md` for current evidence. The final paper is `submission/paper.pdf` (nine pages, author Bing Zhao, no affiliation). Numerical and citation audits are complete; review assurance remains provisional, not a claim of conference acceptance.
+
+Public course repository: [Juniperrrrrrrrr/cifar10-border-consistency](https://github.com/Juniperrrrrrrrr/cifar10-border-consistency).
 
 ## Measured results
 
@@ -11,7 +13,7 @@ Three-seed means under the locked 12-epoch budget (all rates in percent):
 | Group | Clean | B/R both correct | B/R disagreement | Held-out E | Train seconds/run |
 |---|---:|---:|---:|---:|---:|
 | Black | 86.20 | 83.87 | 4.64 | 85.19 | 119.44 |
-| Reflect | 86.98 | 83.66 | 5.55 | 86.14 | 119.22 |
+| Reflect | 86.98 | 83.66 | 5.55 | 86.15 | 119.22 |
 | Pair-CE | 86.92 | 85.12 | 3.29 | 86.19 | 249.00 |
 | Pair-JS | 87.23 | 85.66 | 2.71 | 86.46 | 251.29 |
 
@@ -86,6 +88,6 @@ cd paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The template is the official CVPR author-kit tag `CVPR2026-v1(latex)` (commit `12909ae437f6dbc7435069cfdb4ca44c18e6a02f`). The manuscript and empirical figures are produced only from real results. Submission status and the eventual authorized independent GitHub URL are recorded in `submission/README.md`.
+The template is the official CVPR author-kit tag `CVPR2026-v1(latex)` (commit `12909ae437f6dbc7435069cfdb4ca44c18e6a02f`). The manuscript and empirical figures are produced only from real results. Submission details, source revision and public GitHub URL are recorded in `submission/README.md`.
 
 CIFAR information: [official dataset page](https://www.cs.toronto.edu/~kriz/cifar.html). Relevant primary literature and checked bibliography are in `research/related_work.md` and `paper/references.bib`.

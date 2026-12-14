@@ -1,0 +1,7 @@
+# islam2024position — KEEP
+
+- **Existence / metadata:** Verified against the [publisher record](https://link.springer.com/article/10.1007/s11263-024-02069-9). The title, all five authors and their order, IJCV, 2024, volume 132, pages 3889–3910, DOI `10.1007/s11263-024-02069-9`, and URL match `paper/references.bib:86`. No required correction.
+- **Actual use:** `paper/sections/2_related_work.tex:14` says Islam et al. examine position, padding, and predictions, including canvas values and distance to boundaries. **SUPPORTS.** The publisher abstract explicitly covers boundary-distance analysis, and its public appendix §1.7 discusses two canvas settings. The [author preprint](https://arxiv.org/html/2101.12322v1), introduction/Fig. 2, explicitly describes canvas-value selection and location-based analysis. This supports the modest descriptive sentence without implying that this paper establishes the current manuscript's results.
+- **Limits:** The publisher's main text is subscription restricted; its metadata, abstract, and public appendix were accessible. The full author preprint is from 2021, so it is corroborating evidence rather than a claim of identity with the final 2024 text. No other citation review was consulted; only this entry was evaluated.
+- **Required fixes:** None.
+- **Provenance:** requested_model `gpt-6-astra`; requested_effort `xhigh`; runtime_model `null`; runtime_effort `null`; review_independence `unknown`; acceptance_status `provisional`; review_completed `true`.

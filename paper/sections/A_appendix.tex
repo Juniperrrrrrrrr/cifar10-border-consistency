@@ -89,7 +89,7 @@ The per-epoch time in Table~\ref{tab:main-results} is the mean of the recorded e
 
 \subsection{Numerical evidence map}
 The manuscript imports the generated numerical macros and four result tables from \path{paper/generated_results.tex} and the three figure wrappers from \path{paper/figures/latex_includes.tex}.
-The companion files supply the following selectors for numerical statements:
+Generated result tables round decimal CSV values to two places using round-half-up; all metric calculations use unrounded values. The companion files supply the following selectors for numerical statements:
 \begin{itemize}
 \item \path{results/group_summary.csv}: group/metric rows for all absolute group means and sample SDs; \path{results/summary.csv}: group/seed or run-ID rows for all twelve runs, times, epoch times, memory, and processed-input counts.
 \item \path{results/paired_summary.csv}: metric rows for all seven headline paired mean changes and SDs; \path{results/paired_deltas.csv}: seed/metric values for the per-seed changes in Table~\ref{tab:seed-deltas}.

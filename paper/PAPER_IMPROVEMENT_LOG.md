@@ -23,4 +23,6 @@ Round1 PDF snapshot: main_round1.pdf (local). Root rendered and inspected the re
 
 ## Round 2
 
-Pending fresh review on the revised actual PDF; no score is invented before it returns.
+Fresh final review is running on the9-page actual PDF. It identified six exact half-way decimal display ties; presentation is now consistently Decimal ROUND_HALF_UP at two places. Raw CSVs and all statistical computations are unchanged; `research/rounding_check.json` records the six source selectors and byte-identity check for nine raw result tables. Recompiled and rendered again. Final score and formal claim-audit verdict will be recorded only after the reviewer returns.
+
+Final fresh Round2 result: actual8.5/10 for course readiness, Yes. Formal paper-claim audit PASS:300records (97exact matches,203valid rounded displays),112input hashes checked. Every revised page was actually viewed; BingZhao/no affiliation and reduced blank space satisfy user requirements. Remaining float proximity/typography comments are optional, with no critical/major content defect. Semantic assurance is same-family/provisional; no conference acceptance or verified-runtime identity claim.

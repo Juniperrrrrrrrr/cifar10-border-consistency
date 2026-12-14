@@ -1,0 +1,52 @@
+{
+  "key": "yang2023random",
+  "verdict": "KEEP",
+  "existence": {
+    "verified": true,
+    "type": "Springer conference chapter; matching arXiv preprint"
+  },
+  "metadata": {
+    "status": "MATCH",
+    "title": "Random Padding Data Augmentation",
+    "authors": [
+      "Nan Yang",
+      "Laicheng Zhong",
+      "Fan Huang",
+      "Wei Bao",
+      "Dong Yuan"
+    ],
+    "booktitle": "Data Science and Machine Learning (AusDM 2023)",
+    "series": "Communications in Computer and Information Science",
+    "volume": "1943",
+    "pages": "3–18",
+    "year": 2024,
+    "first_online": "2023-12-05",
+    "publisher": "Springer, Singapore",
+    "doi": "10.1007/978-981-99-8696-5_1",
+    "note": "Publisher citation year is 2024. Existing note correctly distinguishes online publication in 2023. Final-chapter author order differs from the preprint; bibliography follows the chapter correctly."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 16,
+      "claim": "Yang et al. randomize feature-map padding.",
+      "verdict": "SUPPORTS",
+      "note": "Both primary abstracts describe randomly applying zero padding to half of feature-map borders. This directly supports the narrow cited clause."
+    }
+  ],
+  "sources": [
+    "https://link.springer.com/chapter/10.1007/978-981-99-8696-5_1",
+    "https://arxiv.org/abs/2302.08682"
+  ],
+  "limitations": [
+    "Publisher page exposes abstract and metadata; chapter full text was not accessed. Only abstracts were inspected for content, which suffices for the actual claim. No experiment or broader causal claim was assessed."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

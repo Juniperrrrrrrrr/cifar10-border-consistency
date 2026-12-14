@@ -1,0 +1,11 @@
+# tang2019impact — KEEP (provisional)
+
+The reference exists, and no bibliographic correction or manuscript change is required. The publisher confirms Hongxiang Tang, Alessandro Ortis, and Sebastiano Battiato; the recorded title; ICIAP 2019; Lecture Notes in Computer Science volume 11752; pages 337–344; Springer; the year 2019; and DOI `10.1007/978-3-030-30645-8_31`. The URL in `paper/references.bib:38–49` resolves to the corresponding chapter. “Springer” is an acceptable shortened publisher field; adding the location Cham is optional.
+
+The only citation occurrence in `paper/sections/*.tex` is `paper/sections/2_related_work.tex:6`: “Tang et al. … study padding inputs for pretrained image classifiers.” Verdict: **SUPPORTS**. The publisher abstract describes image preprocessing through padding for pretrained CNN classification and changing inputs without retraining. This directly supports the deliberately broad attribution and its input-preprocessing context in line 5. [Publisher chapter, abstract and citation metadata](https://link.springer.com/chapter/10.1007/978-3-030-30645-8_31).
+
+The surrounding manuscript distinguishes its own setup: fixed size and surviving pixels at a specified translation, training from scratch, and paired correctness across two fills. Those statements describe the present study; they do not attribute those experimental conditions to Tang et al. No unsupported result magnitude, particular fill rule, paired-consistency objective, robustness guarantee, or internal convolution-padding experiment is credited to this reference. The modest wording should be retained.
+
+Evidence is limited to the publicly accessible publisher abstract and bibliographic page, which labels the chapter as subscription content. Full text was not accessed. The existing abstract-level claim is sufficiently resolved without asserting knowledge of methods, datasets, implementation details, or experimental tables beyond that evidence. No other audit outputs were consulted, and neither manuscript nor bibliography was edited.
+
+Review completed: true. Requested model/effort: `gpt-6-astra` / `ultra`; actual reviewer model and reasoning effort: unverified (`null`). Review independence: `unknown`. Acceptance status: `provisional`. Required fixes: none.

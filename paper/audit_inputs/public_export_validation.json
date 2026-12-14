@@ -1,0 +1,20 @@
+{
+  "operation": "path-normalization only",
+  "validated_at": "2026-12-14T11:10:11.037049+00:00",
+  "path_base": "project_root",
+  "source_hashes_checked": 112,
+  "source_hashes_valid": 112,
+  "stale_or_missing": [],
+  "cached_primary_inputs_copied": 20,
+  "verdict_unchanged": true,
+  "claim_values_unchanged": true,
+  "sha256_values_unchanged": true,
+  "quality_score_unchanged": true,
+  "private_path_scan": "PASS",
+  "private_path_patterns_checked": [
+    "macOS user-home prefix",
+    "private temporary-directory prefix",
+    "local file URI prefix"
+  ],
+  "public_text_files_scanned": 20
+}

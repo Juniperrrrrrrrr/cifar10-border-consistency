@@ -1,0 +1,44 @@
+{
+  "key": "zhang2019making",
+  "verdict": "KEEP",
+  "existence": {
+    "status": "VERIFIED",
+    "note": "Official PMLR proceedings record and published full text both available."
+  },
+  "metadata": {
+    "status": "MATCH",
+    "author": "Richard Zhang",
+    "title": "Making Convolutional Networks Shift-Invariant Again",
+    "booktitle": "Proceedings of the 36th International Conference on Machine Learning",
+    "series": "Proceedings of Machine Learning Research",
+    "volume": "97",
+    "pages": "7324--7334",
+    "year": "2019",
+    "url": "https://proceedings.mlr.press/v97/zhang19a.html",
+    "note": "Every field present in the local entry matches the official BibTeX; omitted optional editor/month/publisher fields do not require correction."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 22,
+      "claim": "Zhang studies aliasing from downsampling and uses low-pass filtering to improve shift behavior.",
+      "verdict": "SUPPORTS",
+      "note": "Published paper section 1 explains downsampling aliasing; section 3.2 inserts low-pass filtering before subsampling to improve shift-equivariance. The cited sentence makes only this qualitative claim."
+    }
+  ],
+  "sources": [
+    "https://proceedings.mlr.press/v97/zhang19a.html",
+    "https://proceedings.mlr.press/v97/zhang19a/zhang19a.pdf"
+  ],
+  "limitations": [
+    "Full text accessible. Review limited to the single actual citation use and this bibliography entry; no other citation reviews consulted."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

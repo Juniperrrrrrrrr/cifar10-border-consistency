@@ -1,0 +1,43 @@
+{
+  "key": "lin2023unveiling",
+  "verdict": "KEEP",
+  "existence": {
+    "confirmed": true,
+    "note": "Confirmed by the official PMLR proceedings record."
+  },
+  "metadata": {
+    "verdict": "MATCH",
+    "author": ["Chieh Hubert Lin", "Hung-Yu Tseng", "Hsin-Ying Lee", "Maneesh Kumar Singh", "Ming-Hsuan Yang"],
+    "title": "Unveiling The Mask of Position-Information Pattern Through the Mist of Image Features",
+    "booktitle": "Proceedings of the 40th International Conference on Machine Learning",
+    "series": "Proceedings of Machine Learning Research",
+    "volume": "202",
+    "pages": "21204--21222",
+    "year": 2023,
+    "url": "https://proceedings.mlr.press/v202/lin23k.html",
+    "note": "All supplied fields match the official record. Omitted optional publisher fields are not errors."
+  },
+  "uses": [
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 15,
+      "claim": "Lin et al. further analyze position-information patterns associated with padding.",
+      "verdict": "SUPPORTS",
+      "note": "The official abstract defines Position-information Pattern from Padding (PPP) and reports experiments studying its properties and formation, directly supporting this generic attribution."
+    }
+  ],
+  "sources": ["https://proceedings.mlr.press/v202/lin23k.html"],
+  "limitations": [
+    "Reviewed official publisher metadata and abstract; these are sufficient for the sole cited sentence. Full text was not reviewed, and stronger claims about particular padding schemes, mechanisms, or outcomes were not assessed.",
+    "No other citation reviews were consulted. No manuscript or bibliography edits were made.",
+    "Requested runtime model and effort could not be independently verified."
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "runtime_model": null,
+  "runtime_effort": null,
+  "review_independence": "unknown",
+  "acceptance_status": "provisional"
+}

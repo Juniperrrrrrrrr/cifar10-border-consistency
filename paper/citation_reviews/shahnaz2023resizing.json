@@ -1,0 +1,68 @@
+{
+  "key": "shahnaz2023resizing",
+  "verdict": "KEEP",
+  "existence": {
+    "verified": true,
+    "evidence": "已独立打开 Springer 出版社章节页面；题名、作者和 DOI 一致。"
+  },
+  "metadata": {
+    "verdict": "MATCH",
+    "bib_file": "paper/references.bib",
+    "bib_line": 63,
+    "verified": {
+      "author": [
+        "Mosammath Shahnaz",
+        "Ayatullah Faruk Mollah"
+      ],
+      "title": "On the Performance of Convolutional Neural Networks with Resizing and Padding",
+      "booktitle": "Proceedings of International Conference on Frontiers in Computing and Systems",
+      "series": "Lecture Notes in Networks and Systems",
+      "volume": "404",
+      "pages": "51–62",
+      "year": 2023,
+      "first_online": "2022-06-28",
+      "publisher": "Springer, Singapore",
+      "doi": "10.1007/978-981-19-0105-8_6",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-19-0105-8_6"
+    },
+    "note": "2023 符合出版社推荐引用年份；2022-06-28 是首次上线日期，现有 note 准确。Springer 是有效出版者名称，未列地点不构成错误。",
+    "required_fixes": []
+  },
+  "uses": [
+    {
+      "file": "paper/sections/2_related_work.tex",
+      "line": 6,
+      "claim": "Shahnaz and Mollah consider resizing and padding in classification preprocessing.",
+      "verdict": "SUPPORTS",
+      "note": "出版社摘要明确描述对图像分类预处理中的缩放及填充方案进行实证研究，足以支持该概括性论断；正文未据此主张具体实验结果。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "publisher",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-19-0105-8_6",
+      "type": "publisher_primary_source",
+      "accessed": "2026-12-14",
+      "sections_read": [
+        "页面题头和作者",
+        "Abstract",
+        "Cite this paper",
+        "About this paper"
+      ],
+      "full_text_read": false
+    }
+  ],
+  "limitations": [
+    "出版社仅提供订阅内容预览；未读取全文。此次用途属于摘要层级，核查已足够；不对方法细节或具体数值背书。",
+    "仅核查指定 bib 条目及指定 related-work 文件中的用途，未读取其他核查记录。",
+    "实际模型和推理强度未获可验证信息；独立性未知，验收暂定。"
+  ],
+  "required_fixes": [],
+  "review_completed": true,
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "actual_model": null,
+  "actual_effort": null,
+  "independence": "unknown",
+  "acceptance": "provisional"
+}

@@ -1,0 +1,48 @@
+{
+  "rounding": "Decimal ROUND_HALF_UP at two places",
+  "cases": [
+    {
+      "source": "results/summary.csv",
+      "selector": "run_id=black-s17",
+      "column": "disagreement_rate_pct",
+      "raw_value": 4.895,
+      "display": "4.90"
+    },
+    {
+      "source": "results/summary.csv",
+      "selector": "run_id=pair-js-s17",
+      "column": "disagreement_rate_pct",
+      "raw_value": 2.715,
+      "display": "2.72"
+    },
+    {
+      "source": "results/summary.csv",
+      "selector": "run_id=pair-js-s17",
+      "column": "same_wrong_rate_pct",
+      "raw_value": 11.465,
+      "display": "11.47"
+    },
+    {
+      "source": "results/summary.csv",
+      "selector": "run_id=pair-js-s17",
+      "column": "accuracy_R_pct",
+      "raw_value": 86.845,
+      "display": "86.85"
+    },
+    {
+      "source": "results/paired_deltas.csv",
+      "selector": "seed=17",
+      "column": "accuracy_R_pp",
+      "raw_value": 0.615,
+      "display": "+0.62"
+    },
+    {
+      "source": "results/group_summary.csv",
+      "selector": "group=Reflect",
+      "column": "accuracy_E",
+      "raw_value": 86.145,
+      "display": "86.15"
+    }
+  ],
+  "all_nine_underlying_csv_files_unchanged": true
+}

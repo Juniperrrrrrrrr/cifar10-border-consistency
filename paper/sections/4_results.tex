@@ -86,9 +86,8 @@ This count excludes batch normalization, activation, pooling, loss computation, 
 Table~\ref{tab:main-results} reports per-run and per-epoch time and observed memory.
 The 12 formal training runs total 2,216.881 seconds.
 The mean times are $249.00\pm4.81$ seconds for Pair-CE and $251.29\pm8.54$ seconds for Pair-JS, measured sequentially on the local Apple MPS device.
-Training time excludes data loading, preloading, and model initialization and includes logging and checkpoint writes.
-It is not a controlled speed benchmark, and Pair-CE already computes raw JS at coefficient zero.
-The similar observed runtimes therefore do not isolate the incremental overhead against a pure-CE implementation that never computes JS.
+Time excludes data loading, preloading, and initialization but includes logging and checkpoint writes.
+Both paired paths compute raw JS, so these timings do not measure the marginal JS overhead of an implementation that omits it.
 
 Memory is the maximum observed MPS allocated bytes sampled after forward and backward, including resident training data.
 It is 783.52 MiB for the single-view runs and 971.10 MiB for the paired runs, as recorded in the compact metadata.

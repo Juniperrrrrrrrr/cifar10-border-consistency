@@ -17,3 +17,5 @@ ASK mode: never
 | A010 | Weight decay parameter groups | Apply specified .0005 to all parameters, including BatchNorm and bias, same in every group | semantic | sweep |
 | A011 | Training cost interval | Training loop timing excludes dataset load/device preloading/model construction; includes per-epoch logging and final-state checkpoint writes. MPS sampled allocated bytes includes resident data | semantic | sweep |
 | A012 | Interrupted runs | Campaign refuses ambiguous reuse; --restart-incomplete archives incomplete attempt and restarts that run from original initialization, never presents a partial run as final | interface | sweep |
+
+| A013 | Decimal half-way display values | Generated result tables/macros use decimal ROUND_HALF_UP to two places from exported values; underlying CSV/statistical calculations unchanged | interface | sweep |
