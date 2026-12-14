@@ -21,6 +21,6 @@ Author/layout requirements use the user's latest amendments: Bing Zhao, no affil
 | 15 Citations | satisfied |13cited entries/16uses,allKEEP with fresh per-entry primary-source review; CITATION_AUDIT |
 | 16 Costs | satisfied | Section4.4,observedMPSallocation includesdata; rawJS alreadycomputed byCE;MACscope explicit |
 | 17 PDF | satisfied |9pages,BingZhao,no??/clipping/privatepaths;compact layout;final9-page visual/numerical review complete |
-| 18 Access/completion | satisfied locally; repository created; push/access verification in progress | AppendixA/README verifiedcommands,publiccompactrecords; no invented repositoryURL |
+| 18 Access/completion | satisfied locally; satisfied; public repository/PDF access verified | AppendixA/README verifiedcommands,publiccompactrecords; no invented repositoryURL |
 
-No assertion is disputed. The user authorized a new public repository; the existing active account is Juniperrrrrrrrr. The independent remote has been created, and code publication/access verification are in progress. Semantic review assurance remains provisional; this checklist does not imply conference acceptance.
+No assertion is disputed. The user authorized a new public repository; the existing active account is Juniperrrrrrrrr. The independent public remote contains the complete source/PDF; anonymous repository/PDF pages and contents API returned HTTP200 and the remote PDF bytes matched local. See research/publication_verification.json. Semantic review assurance remains provisional; this checklist does not imply conference acceptance.

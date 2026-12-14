@@ -15,14 +15,14 @@
 - 实测主比较（Pair-JS−Pair-CE，3seed mean±sample SD）：both-correct +0.5431±0.3305pp；disagreement -0.5783±0.0563pp。保留seed29 clean/E退步、same-wrong上升及条件反例。
 - 英文论文已生成9页，作者Bing Zhao，无机构/学号；已去除造成大片留白的强制分页并平衡文末双栏。PDF：submission/paper.pdf。
 
-## 正在收尾
+## 最终交付完成
 
-- fresh最终数字/PDF审阅PASS（300项、112输入hash），13条文献16处引用全部KEEP；实际审阅与限制均有记录，语义判断为provisional，未声称跨模型家族认证或会议录用。
-- 补充最终交付说明、提交号与导出核查记录。
-
-## 唯一外部交付前提
-
-用户已要求新建公开仓库；本机活跃账号Juniperrrrrrrrr已联网验证，独立公开仓库已实际创建。远端：https://github.com/Juniperrrrrrrrr/cifar10-border-consistency 。正在推送最终版本并验证匿名访问。
+- 数字/PDF审阅PASS：300项记录、112个原始输入hash；所有9页均实际查看。
+- 13条文献、16处引用全部KEEP，26份逐条审阅记录和公开primary输入均保留。所有模型语义判断仍为provisional，不冒充会议录用或跨家族独立认证。
+- 用户授权公开仓库已创建并推送： https://github.com/Juniperrrrrrrrr/cifar10-border-consistency
+- 不携带GitHub凭据的仓库页、PDF页和PDF内容API均返回HTTP200；远端PDF逐字节等于本地交付文件，老师无需仓库邀请即可访问。
+- 完整源码/论文可复现快照：4a64549115e48bd33241c8d7c96c3ad3b39b2a98。最终提交说明见submission/README.md。
+- 没有剩余实验、论文、引用、代码或访问权限阻塞。作者只需理解并核对课程的最终提交要求。
 
 ## 复现
 

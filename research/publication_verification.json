@@ -1,0 +1,13 @@
+{
+  "repository_url": "https://github.com/Juniperrrrrrrrr/cifar10-border-consistency",
+  "public": true,
+  "verified_source_commit": "4a64549115e48bd33241c8d7c96c3ad3b39b2a98",
+  "anonymous_repository_http": "200",
+  "anonymous_pdf_page_http": "200",
+  "anonymous_pdf_api_http": "200",
+  "anonymous_pdf_bytes_equal_local": true,
+  "paper_sha256": "6bcfa3ab52c2f5a22e18fe4f6bc1b40aa3cabdc985921afc99b2aaf474cce876",
+  "paper_git_blob": "29f2fdae7d7bd8e8c67150802b6df739bf443f72",
+  "paper_size_bytes": 381638,
+  "note": "Raw CDN HEAD first reset the connection; public GitHub PDF page and unauthenticated contents API were checked instead."
+}

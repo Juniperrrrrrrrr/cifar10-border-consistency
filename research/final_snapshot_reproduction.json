@@ -1,0 +1,40 @@
+{
+  "source_commit": "4a64549115e48bd33241c8d7c96c3ad3b39b2a98",
+  "method": "Clean git archive; no data or local runs, public compact records only",
+  "records": [
+    {
+      "command": [
+        "bash",
+        "scripts/reproduce_fast.sh"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "a2acea42c213f\", \"run_id\": \"pair-js-s17\"}, {\"metadata_available\": true, \"prediction_file\": \"pair-js-s29.csv.gz\", \"prediction_sha256\": \"df0b981705b0edee5effe888f0b9e3b5cd602889ce4e901a7dad92b9c2bbbe04\", \"run_id\": \"pair-js-s29\"}, {\"metadata_available\": true, \"prediction_file\": \"pair-js-s43.csv.gz\", \"prediction_sha256\": \"59dd5388a3efb9393b3f5191534110a2ee4349e8c765bfb7c567e6be04fe4643\", \"run_id\": \"pair-js-s43\"}, {\"metadata_available\": true, \"prediction_file\": \"reflect-s17.csv.gz\", \"prediction_sha256\": \"425593b8b56d1b9bc6564627ba945e08b99fae0197c5d7a7252270846a46af4a\", \"run_id\": \"reflect-s17\"}, {\"metadata_available\": true, \"prediction_file\": \"reflect-s29.csv.gz\", \"prediction_sha256\": \"501d1acb8cb0878231e321b6c9ffbcddb9333164466df932d65017d1a630325a\", \"run_id\": \"reflect-s29\"}, {\"metadata_available\": true, \"prediction_file\": \"reflect-s43.csv.gz\", \"prediction_sha256\": \"7068dbba987d28b031c3e50a1870541bebd10d6267d4779bbd1b654c16505eb1\", \"run_id\": \"reflect-s43\"}], \"uncertainty\": \"Sample standard deviation over training seeds (ddof=1); undefined for one seed.\", \"units\": {\"*_pct\": \"percent\", \"*_pp\": \"percentage points\"}}\nSaved 36 post-hoc descriptive paired conditions to results/rebuilt/posthoc_direction_magnitude.csv; saved predictions only.\nAll saved-prediction tables and costs reproduced.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/anaconda3/bin/python",
+        "scripts/build_evidence.py",
+        "--runs-root",
+        "results/runs"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "Reflect\", \"Pair-CE\", \"Pair-JS\"], \"inputs_per_model\": 370000, \"memory_scope\": \"MPS maximum observed allocated bytes sampled after forward/backward, including resident training data; not exact hardware or allocator peak.\", \"paired_checks\": [{\"all_12_augmentation_summaries_match\": true, \"evaluation_observations_match\": true, \"groups\": [\"Black\", \"Reflect\", \"Pair-CE\", \"Pair-JS\"], \"initialization_matches\": true, \"seed\": 17}, {\"all_12_augmentation_summaries_match\": true, \"evaluation_observations_match\": true, \"groups\": [\"Black\", \"Reflect\", \"Pair-CE\", \"Pair-JS\"], \"initialization_matches\": true, \"seed\": 29}, {\"all_12_augmentation_summaries_match\": true, \"evaluation_observations_match\": true, \"groups\": [\"Black\", \"Reflect\", \"Pair-CE\", \"Pair-JS\"], \"initialization_matches\": true, \"seed\": 43}], \"run_ids\": [\"black-s17\", \"black-s29\", \"black-s43\", \"pair-ce-s17\", \"pair-ce-s29\", \"pair-ce-s43\", \"pair-js-s17\", \"pair-js-s29\", \"pair-js-s43\", \"reflect-s17\", \"reflect-s29\", \"reflect-s43\"], \"seeds\": [17, 29, 43], \"semantic_claim_review\": \"Not performed by this script; descriptive findings require a separately recorded reviewer judgment.\", \"status\": \"passed\", \"total_evaluated_inputs\": 4440000, \"training_code_commits\": [\"0f072d09bf9fbddbea389cf251c75d83a148ca8d\", \"dc1562575f59737557eacf736a445bd4c0a3720b\"]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "latexmk",
+        "-pdf",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "main.tex"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "fb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></Applications/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>\nOutput written on main.pdf (9 pages, 381638 bytes).\nTranscript written on main.log.\nLatexmk: Getting log file 'main.log'\nLatexmk: Examining 'main.fls'\nLatexmk: Examining 'main.log'\nLatexmk: Found input bbl file 'main.bbl'\nLatexmk: Log file says output to 'main.pdf'\n  ===Source file 'main.bbl' for 'pdflatex'\nLatexmk: Found bibliography file(s):\n  ./references.bib\nLatexmk: All targets (main.pdf) are up-to-date\n\n",
+      "stderr": "Latexmk: Missing bbl file 'main.bbl' in following:\n No file main.bbl.\nLatexmk: Using bibtex to make bibliography file(s).\nLatexmk: Missing input file 'main.brf' message in .log file:\n  No file main.brf.\nLatexmk: Using bibtex to make bibliography file(s).\nLatexmk: Using bibtex to make bibliography file(s).\nLatexmk: Using bibtex to make bibliography file(s).\n"
+    }
+  ],
+  "generated_tables_match": true,
+  "status": "passed"
+}

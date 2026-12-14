@@ -61,3 +61,9 @@
 - `citation-audit`实际完成13条真实使用文献/16处引用，13个fresh逐条审阅，全部KEEP，无必改；官方primary来源及摘要/全文访问范围、CVF/IEEE分页差异均记录。公开26个逐条MD/JSON见paper/citation_reviews。实际runtime身份无host attestation，semantic acceptance仍provisional，不声称跨family认证。
 - 本地可交付Git快照f215ce2从纯git archive（不手动复制结果）通过CPU参考、26测试、9张指标/成本表复算、compact records模式TeX重建和LaTeX编译。导出已核实包含48份compact日志、12份压缩预测，排除数据原件、原始检查点、技能symlink和私有路径。
 - 用户明确要新建公开GitHub仓库；本机活跃账号Juniperrrrrrrrr经联网验证，独立候选不存在，已实际创建cifar10-border-consistency。最终code/paper推送和匿名访问核验随后记录。
+
+## 2026-12-14 — 公开交付完成
+- 完整source/PDF快照4a64549115e48bd33241c8d7c96c3ad3b39b2a98已再次从纯git archive重现：CPU reference/26tests、9张指标和成本表、compact records模式数值TeX（含half-up显示）和PDF编译均通过。
+- 数字审计112项与citation11项输入均转换为可发布相对路径并逐hash核验；原始raw记录保留ignored traces，公开20份缓存primary输入和26份citation条目记录，无本机私有路径/数据原件/原始checkpoint/凭据或外部symlink。结论、数值和hash值不变。
+- 已实际push到 https://github.com/Juniperrrrrrrrr/cifar10-border-consistency ，远端main与快照commit一致。匿名仓库页、PDF页和public contents API均HTTP200，公开PDF字节与本地完全一致，老师访问不需要账号邀请。raw CDN初测连接reset，用公开页面/API完成可访问性及内容校验，未编造CDN成功。
+- 最后仅更新交付说明和访问核验记录后再推送；不再改已冻结论文、数值或实验。
