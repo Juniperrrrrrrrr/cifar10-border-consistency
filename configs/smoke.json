@@ -1,0 +1,6 @@
+{
+  "run_id": "smoke-pair-js-s17", "group": "Pair-JS", "seed": 17,
+  "epochs": 1, "max_steps": 3, "batch_size": 128, "lr": 0.1,
+  "device": "mps", "data_root": "data", "cpu_threads": 4,
+  "purpose": "real-data minibatch smoke, excluded from final results"
+}

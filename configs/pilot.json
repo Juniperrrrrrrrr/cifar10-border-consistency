@@ -1,0 +1,6 @@
+{
+  "run_id": "pilot-pair-ce-s17-e1", "group": "Pair-CE", "seed": 17,
+  "epochs": 1, "batch_size": 128, "lr": 0.1, "device": "mps",
+  "data_root": "data", "cpu_threads": 4,
+  "purpose": "training-only full-epoch timing pilot; excluded from final results"
+}

@@ -1,0 +1,13 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+  "torch": "2.14.1",
+  "torchvision": "0.29.1",
+  "numpy": "2.3.5",
+  "mps_built": true,
+  "mps_available": false,
+  "cuda": false,
+  "disk_free_bytes": 548357455872,
+  "git": "/usr/bin/git",
+  "latexmk": "/Applications/TinyTeX/bin/universal-darwin/latexmk"
+}

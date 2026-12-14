@@ -1,0 +1,18 @@
+# ARIS 执行记录
+
+本日志仅记录实际读取并执行的 ARIS 技能；普通项目动作不冒充技能或外部审稿。
+
+## 2026-12-14 — 安装与规划
+- 来源：官方 Codex README、技能目录和实际克隆的上游。
+- ARIS commit：`676f77f0b4bb0d6e76a9188517f550d60fe4b1e6`。
+- 安装：`bash .vendor/aris/tools/install_aris_codex.sh . --quiet --all`。项目内 88 个 managed entries（87 技能及 shared references），安装清单 `.aris/installed-skills-codex.txt`。全局 pointer 因权限未写入，不影响项目安装。
+- 实际技能：`experiment-plan`（已读取）。输入为任务书、CPU参考测试和设备检查；将输出 `research/protocol.md`、`refine-logs/EXPERIMENT_PLAN.md` 及 tracker。采纳主比较、反主张、停止条件和先测速后锁方案。
+- 实际技能：`research-implement-feature`（已读取）。创建 `implement-stage/SPEC.md`、事前假设表和逐级验收记录；并行模块实现仍由确定性检查验收。默认 ASK=never；同族审阅只能是 provisional。
+- 实际技能：`run-experiment`、`monitor-experiment`（已读取）。准备使用本地已授权 MPS，不租赁或配置新云资源。
+- 未完成：尚无模型结果；没有调用外部独立模型审阅，也没有声称其通过。
+
+## 2026-12-14 — 实现与数据状态
+- `research-implement-feature`：核心子任务实际读取技能后执行 F0 import spine、F1变换、F2损失与模型；8项测试通过，累计协议与指标测试20项通过。
+- `run-experiment`：MPS五步合成kernel smoke通过，热身后约0.055秒/step。这不是分类结果；真实数据pilot尚未进行。
+- 官方CIFAR初次下载停滞，55,296,000字节后以校验失败结束。续传仍慢，尝试公开镜像但只接受官方MD5一致的原始归档。
+- 已按 reviewer_route.py 解析 host-default/codex/gpt-6-astra/xhigh，并启动fresh-context实现审阅；真实审阅结果待返回，同族审阅最多provisional。
