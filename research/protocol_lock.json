@@ -1,0 +1,45 @@
+{
+  "locked": true,
+  "locked_at": "2026-12-14T15:36:18.938509+08:00",
+  "test_access_before_lock": false,
+  "epochs": 12,
+  "requested_default_epochs": 60,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "groups": [
+    "Black",
+    "Reflect",
+    "Pair-CE",
+    "Pair-JS"
+  ],
+  "device": "mps",
+  "configs": [
+    "configs/black-s17.json",
+    "configs/reflect-s17.json",
+    "configs/pair-ce-s17.json",
+    "configs/pair-js-s17.json",
+    "configs/black-s29.json",
+    "configs/reflect-s29.json",
+    "configs/pair-ce-s29.json",
+    "configs/pair-js-s29.json",
+    "configs/black-s43.json",
+    "configs/reflect-s43.json",
+    "configs/pair-ce-s43.json",
+    "configs/pair-js-s43.json"
+  ],
+  "lambda": {
+    "Pair-CE": 0.0,
+    "Pair-JS": 1.0
+  },
+  "optional_lambda_sweep": false,
+  "checkpoint_selection": "last epoch",
+  "budget_reason": "Single local Apple GPU; allocate approximately one GPU-hour for this course campaign, retaining all four groups and three paired seeds. Full 60-epoch grid has a conservative projected 4.35 GPU-hours. Uniformly reduce to 12 epochs before loading test data. Results are short-budget exploratory evidence, not fully converged benchmark claims.",
+  "pilot_training_seconds": 21.77917854199768,
+  "pilot_epoch_seconds": [
+    21.741186083003413
+  ],
+  "estimated_formal_upper_seconds": 3130.7307959524915
+}

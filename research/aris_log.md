@@ -16,3 +16,10 @@
 - `run-experiment`：MPS五步合成kernel smoke通过，热身后约0.055秒/step。这不是分类结果；真实数据pilot尚未进行。
 - 官方CIFAR初次下载停滞，55,296,000字节后以校验失败结束。续传仍慢，尝试公开镜像但只接受官方MD5一致的原始归档。
 - 已按 reviewer_route.py 解析 host-default/codex/gpt-6-astra/xhigh，并启动fresh-context实现审阅；真实审阅结果待返回，同族审阅最多provisional。
+
+## 2026-12-14 — 正式执行前门禁
+- 官方归档经8路断点分块下载，MD5 `c58f30108f718f92721af3b95e74349a`通过；没有使用校验失败的单连接文件或未完成镜像。已解压、仅载入训练数据。
+- 完成真实训练集3批Pair-JS smoke与完整1轮Pair-CE pilot，后者21.741秒。均分开记录，不计正式训练。
+- `experiment-plan`预算落实：完整60轮网格保守4.35GPU小时，本地约1GPU小时课程预算下统一12轮，四组三种子共12次，测试前锁定且不加lambda sweep。
+- `run-experiment`实际启动本地MPS固定campaign；`monitor-experiment`将以epochs.csv、metadata与进程状态收集证据。
+- fresh实现审阅二轮：25项测试和CPU reference通过，已解决测试门禁、E仅最终测试、来源sidecar和中断重启。审阅配置gpt-6-astra/xhigh，runtime身份无独立attestation；同族provisional，非独立科学接受。原始回复保留implement-stage/SILENT_ASSUMPTION_SWEEP*.json。

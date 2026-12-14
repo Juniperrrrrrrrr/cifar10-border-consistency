@@ -1,0 +1,12 @@
+{
+  "run_id": "pair-js-s43",
+  "group": "Pair-JS",
+  "seed": 43,
+  "epochs": 12,
+  "batch_size": 128,
+  "lr": 0.1,
+  "device": "mps",
+  "data_root": "data",
+  "cpu_threads": 4,
+  "purpose": "locked formal experiment"
+}

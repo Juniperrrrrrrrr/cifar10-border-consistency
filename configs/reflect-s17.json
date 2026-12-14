@@ -1,0 +1,12 @@
+{
+  "run_id": "reflect-s17",
+  "group": "Reflect",
+  "seed": 17,
+  "epochs": 12,
+  "batch_size": 128,
+  "lr": 0.1,
+  "device": "mps",
+  "data_root": "data",
+  "cpu_threads": 4,
+  "purpose": "locked formal experiment"
+}
